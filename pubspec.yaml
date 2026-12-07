@@ -1,0 +1,48 @@
+name: hobiverse
+description: "Hobiverse - Find your hobby. Find your people. Find your stuff."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+# Versions are left open on purpose. After the first `flutter pub get`,
+# run `flutter pub upgrade --major-versions` once so everyone pins the same versions.
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl:
+  supabase_flutter:
+  flutter_riverpod:
+  go_router:
+  freezed_annotation:
+  json_annotation:
+  flutter_dotenv:
+  image_picker:
+  flutter_image_compress:
+  cached_network_image:
+  geolocator:
+  flutter_map:
+  latlong2:
+  firebase_core:
+  firebase_messaging:
+  material_ui: ^1.12.0
+  cupertino_ui: ^1.1.7
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints:
+  build_runner:
+  freezed:
+  json_serializable:
+
+flutter:
+  uses-material-design: true
+  generate: true
+  assets:
+    - .env
+    - assets/images/
+    - assets/icons/
