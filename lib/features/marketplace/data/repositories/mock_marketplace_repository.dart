@@ -1,5 +1,6 @@
 // Owner: M1.
 import '../../../../core/constants/enums.dart';
+import '../models/hobby_option.dart';
 import '../models/listing.dart';
 import '../models/listing_image.dart';
 import '../models/review.dart';
@@ -45,6 +46,13 @@ class MockMarketplaceRepository implements MarketplaceRepository {
     result.sort((a, b) => b.createdAt.compareTo(a.createdAt));
     return result.take(limit).toList();
   }
+
+  // The mock keeps local file paths, so there is nothing to convert.
+  @override
+  String getImageUrl(String path) => path;
+
+  @override
+  Future<List<HobbyOption>> getHobbies() async => mockHobbies();
 
   @override
   Future<Listing?> getListingById(String id) async {

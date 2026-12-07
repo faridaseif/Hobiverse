@@ -4,6 +4,7 @@ import 'package:hobiverse/core/constants/enums.dart';
 import 'package:hobiverse/features/marketplace/data/models/listing.dart';
 import 'package:hobiverse/features/marketplace/data/repositories/mock_marketplace_repository.dart';
 import 'package:hobiverse/features/marketplace/presentation/providers/listings_provider.dart';
+import 'package:hobiverse/features/marketplace/presentation/providers/marketplace_repository_provider.dart';
 import 'package:hobiverse/features/marketplace/presentation/providers/swap_offers_provider.dart';
 
 void main() {
@@ -47,7 +48,10 @@ void main() {
   });
 
   test('providers reload after filtering and accepting', () async {
-    final container = ProviderContainer();
+    final container = ProviderContainer(overrides: [
+      marketplaceRepositoryProvider
+          .overrideWithValue(MockMarketplaceRepository()),
+    ]);
     addTearDown(container.dispose);
     container.listen(listingsProvider, (previous, next) {});
     container.listen(swapOffersProvider, (previous, next) {});

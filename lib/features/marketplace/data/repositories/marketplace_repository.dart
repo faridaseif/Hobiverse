@@ -1,5 +1,6 @@
 // Owner: M1.
 import '../../../../core/constants/enums.dart';
+import '../models/hobby_option.dart';
 import '../models/listing.dart';
 import '../models/listing_image.dart';
 import '../models/review.dart';
@@ -11,6 +12,9 @@ import 'listings_repository.dart';
 abstract class MarketplaceRepository implements ListingsRepository {
   /// The id of the signed-in user.
   String get currentUserId;
+
+  /// The hobbies a listing can belong to, by name.
+  Future<List<HobbyOption>> getHobbies();
 
   /// One listing, or null if it no longer exists.
   Future<Listing?> getListingById(String id);
