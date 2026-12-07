@@ -1,12 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Shared widget. Owner: Member 3.
+/// Shown while a screen is loading its data.
 class LoadingState extends StatelessWidget {
+  /// Creates the loading state.
   const LoadingState({super.key});
 
+  /// Draws a centered spinner.
   @override
   Widget build(BuildContext context) {
-    // TODO(M3): implement from Figma.
-    return const SizedBox.shrink();
+    return const Center(child: CircularProgressIndicator());
   }
 }

@@ -1,12 +1,26 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Shared widget. Owner: Member 3.
-class ErrorState extends StatelessWidget {
-  const ErrorState({super.key});
+import '../../l10n/app_localizations.dart';
+import 'empty_state.dart';
 
+/// Shown when loading fails, with a button to try again.
+class ErrorState extends StatelessWidget {
+  /// Creates the state. Without a [message] a general one is shown.
+  const ErrorState({super.key, this.message, this.onRetry});
+
+  final String? message;
+  final VoidCallback? onRetry;
+
+  /// Draws the error message and the retry button.
   @override
   Widget build(BuildContext context) {
-    // TODO(M3): implement from Figma.
-    return const SizedBox.shrink();
+    final l10n = AppLocalizations.of(context)!;
+
+    return EmptyState(
+      icon: Icons.error_outline,
+      message: message ?? l10n.somethingWentWrong,
+      actionLabel: l10n.tryAgain,
+      onAction: onRetry,
+    );
   }
 }

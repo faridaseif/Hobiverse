@@ -1,9 +1,21 @@
 import 'package:material_ui/material_ui.dart';
 
-/// TODO(M3): replace these with the colours from the Figma theme.
+/// "The Cozy Hobby Club" palette from Figma. The only place colors are written.
 abstract class AppColors {
-  static const primary = Color(0xFF6750A4);
-  static const secondary = Color(0xFF625B71);
-  static const background = Color(0xFFFFFBFE);
+  // Brand accents, the same in light and dark mode.
+  static const terracotta = Color(0xFFC47C5A); // primary
+  static const sage = Color(0xFF637A59); // secondary
+  static const sand = Color(0xFFE5C598); // tertiary
+
+  // Neutrals.
+  static const cream = Color(0xFFF8F3E9); // light background, dark text
+  static const darkBrown = Color(0xFF443B33); // light text, dark background
+  static const white = Color(0xFFFFFFFF); // light cards
+
+  // Not in the Figma palette: a lighter brown so cards stand out in dark mode.
+  static const lightBrown = Color(0xFF54493F);
+
+  // Not in the Figma palette: red for error messages and borders.
   static const error = Color(0xFFB3261E);
+  static const errorDark = Color(0xFFF2B8B5);
 }

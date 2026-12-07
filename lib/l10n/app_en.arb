@@ -1,5 +1,17 @@
 {
   "@@locale": "en",
   "appTitle": "Hobiverse",
-  "tagline": "Find your hobby. Find your people. Find your stuff."
+  "tagline": "Find your hobby. Find your people. Find your stuff.",
+  "somethingWentWrong": "Something went wrong.",
+  "tryAgain": "Try again",
+  "saveItem": "Save item",
+  "removeSaved": "Remove from saved",
+  "priceFree": "Free",
+  "priceSwap": "Swap",
+  "priceEgp": "EGP {price}",
+  "@priceEgp": {
+    "placeholders": {
+      "price": { "type": "String" }
+    }
+  }
 }

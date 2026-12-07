@@ -106,6 +106,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Find your hobby. Find your people. Find your stuff.'**
   String get tagline;
+
+  /// No description provided for @somethingWentWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong.'**
+  String get somethingWentWrong;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get tryAgain;
+
+  /// No description provided for @saveItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Save item'**
+  String get saveItem;
+
+  /// No description provided for @removeSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from saved'**
+  String get removeSaved;
+
+  /// No description provided for @priceFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get priceFree;
+
+  /// No description provided for @priceSwap.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap'**
+  String get priceSwap;
+
+  /// No description provided for @priceEgp.
+  ///
+  /// In en, this message translates to:
+  /// **'EGP {price}'**
+  String priceEgp(String price);
 }
 
 class _AppLocalizationsDelegate

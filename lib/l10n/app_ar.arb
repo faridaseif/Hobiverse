@@ -1,5 +1,12 @@
 {
   "@@locale": "ar",
   "appTitle": "هوبيفيرس",
-  "tagline": "لاقي هوايتك. لاقي ناسك. لاقي حاجتك."
+  "tagline": "لاقي هوايتك. لاقي ناسك. لاقي حاجتك.",
+  "somethingWentWrong": "حصلت مشكلة.",
+  "tryAgain": "حاول تاني",
+  "saveItem": "احفظ",
+  "removeSaved": "شيل من المحفوظات",
+  "priceFree": "ببلاش",
+  "priceSwap": "تبديل",
+  "priceEgp": "{price} ج.م"
 }
