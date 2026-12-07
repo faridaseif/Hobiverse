@@ -58,15 +58,28 @@ test/
 - No hard-coded colours, sizes or strings: use `AppTheme`, `AppSpacing` and the l10n files.
 
 ## Workflow
-- Each member works on their own branch: `m1`, `m2`, `m3` or `m4`. `main` is protected.
-- Before starting new work, pull `main` into your branch (replace `m1` with yours):
-  ```bash
-  git switch m1
-  git pull
-  git pull origin main
-  ```
-- When a feature works, push your branch and open a PR into `main`. PRs need 1 approval.
-- Merge with **Create a merge commit** (not squash or rebase), and keep your branch afterwards.
+- Each member works on their own branch (`m1`, `m2`, `m3`, `m4`) and only in their own feature folders (see the ownership table).
+- To share work, merge your branch into `main` directly and push.
+- A few files are shared by design: `lib/l10n/*.arb`, `pubspec.yaml` and `supabase/migrations/`. Add only what your feature needs. `lib/core/` belongs to M3 (theme, widgets) and M4 (router, the rest): ask the owner before changing it.
+
+You don't need to type git commands. Give Claude Code one of these two prompts:
+
+### "Save and share my work"
+Puts your work on GitHub and into `main`, so the team can get it.
+1. Checks that you're on your own branch.
+2. Runs `dart format lib test`, `flutter analyze` and `flutter test`. Errors or failing tests stop here: nothing is shared until they're fixed.
+3. Commits your changes and pushes your branch.
+4. Merges the latest `main` into your branch, and checks again if anything came in.
+5. Merges your branch into `main`, pushes, and switches back to your branch.
+
+### "Get the team's latest work"
+Brings what others have shared into your branch. Run it before starting something new.
+1. Checks that you're on your own branch, and commits any unfinished changes there first.
+2. Pulls your branch, then merges the latest `main` into it.
+3. Runs `flutter pub get` and `dart run build_runner build`.
+4. Tells you what changed, including any new migration. It doesn't touch the database.
+
+If a merge has a conflict in another member's files, stop and ask that member. Never force-push.
 
 ## Ownership
 | Member | Modules | Cross-cutting role |
