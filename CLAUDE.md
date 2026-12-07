@@ -92,6 +92,9 @@ supabase/functions/       edge functions
 - M4 → M1/M2: ChatRepository.openConversation(otherUserId, listingId?)
 
 ## Workflow
-- Branches: `main` (protected) ← `develop` ← `feature/m<n>-<short-name>`. PRs need 1 approval.
+- Branches: `main` (protected) plus one long-lived branch per member: `m1`, `m2`, `m3`, `m4`. There is no `develop` branch and there are no feature branches.
+- Each member works on their own branch and opens a PR into `main` when a feature works. PRs need 1 approval.
+- Before starting new work, pull `main` into your branch: `git switch m<n>`, `git pull`, `git pull origin main`.
+- Merge PRs with **Create a merge commit** (not squash or rebase), and don't delete the `m<n>` branch afterwards.
 - Before finishing a task, run: `dart format lib test`, `flutter analyze`, `flutter test`.
 - Keep changes inside the feature you were asked to work on. If another module's contract needs to change, say so instead of editing it.
