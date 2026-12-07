@@ -74,10 +74,10 @@ abstract class AppTheme {
         titleTextStyle: text.titleLarge,
       ),
 
-      // Pill buttons in terracotta with white bold text.
+      // Pill buttons in darker terracotta with white bold text.
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: colors.primary,
+          backgroundColor: AppColors.terracottaDark,
           foregroundColor: colors.onPrimary,
           elevation: 0,
           minimumSize: const Size(0, AppSizes.buttonHeight),
@@ -97,11 +97,11 @@ abstract class AppTheme {
         ),
       ),
 
-      // Pill chips: terracotta when selected, card color otherwise.
+      // Pill chips: darker terracotta when selected, card color otherwise.
       chipTheme: ChipThemeData(
         color: WidgetStateProperty.resolveWith(
           (states) => states.contains(WidgetState.selected)
-              ? colors.primary
+              ? AppColors.terracottaDark
               : cardColor,
         ),
         labelStyle: text.labelLarge, // unselected label
