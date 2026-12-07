@@ -106,20 +106,19 @@ class SupabaseMarketplaceRepository implements MarketplaceRepository {
       ..remove('id')
       ..remove('seller_id')
       ..remove('created_at');
-    final Map<String, dynamic>? row;
+    final List<Map<String, dynamic>> rows;
     try {
-      row = await _client
+      rows = await _client
           .from('listings')
           .update(values)
           .eq('id', listing.id)
-          .select(_columns)
-          .maybeSingle();
+          .select(_columns);
     } catch (e) {
       throw _error(e, 'Could not save the listing. Check the title and price');
     }
     // Nothing changes if the listing is not yours.
-    if (row == null) throw Exception('This is not your listing');
-    return Listing.fromMap(row);
+    if (rows.isEmpty) throw Exception('This is not your listing');
+    return Listing.fromMap(rows.first);
   }
 
   @override
@@ -264,21 +263,20 @@ class SupabaseMarketplaceRepository implements MarketplaceRepository {
   @override
   Future<SwapOffer> respondToSwapOffer(
       String offerId, SwapOfferStatus status) async {
-    final Map<String, dynamic>? row;
+    final List<Map<String, dynamic>> rows;
     try {
       // Only pending offers can change.
-      row = await _client
+      rows = await _client
           .from('swap_offers')
           .update({'status': status.name})
           .eq('id', offerId)
           .eq('status', 'pending')
-          .select()
-          .maybeSingle();
+          .select();
     } catch (e) {
       throw _error(e, 'You are not allowed to do this');
     }
-    if (row == null) throw Exception('This offer cannot be changed');
-    return SwapOffer.fromMap(row);
+    if (rows.isEmpty) throw Exception('This offer cannot be changed');
+    return SwapOffer.fromMap(rows.first);
   }
 
   @override
