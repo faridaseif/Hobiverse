@@ -7,6 +7,9 @@ abstract class AppColors {
   static const sage = Color(0xFF637A59); // secondary
   static const sand = Color(0xFFE5C598); // tertiary
 
+  // Darker terracotta behind white text, so it is easy to read (4.6:1).
+  static const terracottaDark = Color(0xFFA86442);
+
   // Neutrals.
   static const cream = Color(0xFFF8F3E9); // light background, dark text
   static const darkBrown = Color(0xFF443B33); // light text, dark background
