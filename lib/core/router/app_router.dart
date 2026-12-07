@@ -20,11 +20,28 @@ final routerProvider = Provider<GoRouter>((ref) {
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => ScaffoldWithNavBar(shell: shell),
         branches: [
-          StatefulShellBranch(routes: [GoRoute(path: Routes.feed, builder: (_, __) => const FeedScreen())]),
-          StatefulShellBranch(routes: [GoRoute(path: Routes.marketplace, builder: (_, __) => const MarketplaceScreen())]),
-          StatefulShellBranch(routes: [GoRoute(path: Routes.communities, builder: (_, __) => const CommunitiesScreen())]),
-          StatefulShellBranch(routes: [GoRoute(path: Routes.messages, builder: (_, __) => const ConversationsScreen())]),
-          StatefulShellBranch(routes: [GoRoute(path: Routes.profile, builder: (_, __) => const ProfileScreen())]),
+          StatefulShellBranch(routes: [
+            GoRoute(path: Routes.feed, builder: (_, __) => const FeedScreen())
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(
+                path: Routes.marketplace,
+                builder: (_, __) => const MarketplaceScreen())
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(
+                path: Routes.communities,
+                builder: (_, __) => const CommunitiesScreen())
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(
+                path: Routes.messages,
+                builder: (_, __) => const ConversationsScreen())
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(
+                path: Routes.profile, builder: (_, __) => const ProfileScreen())
+          ]),
         ],
       ),
     ],

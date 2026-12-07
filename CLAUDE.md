@@ -49,15 +49,41 @@ supabase/functions/       edge functions
 
 ## Database conventions
 - `uuid` primary keys (`gen_random_uuid()`), `created_at timestamptz default now()`, snake_case.
-- **RLS enabled on every table.** Signed-in users can read public content (listings, posts, events, profiles); only the owner (`auth.uid()`) can insert, update or delete their rows. Messages are visible only to conversation members.
-- Storage buckets: `avatars`, `listing-images`, `post-images`, `chat-images`. Object paths start with `{user_id}/`.
-- Planned tables:
+- **RLS enabled on every table**, plus explicit `grant`s: a new table needs both, or the app gets "permission denied". Signed-in users can read public content (listings, posts, events, profiles); only the owner (`auth.uid()`) can insert, update or delete their rows. Messages are visible only to conversation members.
+- Storage buckets: `avatars`, `listing-images`, `post-images`, `chat-images`. Object paths start with `{user_id}/`; chat images use `{user_id}/{conversation_id}/`. Avatar, listing and post images are viewable by anyone with the URL; `chat-images` is private (use signed URLs). Max 5 MB, JPEG/PNG/WebP only.
+- Tables (all created in `supabase/migrations`):
   - shared: governorates, hobbies
   - M4: profiles, user_hobbies, conversations, conversation_members, messages, notifications, device_tokens
   - M1: listings, listing_images, swap_offers, saved_listings, reviews
   - M2: posts, post_images, comments, post_likes, follows, events, event_rsvps, reports
   - M3: hobby_guides
-- Notifications: features insert a row into `notifications` (type: message, swap_offer, comment, like, follow, rsvp, review). M4's trigger + Edge Function sends the push.
+- Notifications: **database triggers create every row** (type: message, swap_offer, comment, like, follow, rsvp, review). The app never inserts into `notifications`; it only reads, marks as read and deletes. M4's trigger on `notifications` + Edge Function sends the push.
+
+## Database decisions (final)
+**Everyone**
+- Some writes go through a database function (`supabase.rpc(...)`), because direct writes are blocked: `open_conversation`, `register_device_token`, `mark_best_answer`.
+- Profile and listing coordinates are rounded to about 1 km, because every signed-in user can read them. Event venues are exact.
+- Notifications store no text. The app builds it from `type` + `actor_id` in the user's language. `entity_id` is what to open: message → conversation, swap_offer → swap offer, comment/like → post, rsvp → event, review → review, follow → null (open the actor's profile). The target may have been deleted, so handle "not found".
+
+**M1: marketplace**
+- Price: `sell` > 0, `giveaway` = 0 (so budget filters include giveaways), `swap` = null.
+- Swap offers: one pending offer per user per listing. The offerer can cancel; the seller can accept or decline. Accepting sets both listings to `reserved`, and fails if either is no longer active. The seller sets `sold`.
+- Reviews are allowed between the seller and the other person when (a) the listing is `sold` and both have messaged in a chat about it, or (b) the seller accepted that person's swap offer on it. One review per person per listing.
+
+**M2: community, events**
+- Comments have one level of replies (`parent_id` must be a top-level comment on the same post).
+- Best answer: `mark_best_answer(target_comment_id, is_best)`. Post author only, `question` posts only, one per post.
+- An RSVP row means "going"; cancelling deletes it. The database rejects RSVPs to a full event.
+- Reports are handled in the Supabase dashboard; there is no in-app moderation.
+
+**M3: discovery, onboarding, feed**
+- Starter-kit essentials are in `hobby_guides.starter_items` (JSON): `[{name_en, name_ar, est_price, essential}]`. Match them to real items through `ListingsRepository`.
+- `governorates` and `hobbies` are readable before sign-in. Guides are read-only in the app.
+
+**M4: auth, profile, chat, notifications**
+- A trigger creates the profile row at sign-up, so **update** the profile and never insert or upsert it. Pass `username`, `full_name` and `avatar_url` in the sign-up `data`. A missing or taken username becomes `user_xxxxxxxxxxxx`, so let the user change it in onboarding.
+- One conversation per pair of users **per listing**. Always use `open_conversation(other_user_id, about_listing_id)`; it returns the existing one or creates it.
+- Register push tokens with `register_device_token(device_token, device)` after every sign-in, and delete the token on sign-out.
 
 ## Cross-module contracts
 - M4 → all: AuthRepository.currentUser, ProfileRepository.getProfile(id), LocationService (current governorate, nearby search)
