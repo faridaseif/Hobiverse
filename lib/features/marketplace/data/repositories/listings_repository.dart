@@ -1,7 +1,18 @@
-/// CONTRACT for marketplace. Owner: M1.
-/// Other members use ONLY this interface, never the tables directly.
-/// Agree on the method signatures in week 1, then keep them stable.
+// CONTRACT for marketplace. Owner: M1.
+// Other members use ONLY this interface, never the tables directly.
+import '../../../../core/constants/enums.dart';
+import '../models/listing.dart';
+
+/// Read access to listings for other features (for example M3's starter kits).
 abstract class ListingsRepository {
-  // TODO(M1): add the methods, e.g.
-  // Future<List<Listing>> getListings({List<String>? hobbyIds, double? maxPrice, int? governorateId, int limit = 20});
+  /// Active listings, newest first. Every filter is optional.
+  /// A [maxPrice] filter keeps giveaways (price 0) and drops swaps (no price).
+  Future<List<Listing>> getListings({
+    List<String>? hobbyIds,
+    double? maxPrice,
+    ListingType? type,
+    int? governorateId,
+    String? searchText,
+    int limit = 20,
+  });
 }
