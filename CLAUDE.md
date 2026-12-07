@@ -5,11 +5,20 @@ Hobiverse is a mobile app for Egypt that combines a **hobby marketplace** (buy, 
 Tagline: "Find your hobby. Find your people. Find your stuff."
 Hobby categories: photography, art, crochet, music, gaming, baking, plants, sports, LEGO, crafts.
 
+## Code style: course-friendly (all members must follow)
+- **Models:** don't use freezed or json_serializable. Models are plain Dart classes with `final` fields, a constructor with named required parameters, a `factory fromMap(Map<String, dynamic>)` and `toMap()`.
+- **State:** Riverpod only: `Notifier`/`AsyncNotifier` with `NotifierProvider`/`AsyncNotifierProvider`, `ConsumerWidget`/`ConsumerStatefulWidget`, `ref.watch`/`ref.read`. No code generation (no riverpod_generator).
+- **Navigation:** inside a feature, use `Navigator.push` + `MaterialPageRoute`. go_router is only for the bottom-nav tabs.
+- **Widgets:** use the ones taught in the course: `Scaffold`, `AppBar`, `GridView.builder`/`ListView.builder`, `Card`, `ListTile`, `Form` + `TextFormField` with validators, `DropdownButtonFormField`, `RefreshIndicator`, `Dismissible`, `CachedNetworkImage`, `SnackBar`, `AlertDialog`, `CircularProgressIndicator`.
+- **Async:** use `async`/`await` with `try`/`catch`. No complex stream transformations, extension methods, or generics beyond `List<T>`/`Future<T>`.
+- **Images:** compress with image_picker: `imageQuality: 70` and `maxWidth: 1080`.
+- **Files and comments:** keep each file short. Add a short comment above every class and public method explaining what it does in plain English.
+
 ## Tech stack (fixed: do not suggest alternatives)
 - **Flutter** (Dart 3, Material 3) + **Supabase** (Auth, Postgres, Storage, Realtime, Edge Functions)
 - State: **flutter_riverpod** · Routing: **go_router** (StatefulShellRoute bottom nav)
-- Models: **freezed + json_serializable** (run `dart run build_runner build`)
-- Images: image_picker, flutter_image_compress (compress before upload), cached_network_image
+- Models: plain Dart classes with `fromMap`/`toMap` (no code generation)
+- Images: image_picker (compresses before upload), cached_network_image
 - Location: geolocator + governorate picker · Maps: flutter_map (OpenStreetMap)
 - Push: firebase_messaging + a Supabase Edge Function (Supabase has no native push)
 - Languages: **English + Arabic (RTL)** via flutter_localizations / intl, strings in `lib/l10n/*.arb`
@@ -19,7 +28,7 @@ Hobby categories: photography, art, crochet, music, gaming, baking, plants, spor
 ```
 lib/core/        constants/ (enums, bucket names) router/ supabase/ theme/ utils/ widgets/
 lib/features/<feature>/
-  data/models/            freezed models
+  data/models/            plain Dart models
   data/repositories/      <x>_repository.dart (abstract contract)
                           mock_<x>_repository.dart (fake data)
                           supabase_<x>_repository.dart (real impl)
@@ -110,7 +119,7 @@ Puts your work on GitHub and into `main`, so the team can get it.
 Brings what others have shared into your branch. Run it before starting something new.
 1. Checks that you're on your own branch, and commits any unfinished changes there first.
 2. Pulls your branch, then merges the latest `main` into it.
-3. Runs `flutter pub get` and `dart run build_runner build`.
+3. Runs `flutter pub get`.
 4. Tells you what changed, including any new migration. It doesn't touch the database.
 
 If a merge has a conflict in another member's files, stop and ask that member. Never force-push.

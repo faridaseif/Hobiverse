@@ -17,11 +17,7 @@ the core setup and empty feature modules, ready for the 4 members to work in par
    flutter pub get
    flutter pub upgrade --major-versions
    ```
-5. Generate the code (freezed/json):
-   ```bash
-   dart run build_runner build
-   ```
-6. Run it: `flutter run`
+5. Run it: `flutter run`
 
 ## Folder structure
 ```
@@ -40,7 +36,7 @@ lib/
     marketplace/                                     -> Member 1
     community/ events/                               -> Member 2
     discovery/ onboarding/ feed/                     -> Member 3
-      data/models/          freezed models
+      data/models/          plain Dart models
       data/repositories/    <name>_repository.dart (contract) + mock + supabase impl
       presentation/screens/ presentation/widgets/ presentation/providers/
   l10n/                     app_en.arb, app_ar.arb
@@ -53,6 +49,7 @@ test/
 ```
 
 ## Rules
+- Follow **Code style: course-friendly** in [CLAUDE.md](CLAUDE.md).
 - A feature **never** queries another feature's tables. It uses that feature's repository.
 - Every repository has a **mock** implementation so nobody is blocked.
 - No hard-coded colours, sizes or strings: use `AppTheme`, `AppSpacing` and the l10n files.
@@ -76,7 +73,7 @@ Puts your work on GitHub and into `main`, so the team can get it.
 Brings what others have shared into your branch. Run it before starting something new.
 1. Checks that you're on your own branch, and commits any unfinished changes there first.
 2. Pulls your branch, then merges the latest `main` into it.
-3. Runs `flutter pub get` and `dart run build_runner build`.
+3. Runs `flutter pub get`.
 4. Tells you what changed, including any new migration. It doesn't touch the database.
 
 If a merge has a conflict in another member's files, stop and ask that member. Never force-push.
