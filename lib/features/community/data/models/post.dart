@@ -1,3 +1,3 @@
-// Owner: M2. Convert this to a freezed model:
-// @freezed class Post with _$Post { ... }
+// Owner: M2. TODO: add final fields, a constructor, fromMap and toMap (see CLAUDE.md).
+/// A community post.
 class Post {}

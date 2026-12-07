@@ -1,3 +1,3 @@
-// Owner: M1. Convert this to a freezed model:
-// @freezed class Review with _$Review { ... }
+// Owner: M1. TODO: add final fields, a constructor, fromMap and toMap (see CLAUDE.md).
+/// A review left after a deal.
 class Review {}

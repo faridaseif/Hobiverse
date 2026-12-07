@@ -1,3 +1,3 @@
-// Owner: M2. Convert this to a freezed model:
-// @freezed class Event with _$Event { ... }
+// Owner: M2. TODO: add final fields, a constructor, fromMap and toMap (see CLAUDE.md).
+/// A workshop or meetup.
 class Event {}

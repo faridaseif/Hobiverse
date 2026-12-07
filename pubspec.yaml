@@ -17,11 +17,8 @@ dependencies:
   supabase_flutter:
   flutter_riverpod:
   go_router:
-  freezed_annotation:
-  json_annotation:
   flutter_dotenv:
   image_picker:
-  flutter_image_compress:
   cached_network_image:
   geolocator:
   flutter_map:
@@ -35,9 +32,6 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints:
-  build_runner:
-  freezed:
-  json_serializable:
 
 flutter:
   uses-material-design: true

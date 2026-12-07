@@ -12,7 +12,6 @@ jobs:
           channel: stable
       - run: cp .env.example .env
       - run: flutter pub get
-      - run: dart run build_runner build
       - run: dart format --output=none --set-exit-if-changed lib test
       # Errors still fail. Warnings are allowed while the repository stubs have unused
       # _client fields; remove the flag once they are all implemented.

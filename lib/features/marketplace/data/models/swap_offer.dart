@@ -1,3 +1,3 @@
-// Owner: M1. Convert this to a freezed model:
-// @freezed class SwapOffer with _$SwapOffer { ... }
+// Owner: M1. TODO: add final fields, a constructor, fromMap and toMap (see CLAUDE.md).
+/// An offer to swap one listing for another.
 class SwapOffer {}

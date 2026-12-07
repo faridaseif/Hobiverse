@@ -1,3 +1,3 @@
-// Owner: M4. Convert this to a freezed model:
-// @freezed class Profile with _$Profile { ... }
+// Owner: M4. TODO: add final fields, a constructor, fromMap and toMap (see CLAUDE.md).
+/// A user's public profile.
 class Profile {}
