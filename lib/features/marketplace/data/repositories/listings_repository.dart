@@ -2,6 +2,7 @@
 // Other members use ONLY this interface, never the tables directly.
 import '../../../../core/constants/enums.dart';
 import '../models/listing.dart';
+import '../models/listing_image.dart';
 
 /// Read access to listings for other features (for example M3's starter kits).
 abstract class ListingsRepository {
@@ -15,4 +16,7 @@ abstract class ListingsRepository {
     String? searchText,
     int limit = 20,
   });
+
+  /// The web address of a listing photo, from its [ListingImage.path].
+  String getImageUrl(String path);
 }

@@ -1,5 +1,6 @@
 // Owner: M1. Sample data for the mock repository.
 import '../../../../core/constants/enums.dart';
+import '../models/hobby_option.dart';
 import '../models/listing.dart';
 import '../models/listing_image.dart';
 import '../models/review.dart';
@@ -61,6 +62,31 @@ Listing _listing(
       ),
     ],
   );
+}
+
+/// The same hobbies as supabase/seed.sql, with fake ids.
+List<HobbyOption> mockHobbies() {
+  const names = {
+    'art': ['Art', 'الرسم والفن'],
+    'baking': ['Baking', 'الخبز'],
+    'crafts': ['Crafts', 'الحرف اليدوية'],
+    'crochet': ['Crochet', 'الكروشيه'],
+    'gaming': ['Gaming', 'الألعاب'],
+    'lego': ['LEGO', 'ليجو'],
+    'music': ['Music', 'الموسيقى'],
+    'photography': ['Photography', 'التصوير'],
+    'plants': ['Plants', 'النباتات'],
+    'sports': ['Sports', 'الرياضة'],
+  };
+  return [
+    for (final slug in names.keys)
+      HobbyOption(
+        id: 'hobby-$slug',
+        slug: slug,
+        nameEn: names[slug]![0],
+        nameAr: names[slug]![1],
+      ),
+  ];
 }
 
 /// Sample listings from around Egypt, with prices in EGP.
