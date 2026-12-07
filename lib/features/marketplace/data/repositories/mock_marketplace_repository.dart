@@ -1,0 +1,281 @@
+// Owner: M1.
+import '../../../../core/constants/enums.dart';
+import '../models/listing.dart';
+import '../models/listing_image.dart';
+import '../models/review.dart';
+import '../models/swap_offer.dart';
+import 'marketplace_repository.dart';
+import 'mock_marketplace_data.dart';
+
+/// Keeps fake data in memory and follows the same rules as the database.
+class MockMarketplaceRepository implements MarketplaceRepository {
+  final List<Listing> _listings = mockListings();
+  final List<SwapOffer> _offers = mockSwapOffers();
+  final List<Review> _reviews = mockReviews();
+  final List<String> _savedIds = ['listing-1', 'listing-5']; // oldest first
+  int _nextId = 100;
+
+  @override
+  String get currentUserId => mockMe;
+
+  @override
+  Future<List<Listing>> getListings({
+    List<String>? hobbyIds,
+    double? maxPrice,
+    ListingType? type,
+    int? governorateId,
+    String? searchText,
+    int limit = 20,
+  }) async {
+    final search = (searchText ?? '').trim().toLowerCase();
+    final result = _listings.where((l) {
+      if (l.status != ListingStatus.active) return false;
+      if (hobbyIds != null && hobbyIds.isNotEmpty) {
+        if (!hobbyIds.contains(l.hobbyId)) return false;
+      }
+      if (maxPrice != null && (l.price == null || l.price! > maxPrice)) {
+        return false;
+      }
+      if (type != null && l.type != type) return false;
+      if (governorateId != null && l.governorateId != governorateId) {
+        return false;
+      }
+      return '${l.title} ${l.description}'.toLowerCase().contains(search);
+    }).toList();
+    result.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+    return result.take(limit).toList();
+  }
+
+  @override
+  Future<Listing?> getListingById(String id) async {
+    final index = _listings.indexWhere((l) => l.id == id);
+    return index == -1 ? null : _listings[index];
+  }
+
+  @override
+  Future<Listing> createListing(Listing listing) async {
+    _checkListing(listing);
+    final saved = Listing.fromMap({
+      ...listing.toMap(),
+      'id': 'listing-${_nextId++}',
+      'seller_id': currentUserId,
+      'status': ListingStatus.active.name,
+      'created_at': DateTime.now().toIso8601String(),
+    });
+    _listings.add(saved);
+    return saved;
+  }
+
+  @override
+  Future<Listing> updateListing(Listing listing) async {
+    final old = _myListing(listing.id);
+    _checkListing(listing);
+    // The seller, date and photos cannot be changed here.
+    final saved = Listing.fromMap({
+      ...listing.toMap(),
+      'seller_id': old.sellerId,
+      'created_at': old.createdAt.toIso8601String(),
+    }).copyWith(images: old.images);
+    _replaceListing(saved);
+    return saved;
+  }
+
+  @override
+  Future<void> deleteListing(String id) async {
+    _myListing(id);
+    _listings.removeWhere((l) => l.id == id);
+    _savedIds.remove(id);
+    _offers.removeWhere((o) => o.listingId == id || o.offeredListingId == id);
+  }
+
+  @override
+  Future<ListingImage> uploadListingImage(
+      String listingId, String filePath) async {
+    final listing = _myListing(listingId);
+    final image = ListingImage(
+      id: 'image-${_nextId++}',
+      listingId: listingId,
+      path: filePath, // the mock keeps the local file path
+      position: listing.images.length,
+      createdAt: DateTime.now(),
+    );
+    _replaceListing(listing.copyWith(images: [...listing.images, image]));
+    return image;
+  }
+
+  @override
+  Future<List<Listing>> getSavedListings() async {
+    return [for (final id in _savedIds.reversed) _findListing(id)];
+  }
+
+  @override
+  Future<bool> toggleSaved(String listingId) async {
+    if (_savedIds.remove(listingId)) return false;
+    _findListing(listingId);
+    _savedIds.add(listingId);
+    return true;
+  }
+
+  @override
+  Future<List<SwapOffer>> getSwapOffers() async {
+    final result = _offers.where((o) {
+      return o.offererId == currentUserId ||
+          _findListing(o.listingId).sellerId == currentUserId;
+    }).toList();
+    result.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+    return result;
+  }
+
+  @override
+  Future<SwapOffer> sendSwapOffer({
+    required String listingId,
+    String? offeredListingId,
+    String? message,
+  }) async {
+    final listing = _findListing(listingId);
+    if (listing.type != ListingType.swap ||
+        listing.status != ListingStatus.active ||
+        listing.sellerId == currentUserId) {
+      throw Exception('You cannot offer a swap on this listing');
+    }
+    if (offeredListingId == null && (message ?? '').trim().isEmpty) {
+      throw Exception('Offer one of your listings or write a message');
+    }
+    if (offeredListingId != null &&
+        (offeredListingId == listingId ||
+            _myListing(offeredListingId).status != ListingStatus.active)) {
+      throw Exception('The listing you offered is not available');
+    }
+    final alreadySent = _offers.any((o) =>
+        o.listingId == listingId &&
+        o.offererId == currentUserId &&
+        o.status == SwapOfferStatus.pending);
+    if (alreadySent) {
+      throw Exception('You already have a pending offer on this listing');
+    }
+
+    final offer = SwapOffer(
+      id: 'offer-${_nextId++}',
+      listingId: listingId,
+      offererId: currentUserId,
+      offeredListingId: offeredListingId,
+      message: message,
+      status: SwapOfferStatus.pending,
+      createdAt: DateTime.now(),
+    );
+    _offers.add(offer);
+    return offer;
+  }
+
+  @override
+  Future<SwapOffer> respondToSwapOffer(
+      String offerId, SwapOfferStatus status) async {
+    final index = _offers.indexWhere((o) => o.id == offerId);
+    if (index == -1) throw Exception('Offer not found');
+    final offer = _offers[index];
+    if (offer.status != SwapOfferStatus.pending ||
+        status == SwapOfferStatus.pending) {
+      throw Exception('This offer cannot be changed');
+    }
+    final allowedUser = status == SwapOfferStatus.cancelled
+        ? offer.offererId
+        : _findListing(offer.listingId).sellerId;
+    if (allowedUser != currentUserId) {
+      throw Exception('You are not allowed to do this');
+    }
+
+    if (status == SwapOfferStatus.accepted) {
+      final offeredId = offer.offeredListingId;
+      final both = [
+        _findListing(offer.listingId),
+        if (offeredId != null) _findListing(offeredId),
+      ];
+      // Check both before changing either one.
+      if (both.any((l) => l.status != ListingStatus.active)) {
+        throw Exception('A listing in this swap is no longer available');
+      }
+      for (final listing in both) {
+        _replaceListing(listing.copyWith(status: ListingStatus.reserved));
+      }
+    }
+
+    _offers[index] = offer.copyWith(status: status);
+    return _offers[index];
+  }
+
+  @override
+  Future<List<Review>> getReviewsForUser(String userId) async {
+    final result = _reviews.where((r) => r.revieweeId == userId).toList();
+    result.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+    return result;
+  }
+
+  @override
+  Future<Review> addReview({
+    required String revieweeId,
+    required String listingId,
+    required int rating,
+    String? comment,
+  }) async {
+    if (rating < 1 || rating > 5) throw Exception('Rating must be 1 to 5');
+    if (revieweeId == currentUserId) {
+      throw Exception('You cannot review yourself');
+    }
+    final listing = _findListing(listingId);
+    final people = [currentUserId, revieweeId];
+    final swapped = _offers.any((o) =>
+        o.listingId == listingId &&
+        o.status == SwapOfferStatus.accepted &&
+        people.contains(o.offererId));
+    // The database also checks that a sold item's buyer chatted with the seller.
+    if (!people.contains(listing.sellerId) ||
+        (listing.status != ListingStatus.sold && !swapped)) {
+      throw Exception('You can only review after a deal');
+    }
+    final alreadyReviewed = _reviews.any((r) =>
+        r.reviewerId == currentUserId &&
+        r.revieweeId == revieweeId &&
+        r.listingId == listingId);
+    if (alreadyReviewed) throw Exception('You already reviewed this deal');
+
+    final review = Review(
+      id: 'review-${_nextId++}',
+      reviewerId: currentUserId,
+      revieweeId: revieweeId,
+      listingId: listingId,
+      rating: rating,
+      comment: comment,
+      createdAt: DateTime.now(),
+    );
+    _reviews.add(review);
+    return review;
+  }
+
+  // Finds a listing or throws.
+  Listing _findListing(String id) {
+    return _listings.firstWhere((l) => l.id == id,
+        orElse: () => throw Exception('Listing not found'));
+  }
+
+  // Finds a listing and makes sure it belongs to me.
+  Listing _myListing(String id) {
+    final listing = _findListing(id);
+    if (listing.sellerId != currentUserId) {
+      throw Exception('This is not your listing');
+    }
+    return listing;
+  }
+
+  void _replaceListing(Listing listing) {
+    final index = _listings.indexWhere((l) => l.id == listing.id);
+    _listings[index] = listing;
+  }
+
+  // A sale needs a price above 0. The model already handles the other types.
+  void _checkListing(Listing listing) {
+    if (listing.title.trim().isEmpty) throw Exception('A title is required');
+    if (listing.type == ListingType.sell && (listing.price ?? 0) <= 0) {
+      throw Exception('A listing for sale needs a price above 0');
+    }
+  }
+}
