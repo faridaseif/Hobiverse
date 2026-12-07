@@ -13,4 +13,27 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tagline => 'لاقي هوايتك. لاقي ناسك. لاقي حاجتك.';
+
+  @override
+  String get somethingWentWrong => 'حصلت مشكلة.';
+
+  @override
+  String get tryAgain => 'حاول تاني';
+
+  @override
+  String get saveItem => 'احفظ';
+
+  @override
+  String get removeSaved => 'شيل من المحفوظات';
+
+  @override
+  String get priceFree => 'ببلاش';
+
+  @override
+  String get priceSwap => 'تبديل';
+
+  @override
+  String priceEgp(String price) {
+    return '$price ج.م';
+  }
 }

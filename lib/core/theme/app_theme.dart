@@ -1,14 +1,155 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'app_colors.dart';
+import 'app_spacing.dart';
 import 'app_text_styles.dart';
 
-/// Owner: Member 3. Fill this in from the Figma theme.
+/// Light and dark themes for the whole app.
 abstract class AppTheme {
-  static ThemeData get light => ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primary),
-        textTheme: AppTextStyles.textTheme,
-        // TODO(M3): set a fontFamily that supports Arabic (e.g. Cairo).
+  /// Cream background, white cards, dark brown text.
+  static ThemeData get light => _build(
+        const ColorScheme.light(
+          primary: AppColors.terracotta,
+          onPrimary: AppColors.white,
+          secondary: AppColors.sage,
+          onSecondary: AppColors.white,
+          tertiary: AppColors.sand,
+          onTertiary: AppColors.darkBrown,
+          surface: AppColors.cream,
+          onSurface: AppColors.darkBrown,
+          onSurfaceVariant: AppColors.darkBrown,
+          surfaceContainerLowest: AppColors.white, // cards and fields
+          outline: AppColors.sage,
+          outlineVariant: AppColors.sand,
+          error: AppColors.error,
+          onError: AppColors.white,
+        ),
       );
+
+  /// Dark brown background, cream text, same accents.
+  static ThemeData get dark => _build(
+        const ColorScheme.dark(
+          primary: AppColors.terracotta,
+          onPrimary: AppColors.white,
+          secondary: AppColors.sage,
+          onSecondary: AppColors.white,
+          tertiary: AppColors.sand,
+          onTertiary: AppColors.darkBrown,
+          surface: AppColors.darkBrown,
+          onSurface: AppColors.cream,
+          onSurfaceVariant: AppColors.cream,
+          surfaceContainerLowest: AppColors.lightBrown, // cards and fields
+          outline: AppColors.sand,
+          outlineVariant: AppColors.sage,
+          error: AppColors.errorDark,
+          onError: AppColors.darkBrown,
+        ),
+      );
+
+  // Builds a theme from a color scheme, so light and dark share all styles.
+  static ThemeData _build(ColorScheme colors) {
+    final text = AppTextStyles.textTheme(colors.onSurface);
+    final cardColor = colors.surfaceContainerLowest;
+
+    // Rounded text field border, in the given color.
+    OutlineInputBorder fieldBorder(Color color) => OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+          borderSide: BorderSide(color: color),
+        );
+
+    return ThemeData(
+      useMaterial3: true,
+      colorScheme: colors,
+      scaffoldBackgroundColor: colors.surface,
+      textTheme: text,
+      iconTheme: IconThemeData(color: colors.onSurface),
+
+      // Flat top bar in the background color.
+      appBarTheme: AppBarTheme(
+        backgroundColor: colors.surface,
+        foregroundColor: colors.onSurface,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        titleTextStyle: text.titleLarge,
+      ),
+
+      // Pill buttons in terracotta with white bold text.
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: colors.primary,
+          foregroundColor: colors.onPrimary,
+          elevation: 0,
+          minimumSize: const Size(0, AppSizes.buttonHeight),
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+          shape: const StadiumBorder(),
+          textStyle: text.titleMedium,
+        ),
+      ),
+
+      // Rounded cards without shadows.
+      cardTheme: CardThemeData(
+        color: cardColor,
+        elevation: 0,
+        clipBehavior: Clip.antiAlias,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+        ),
+      ),
+
+      // Pill chips: terracotta when selected, card color otherwise.
+      chipTheme: ChipThemeData(
+        color: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? colors.primary
+              : cardColor,
+        ),
+        labelStyle: text.labelLarge, // unselected label
+        secondaryLabelStyle: text.labelLarge!.copyWith(
+          color: colors.onPrimary, // selected label
+        ),
+        showCheckmark: false,
+        side: BorderSide.none,
+        shape: const StadiumBorder(),
+      ),
+
+      // Rounded, filled search and form fields.
+      inputDecorationTheme: InputDecorationThemeData(
+        filled: true,
+        fillColor: cardColor,
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.lg,
+          vertical: AppSpacing.md,
+        ),
+        border: fieldBorder(Colors.transparent),
+        enabledBorder: fieldBorder(Colors.transparent),
+        focusedBorder: fieldBorder(colors.primary),
+        errorBorder: fieldBorder(colors.error),
+        focusedErrorBorder: fieldBorder(colors.error),
+      ),
+
+      // Bottom bar: the selected icon and label are terracotta.
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: cardColor,
+        elevation: 0,
+        indicatorColor: colors.primary.withValues(alpha: 0.15),
+        iconTheme: WidgetStateProperty.resolveWith(
+          (states) => IconThemeData(
+            color: states.contains(WidgetState.selected)
+                ? colors.primary
+                : colors.onSurface,
+          ),
+        ),
+        labelTextStyle: WidgetStateProperty.resolveWith(
+          (states) => text.labelSmall!.copyWith(
+            color: states.contains(WidgetState.selected)
+                ? colors.primary
+                : colors.onSurface,
+          ),
+        ),
+      ),
+
+      progressIndicatorTheme: ProgressIndicatorThemeData(color: colors.primary),
+    );
+  }
 }
