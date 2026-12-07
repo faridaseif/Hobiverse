@@ -56,7 +56,17 @@ test/
 - A feature **never** queries another feature's tables. It uses that feature's repository.
 - Every repository has a **mock** implementation so nobody is blocked.
 - No hard-coded colours, sizes or strings: use `AppTheme`, `AppSpacing` and the l10n files.
-- Branches: `main` (protected) <- `develop` <- `feature/m1-listing-form`. PRs need 1 approval.
+
+## Workflow
+- Each member works on their own branch: `m1`, `m2`, `m3` or `m4`. `main` is protected.
+- Before starting new work, pull `main` into your branch (replace `m1` with yours):
+  ```bash
+  git switch m1
+  git pull
+  git pull origin main
+  ```
+- When a feature works, push your branch and open a PR into `main`. PRs need 1 approval.
+- Merge with **Create a merge commit** (not squash or rebase), and keep your branch afterwards.
 
 ## Ownership
 | Member | Modules | Cross-cutting role |
