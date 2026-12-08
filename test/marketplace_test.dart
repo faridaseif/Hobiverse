@@ -60,13 +60,13 @@ void main() {
     await listings.setFilters(type: ListingType.swap);
     var shown = await container.read(listingsProvider.future);
     expect(shown.every((l) => l.type == ListingType.swap), isTrue);
-    expect(shown.any((l) => l.id == 'listing-4'), isTrue);
+    expect(shown.any((l) => l.id == 'listing-5'), isTrue);
 
     await container.read(swapOffersProvider.future);
     await container
         .read(swapOffersProvider.notifier)
         .respond('offer-1', SwapOfferStatus.accepted);
     shown = await container.read(listingsProvider.future);
-    expect(shown.any((l) => l.id == 'listing-4'), isFalse);
+    expect(shown.any((l) => l.id == 'listing-5'), isFalse);
   });
 }

@@ -36,4 +36,509 @@ class AppLocalizationsEn extends AppLocalizations {
   String priceEgp(String price) {
     return 'EGP $price';
   }
+
+  @override
+  String get marketplace => 'Marketplace';
+
+  @override
+  String get searchListings => 'Search items, hobbies…';
+
+  @override
+  String get clearSearch => 'Clear search';
+
+  @override
+  String get filters => 'Filters';
+
+  @override
+  String get allHobbies => 'All';
+
+  @override
+  String get maxPrice => 'Max price (EGP)';
+
+  @override
+  String get invalidPrice => 'Enter a number, 0 or more';
+
+  @override
+  String get listingType => 'Type';
+
+  @override
+  String get typeSell => 'For sale';
+
+  @override
+  String get governorate => 'Governorate';
+
+  @override
+  String get anyOption => 'Any';
+
+  @override
+  String get applyFilters => 'Show results';
+
+  @override
+  String get clearFilters => 'Clear filters';
+
+  @override
+  String get noListings => 'No items match your search.';
+
+  @override
+  String get sellShort => 'Sell';
+
+  @override
+  String get heroTitle => 'Discover your next hobby!';
+
+  @override
+  String heroSubtitle(String price) {
+    return 'Starter kits from $price';
+  }
+
+  @override
+  String get explore => 'Explore →';
+
+  @override
+  String get starterKitsSoon => 'Starter kits are coming soon.';
+
+  @override
+  String get categories => 'Categories';
+
+  @override
+  String get seeAll => 'See all →';
+
+  @override
+  String get moreCategories => 'More';
+
+  @override
+  String nearbyIn(String place) {
+    return 'Nearby in $place 📍';
+  }
+
+  @override
+  String get nothingNearby => 'Nothing nearby yet.';
+
+  @override
+  String get freshListings => 'Fresh listings';
+
+  @override
+  String get showAsList => 'Show as list';
+
+  @override
+  String get showAsGrid => 'Show as grid';
+
+  @override
+  String get listItem => 'List an Item';
+
+  @override
+  String get sellerFallback => 'Seller';
+
+  @override
+  String get createListingTitle => 'List an item';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get share => 'Share';
+
+  @override
+  String get copiedToShare => 'Copied. Paste it to share.';
+
+  @override
+  String get statusReserved => 'Reserved';
+
+  @override
+  String get conditionBrandNew => 'Brand new';
+
+  @override
+  String get conditionLikeNew => 'Like new';
+
+  @override
+  String get conditionGood => 'Good';
+
+  @override
+  String get conditionFair => 'Fair';
+
+  @override
+  String postedAgo(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Posted $days days ago',
+      one: 'Posted yesterday',
+      zero: 'Posted today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noReviews => 'No reviews yet';
+
+  @override
+  String ratingSummary(int count, String rating) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$rating ($count reviews)',
+      one: '$rating (1 review)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reviewsOf(String name) {
+    return 'Reviews of $name';
+  }
+
+  @override
+  String get follow => 'Follow';
+
+  @override
+  String get followSoon => 'Following is coming soon.';
+
+  @override
+  String get orTradeFor => 'Looking to trade for:';
+
+  @override
+  String get itemDetails => 'Item details';
+
+  @override
+  String get category => 'Category';
+
+  @override
+  String get condition => 'Condition';
+
+  @override
+  String get location => 'Location';
+
+  @override
+  String get moreLikeThis => 'More like this';
+
+  @override
+  String get messageSeller => 'Message';
+
+  @override
+  String get chatSoon => 'Chat coming soon';
+
+  @override
+  String get buyNow => 'Buy Now';
+
+  @override
+  String get offerSwap => 'Offer a Swap';
+
+  @override
+  String get requestItem => 'Request Item';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get markAsSold => 'Mark as sold';
+
+  @override
+  String get markedAsSold => 'Marked as sold.';
+
+  @override
+  String get deleteListing => 'Delete listing';
+
+  @override
+  String get deleteListingQuestion => 'Delete this listing?';
+
+  @override
+  String get deleteListingWarning => 'This cannot be undone.';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get listingDeleted => 'Listing deleted.';
+
+  @override
+  String get listingGone => 'This item is no longer available.';
+
+  @override
+  String get chooseItemToOffer => 'Choose one of your items';
+
+  @override
+  String get chooseItemFirst => 'Choose an item to offer first.';
+
+  @override
+  String get noItemsToOffer =>
+      'You have no active items. Write a message instead.';
+
+  @override
+  String get offerMessage => 'Message (optional)';
+
+  @override
+  String get sendOffer => 'Send offer';
+
+  @override
+  String get offerSent => 'Swap offer sent!';
+
+  @override
+  String get tradeOnly => 'Trade only';
+
+  @override
+  String get markAsSwapped => 'Mark as swapped';
+
+  @override
+  String get markAsGiven => 'Mark as given away';
+
+  @override
+  String get markedAsSwapped => 'Marked as swapped.';
+
+  @override
+  String get markedAsGiven => 'Marked as given away.';
+
+  @override
+  String get completed => 'Completed';
+
+  @override
+  String get you => 'You';
+
+  @override
+  String get yourListing => 'Your listing';
+
+  @override
+  String get yourReviews => 'Your reviews';
+
+  @override
+  String get testAs => 'Test as';
+
+  @override
+  String nowTestingAs(String name) {
+    return 'Now testing as $name';
+  }
+
+  @override
+  String get darkMode => 'Dark mode';
+
+  @override
+  String get lightMode => 'Light mode';
+
+  @override
+  String get myListings => 'My listings';
+
+  @override
+  String get savedTitle => 'Saved';
+
+  @override
+  String get mySwaps => 'My swaps';
+
+  @override
+  String get statusActive => 'Active';
+
+  @override
+  String get noListingsOfMine => 'You haven\'t listed anything yet';
+
+  @override
+  String get nothingInTab => 'Nothing here yet.';
+
+  @override
+  String get noSavedListings => 'No saved items yet.';
+
+  @override
+  String get removedFromSaved => 'Removed from saved.';
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get received => 'Received';
+
+  @override
+  String get sent => 'Sent';
+
+  @override
+  String get noOffersReceived => 'No offers received yet.';
+
+  @override
+  String get noOffersSent => 'You haven\'t sent any offers yet.';
+
+  @override
+  String get theirItem => 'Their item';
+
+  @override
+  String get yourItem => 'Your item';
+
+  @override
+  String get noItemOffered => 'No item offered';
+
+  @override
+  String get statusPending => 'Pending';
+
+  @override
+  String get statusAccepted => 'Accepted';
+
+  @override
+  String get statusDeclined => 'Declined';
+
+  @override
+  String get statusCancelled => 'Cancelled';
+
+  @override
+  String get accept => 'Accept';
+
+  @override
+  String get decline => 'Decline';
+
+  @override
+  String get cancelOffer => 'Cancel offer';
+
+  @override
+  String get acceptSwapQuestion => 'Accept this swap?';
+
+  @override
+  String get acceptSwapWarning =>
+      'The items in this swap will be marked as reserved.';
+
+  @override
+  String get editListing => 'Edit listing';
+
+  @override
+  String get photos => 'Photos';
+
+  @override
+  String get addPhotos => 'Add photos';
+
+  @override
+  String get camera => 'Camera';
+
+  @override
+  String get gallery => 'Gallery';
+
+  @override
+  String get coverPhoto => 'Cover';
+
+  @override
+  String get removePhoto => 'Remove photo';
+
+  @override
+  String get photoRequired => 'Add at least one photo';
+
+  @override
+  String get photoFailed => 'Could not add the photo.';
+
+  @override
+  String get titleLabel => 'Title';
+
+  @override
+  String get titleHint => 'e.g. Canon camera with lens';
+
+  @override
+  String get titleLength => 'Use 5 to 60 characters';
+
+  @override
+  String get categoryRequired => 'Choose a category';
+
+  @override
+  String get priceLabel => 'Price';
+
+  @override
+  String get currency => 'EGP';
+
+  @override
+  String get priceRequired => 'Enter a price above 0';
+
+  @override
+  String get tradeForLabel => 'Looking to trade for';
+
+  @override
+  String get tradeForHint => 'e.g. LEGO Creator or Architecture';
+
+  @override
+  String get tradeForRequired => 'Say what you want in return';
+
+  @override
+  String get freeInfo => 'People can request this item for free';
+
+  @override
+  String get conditionNew => 'New';
+
+  @override
+  String get conditionRequired => 'Choose the condition';
+
+  @override
+  String get descriptionLabel => 'Description';
+
+  @override
+  String get descriptionHint => 'Anything people should know (optional)';
+
+  @override
+  String get publishListing => 'Publish listing';
+
+  @override
+  String get saveChanges => 'Save changes';
+
+  @override
+  String get listingLive => 'Your listing is live!';
+
+  @override
+  String get discardChanges => 'Discard changes?';
+
+  @override
+  String get discardWarning => 'What you changed will be lost.';
+
+  @override
+  String get discard => 'Discard';
+
+  @override
+  String buyMessage(String title) {
+    return 'Hi! I\'d like to buy your $title.';
+  }
+
+  @override
+  String requestMessage(String title) {
+    return 'Hi! Could I have your $title?';
+  }
+
+  @override
+  String chatSoonWithMessage(String message) {
+    return 'Chat coming soon. Your message: $message';
+  }
+
+  @override
+  String get whoGotIt => 'Who got it?';
+
+  @override
+  String get outsideHobiverse => 'Someone outside Hobiverse';
+
+  @override
+  String get noOneAsked => 'No one has messaged you about this item yet.';
+
+  @override
+  String rateName(String name) {
+    return 'Rate $name';
+  }
+
+  @override
+  String get leaveReview => 'Leave a review';
+
+  @override
+  String get reviewComment => 'Comment (optional)';
+
+  @override
+  String get submitReview => 'Submit review';
+
+  @override
+  String get reviewSent => 'Review sent. Thank you!';
+
+  @override
+  String starCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stars',
+      one: '1 star',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get memberFallback => 'Hobiverse member';
+
+  @override
+  String get myPurchases => 'My purchases';
+
+  @override
+  String get noPurchases => 'Nothing bought yet';
 }

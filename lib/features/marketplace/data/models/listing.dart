@@ -21,6 +21,7 @@ class Listing {
     required this.lng,
     required this.createdAt,
     this.images = const [],
+    this.buyerId,
   }) : price = type == ListingType.giveaway
             ? 0
             : (type == ListingType.swap ? null : price);
@@ -40,6 +41,7 @@ class Listing {
   final double? lng;
   final DateTime createdAt;
   final List<ListingImage> images; // from the listing_images table
+  final String? buyerId; // who got it, if the deal was with a Hobiverse user
 
   /// Builds a listing from a database row, with its photos if they were loaded.
   factory Listing.fromMap(Map<String, dynamic> map) {
@@ -66,6 +68,7 @@ class Listing {
       lng: (map['lng'] as num?)?.toDouble(),
       createdAt: DateTime.parse(map['created_at'] as String),
       images: images,
+      buyerId: map['buyer_id'] as String?,
     );
   }
 
@@ -86,6 +89,7 @@ class Listing {
       'lat': lat,
       'lng': lng,
       'created_at': createdAt.toIso8601String(),
+      'buyer_id': buyerId,
     };
   }
 
@@ -107,6 +111,7 @@ class Listing {
       lng: lng,
       createdAt: createdAt,
       images: images ?? this.images,
+      buyerId: buyerId,
     );
   }
 

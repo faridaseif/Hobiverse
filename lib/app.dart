@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
+import 'core/theme/theme_mode_provider.dart';
 import 'l10n/app_localizations.dart';
 
 /// The root widget: themes, languages and the router.
@@ -18,10 +19,9 @@ class HobiverseApp extends ConsumerWidget {
     return MaterialApp.router(
       title: 'Hobiverse',
       debugShowCheckedModeBanner: false,
-      // Follow the phone's light or dark setting.
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
-      themeMode: ThemeMode.system,
+      themeMode: ref.watch(themeModeProvider),
       routerConfig: router,
       supportedLocales: const [Locale('en'), Locale('ar')],
       localizationsDelegates: const [

@@ -12,6 +12,7 @@ Hobby categories: photography, art, crochet, music, gaming, baking, plants, spor
 - **Widgets:** use the ones taught in the course: `Scaffold`, `AppBar`, `GridView.builder`/`ListView.builder`, `Card`, `ListTile`, `Form` + `TextFormField` with validators, `DropdownButtonFormField`, `RefreshIndicator`, `Dismissible`, `CachedNetworkImage`, `SnackBar`, `AlertDialog`, `CircularProgressIndicator`.
 - **Async:** use `async`/`await` with `try`/`catch`. No complex stream transformations, extension methods, or generics beyond `List<T>`/`Future<T>`.
 - **Images:** compress with image_picker: `imageQuality: 70` and `maxWidth: 1080`.
+- **Light and dark mode:** put `ThemeToggleButton` (lib/core/widgets) at the top of your main screen (Feed, Communities, Messages, Profile), as the Marketplace top bar does. Check your screens in both modes.
 - **Files and comments:** keep each file short. Add a short comment above every class and public method explaining what it does in plain English.
 
 ## Tech stack (fixed: do not suggest alternatives)
@@ -70,14 +71,15 @@ supabase/functions/       edge functions
 
 ## Database decisions (final)
 **Everyone**
-- Some writes go through a database function (`supabase.rpc(...)`), because direct writes are blocked: `open_conversation`, `register_device_token`, `mark_best_answer`.
+- Some writes go through a database function (`supabase.rpc(...)`), because direct writes are blocked: `open_conversation`, `register_device_token`, `mark_best_answer`, `complete_swap`.
 - Profile and listing coordinates are rounded to about 1 km, because every signed-in user can read them. Event venues are exact.
 - Notifications store no text. The app builds it from `type` + `actor_id` in the user's language. `entity_id` is what to open: message → conversation, swap_offer → swap offer, comment/like → post, rsvp → event, review → review, follow → null (open the actor's profile). The target may have been deleted, so handle "not found".
 
 **M1: marketplace**
+- Buyer: marking your listing `sold` also saves `buyer_id` (null = someone outside Hobiverse). It must be someone with a chat about the listing, and cannot be changed afterwards. `listing_buyer_candidates(about_listing_id)` returns who can be picked.
 - Price: `sell` > 0, `giveaway` = 0 (so budget filters include giveaways), `swap` = null.
-- Swap offers: one pending offer per user per listing. The offerer can cancel; the seller can accept or decline. Accepting sets both listings to `reserved`, and fails if either is no longer active. The seller sets `sold`.
-- Reviews are allowed between the seller and the other person when (a) the listing is `sold` and both have messaged in a chat about it, or (b) the seller accepted that person's swap offer on it. One review per person per listing.
+- Swap offers: one pending offer per user per listing. The offerer can cancel; the seller can accept or decline. Accepting sets both listings to `reserved`, and fails if either is no longer active. Either person completes the swap with `complete_swap(offer_id)`, which sets both to `sold`.
+- Reviews are allowed between the seller and the other person when (a) the listing is `sold`, that person is its recorded `buyer_id`, and both have messaged in a chat about it, or (b) the seller accepted that person's swap offer on it. One review per person per listing.
 
 **M2: community, events**
 - Comments have one level of replies (`parent_id` must be a top-level comment on the same post).
