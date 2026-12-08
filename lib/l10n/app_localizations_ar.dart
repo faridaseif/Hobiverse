@@ -36,4 +36,514 @@ class AppLocalizationsAr extends AppLocalizations {
   String priceEgp(String price) {
     return '$price ج.م';
   }
+
+  @override
+  String get marketplace => 'السوق';
+
+  @override
+  String get searchListings => 'دوّر على حاجة أو هواية…';
+
+  @override
+  String get clearSearch => 'امسح البحث';
+
+  @override
+  String get filters => 'الفلاتر';
+
+  @override
+  String get allHobbies => 'الكل';
+
+  @override
+  String get maxPrice => 'أعلى سعر (ج.م)';
+
+  @override
+  String get invalidPrice => 'اكتب رقم من صفر أو أكتر';
+
+  @override
+  String get listingType => 'النوع';
+
+  @override
+  String get typeSell => 'للبيع';
+
+  @override
+  String get governorate => 'المحافظة';
+
+  @override
+  String get anyOption => 'الكل';
+
+  @override
+  String get applyFilters => 'اعرض النتايج';
+
+  @override
+  String get clearFilters => 'امسح الفلاتر';
+
+  @override
+  String get noListings => 'مفيش حاجة مطابقة لبحثك.';
+
+  @override
+  String get sellShort => 'بيع';
+
+  @override
+  String get heroTitle => 'اكتشف هوايتك الجاية!';
+
+  @override
+  String heroSubtitle(String price) {
+    return 'أطقم البداية من $price';
+  }
+
+  @override
+  String get explore => 'استكشف ←';
+
+  @override
+  String get starterKitsSoon => 'أطقم البداية جاية قريب.';
+
+  @override
+  String get categories => 'الأقسام';
+
+  @override
+  String get seeAll => 'شوف الكل ←';
+
+  @override
+  String get moreCategories => 'المزيد';
+
+  @override
+  String nearbyIn(String place) {
+    return 'قريب منك في $place 📍';
+  }
+
+  @override
+  String get nothingNearby => 'لسه مفيش حاجة قريبة.';
+
+  @override
+  String get freshListings => 'أحدث الإعلانات';
+
+  @override
+  String get showAsList => 'اعرض كقائمة';
+
+  @override
+  String get showAsGrid => 'اعرض كشبكة';
+
+  @override
+  String get listItem => 'اعرض حاجة';
+
+  @override
+  String get sellerFallback => 'البائع';
+
+  @override
+  String get createListingTitle => 'اعرض حاجة';
+
+  @override
+  String get back => 'رجوع';
+
+  @override
+  String get share => 'مشاركة';
+
+  @override
+  String get copiedToShare => 'اتنسخ. الزقه عشان تشاركه.';
+
+  @override
+  String get statusReserved => 'محجوز';
+
+  @override
+  String get conditionBrandNew => 'جديد';
+
+  @override
+  String get conditionLikeNew => 'كأنه جديد';
+
+  @override
+  String get conditionGood => 'كويس';
+
+  @override
+  String get conditionFair => 'مقبول';
+
+  @override
+  String postedAgo(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'اتنشر من $days يوم',
+      few: 'اتنشر من $days أيام',
+      two: 'اتنشر من يومين',
+      one: 'اتنشر امبارح',
+      zero: 'اتنشر النهارده',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noReviews => 'لسه مفيش تقييمات';
+
+  @override
+  String ratingSummary(int count, String rating) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$rating ($count تقييم)',
+      few: '$rating ($count تقييمات)',
+      two: '$rating (تقييمين)',
+      one: '$rating (تقييم واحد)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reviewsOf(String name) {
+    return 'تقييمات $name';
+  }
+
+  @override
+  String get follow => 'متابعة';
+
+  @override
+  String get followSoon => 'المتابعة جاية قريب.';
+
+  @override
+  String get orTradeFor => 'عايز يبدّل بـ:';
+
+  @override
+  String get itemDetails => 'تفاصيل الحاجة';
+
+  @override
+  String get category => 'القسم';
+
+  @override
+  String get condition => 'الحالة';
+
+  @override
+  String get location => 'المكان';
+
+  @override
+  String get moreLikeThis => 'حاجات شبه دي';
+
+  @override
+  String get messageSeller => 'ابعت رسالة';
+
+  @override
+  String get chatSoon => 'الشات جاي قريب';
+
+  @override
+  String get buyNow => 'اشتري دلوقتي';
+
+  @override
+  String get offerSwap => 'اعرض تبديل';
+
+  @override
+  String get requestItem => 'اطلب الحاجة';
+
+  @override
+  String get edit => 'تعديل';
+
+  @override
+  String get markAsSold => 'علّم إنه اتباع';
+
+  @override
+  String get markedAsSold => 'اتعلّم إنه اتباع.';
+
+  @override
+  String get deleteListing => 'امسح الإعلان';
+
+  @override
+  String get deleteListingQuestion => 'تمسح الإعلان ده؟';
+
+  @override
+  String get deleteListingWarning => 'مش هتقدر ترجّعه.';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get delete => 'امسح';
+
+  @override
+  String get listingDeleted => 'الإعلان اتمسح.';
+
+  @override
+  String get listingGone => 'الحاجة دي مبقتش متاحة.';
+
+  @override
+  String get chooseItemToOffer => 'اختار حاجة من حاجاتك';
+
+  @override
+  String get chooseItemFirst => 'اختار حاجة تعرضها الأول.';
+
+  @override
+  String get noItemsToOffer => 'معندكش حاجات متاحة. اكتب رسالة بدل كده.';
+
+  @override
+  String get offerMessage => 'رسالة (اختياري)';
+
+  @override
+  String get sendOffer => 'ابعت العرض';
+
+  @override
+  String get offerSent => 'عرض التبديل اتبعت!';
+
+  @override
+  String get tradeOnly => 'تبديل بس';
+
+  @override
+  String get markAsSwapped => 'علّم إنه اتبدل';
+
+  @override
+  String get markAsGiven => 'علّم إنه اتوهب';
+
+  @override
+  String get markedAsSwapped => 'اتعلّم إنه اتبدل.';
+
+  @override
+  String get markedAsGiven => 'اتعلّم إنه اتوهب.';
+
+  @override
+  String get completed => 'خلصت';
+
+  @override
+  String get you => 'أنت';
+
+  @override
+  String get yourListing => 'إعلانك';
+
+  @override
+  String get yourReviews => 'تقييماتك';
+
+  @override
+  String get testAs => 'جرّب كـ';
+
+  @override
+  String nowTestingAs(String name) {
+    return 'بتجرّب دلوقتي كـ $name';
+  }
+
+  @override
+  String get darkMode => 'الوضع الغامق';
+
+  @override
+  String get lightMode => 'الوضع الفاتح';
+
+  @override
+  String get myListings => 'إعلاناتي';
+
+  @override
+  String get savedTitle => 'المحفوظات';
+
+  @override
+  String get mySwaps => 'تبديلاتي';
+
+  @override
+  String get statusActive => 'متاحة';
+
+  @override
+  String get noListingsOfMine => 'لسه ما أعلنتش عن أي حاجة';
+
+  @override
+  String get nothingInTab => 'مفيش حاجة هنا لسه.';
+
+  @override
+  String get noSavedListings => 'مفيش حاجات محفوظة لسه.';
+
+  @override
+  String get removedFromSaved => 'اتشالت من المحفوظات.';
+
+  @override
+  String get undo => 'تراجع';
+
+  @override
+  String get received => 'وصلتلك';
+
+  @override
+  String get sent => 'بعتها';
+
+  @override
+  String get noOffersReceived => 'لسه موصلكش أي عروض.';
+
+  @override
+  String get noOffersSent => 'لسه ما بعتش أي عروض.';
+
+  @override
+  String get theirItem => 'حاجتهم';
+
+  @override
+  String get yourItem => 'حاجتك';
+
+  @override
+  String get noItemOffered => 'مفيش حاجة معروضة';
+
+  @override
+  String get statusPending => 'مستني الرد';
+
+  @override
+  String get statusAccepted => 'مقبول';
+
+  @override
+  String get statusDeclined => 'مرفوض';
+
+  @override
+  String get statusCancelled => 'ملغي';
+
+  @override
+  String get accept => 'اقبل';
+
+  @override
+  String get decline => 'ارفض';
+
+  @override
+  String get cancelOffer => 'الغي العرض';
+
+  @override
+  String get acceptSwapQuestion => 'تقبل التبديل ده؟';
+
+  @override
+  String get acceptSwapWarning =>
+      'الحاجات اللي في التبديل ده هتتعلّم إنها محجوزة.';
+
+  @override
+  String get editListing => 'تعديل الإعلان';
+
+  @override
+  String get photos => 'الصور';
+
+  @override
+  String get addPhotos => 'ضيف صور';
+
+  @override
+  String get camera => 'الكاميرا';
+
+  @override
+  String get gallery => 'المعرض';
+
+  @override
+  String get coverPhoto => 'الغلاف';
+
+  @override
+  String get removePhoto => 'شيل الصورة';
+
+  @override
+  String get photoRequired => 'ضيف صورة واحدة على الأقل';
+
+  @override
+  String get photoFailed => 'معرفناش نضيف الصورة.';
+
+  @override
+  String get titleLabel => 'العنوان';
+
+  @override
+  String get titleHint => 'مثلاً: كاميرا كانون بالعدسة';
+
+  @override
+  String get titleLength => 'اكتب من 5 لـ 60 حرف';
+
+  @override
+  String get categoryRequired => 'اختار القسم';
+
+  @override
+  String get priceLabel => 'السعر';
+
+  @override
+  String get currency => 'ج.م';
+
+  @override
+  String get priceRequired => 'اكتب سعر أكبر من صفر';
+
+  @override
+  String get tradeForLabel => 'عايز تبدّل بإيه';
+
+  @override
+  String get tradeForHint => 'مثلاً: ليجو Creator أو Architecture';
+
+  @override
+  String get tradeForRequired => 'اكتب عايز تبدّل بإيه';
+
+  @override
+  String get freeInfo => 'الناس تقدر تطلب الحاجة دي ببلاش';
+
+  @override
+  String get conditionNew => 'جديد';
+
+  @override
+  String get conditionRequired => 'اختار الحالة';
+
+  @override
+  String get descriptionLabel => 'الوصف';
+
+  @override
+  String get descriptionHint => 'أي حاجة الناس لازم تعرفها (اختياري)';
+
+  @override
+  String get publishListing => 'انشر الإعلان';
+
+  @override
+  String get saveChanges => 'احفظ التعديلات';
+
+  @override
+  String get listingLive => 'إعلانك اتنشر!';
+
+  @override
+  String get discardChanges => 'تتجاهل التعديلات؟';
+
+  @override
+  String get discardWarning => 'اللي غيّرته هيضيع.';
+
+  @override
+  String get discard => 'تجاهل';
+
+  @override
+  String buyMessage(String title) {
+    return 'أهلاً! عايز أشتري $title.';
+  }
+
+  @override
+  String requestMessage(String title) {
+    return 'أهلاً! ممكن آخد $title؟';
+  }
+
+  @override
+  String chatSoonWithMessage(String message) {
+    return 'الشات جاي قريب. رسالتك: $message';
+  }
+
+  @override
+  String get whoGotIt => 'مين اللي أخدها؟';
+
+  @override
+  String get outsideHobiverse => 'حد من برّه هوبيفيرس';
+
+  @override
+  String get noOneAsked => 'لسه محدش بعتلك عن الحاجة دي.';
+
+  @override
+  String rateName(String name) {
+    return 'قيّم $name';
+  }
+
+  @override
+  String get leaveReview => 'اكتب تقييم';
+
+  @override
+  String get reviewComment => 'تعليق (اختياري)';
+
+  @override
+  String get submitReview => 'ابعت التقييم';
+
+  @override
+  String get reviewSent => 'التقييم اتبعت. شكراً!';
+
+  @override
+  String starCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count نجمة',
+      few: '$count نجوم',
+      two: 'نجمتين',
+      one: 'نجمة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get memberFallback => 'عضو في هوبيفيرس';
+
+  @override
+  String get myPurchases => 'مشترياتي';
+
+  @override
+  String get noPurchases => 'لسه ما اشتريتش حاجة';
 }

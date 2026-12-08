@@ -148,6 +148,930 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'EGP {price}'**
   String priceEgp(String price);
+
+  /// No description provided for @marketplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Marketplace'**
+  String get marketplace;
+
+  /// No description provided for @searchListings.
+  ///
+  /// In en, this message translates to:
+  /// **'Search items, hobbies…'**
+  String get searchListings;
+
+  /// No description provided for @clearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get clearSearch;
+
+  /// No description provided for @filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get filters;
+
+  /// No description provided for @allHobbies.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get allHobbies;
+
+  /// No description provided for @maxPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Max price (EGP)'**
+  String get maxPrice;
+
+  /// No description provided for @invalidPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number, 0 or more'**
+  String get invalidPrice;
+
+  /// No description provided for @listingType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get listingType;
+
+  /// No description provided for @typeSell.
+  ///
+  /// In en, this message translates to:
+  /// **'For sale'**
+  String get typeSell;
+
+  /// No description provided for @governorate.
+  ///
+  /// In en, this message translates to:
+  /// **'Governorate'**
+  String get governorate;
+
+  /// No description provided for @anyOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Any'**
+  String get anyOption;
+
+  /// No description provided for @applyFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Show results'**
+  String get applyFilters;
+
+  /// No description provided for @clearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get clearFilters;
+
+  /// No description provided for @noListings.
+  ///
+  /// In en, this message translates to:
+  /// **'No items match your search.'**
+  String get noListings;
+
+  /// No description provided for @sellShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell'**
+  String get sellShort;
+
+  /// No description provided for @heroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover your next hobby!'**
+  String get heroTitle;
+
+  /// No description provided for @heroSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Starter kits from {price}'**
+  String heroSubtitle(String price);
+
+  /// No description provided for @explore.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore →'**
+  String get explore;
+
+  /// No description provided for @starterKitsSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Starter kits are coming soon.'**
+  String get starterKitsSoon;
+
+  /// No description provided for @categories.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get categories;
+
+  /// No description provided for @seeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all →'**
+  String get seeAll;
+
+  /// No description provided for @moreCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get moreCategories;
+
+  /// No description provided for @nearbyIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby in {place} 📍'**
+  String nearbyIn(String place);
+
+  /// No description provided for @nothingNearby.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing nearby yet.'**
+  String get nothingNearby;
+
+  /// No description provided for @freshListings.
+  ///
+  /// In en, this message translates to:
+  /// **'Fresh listings'**
+  String get freshListings;
+
+  /// No description provided for @showAsList.
+  ///
+  /// In en, this message translates to:
+  /// **'Show as list'**
+  String get showAsList;
+
+  /// No description provided for @showAsGrid.
+  ///
+  /// In en, this message translates to:
+  /// **'Show as grid'**
+  String get showAsGrid;
+
+  /// No description provided for @listItem.
+  ///
+  /// In en, this message translates to:
+  /// **'List an Item'**
+  String get listItem;
+
+  /// No description provided for @sellerFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Seller'**
+  String get sellerFallback;
+
+  /// No description provided for @createListingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'List an item'**
+  String get createListingTitle;
+
+  /// No description provided for @back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get back;
+
+  /// No description provided for @share.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get share;
+
+  /// No description provided for @copiedToShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied. Paste it to share.'**
+  String get copiedToShare;
+
+  /// No description provided for @statusReserved.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserved'**
+  String get statusReserved;
+
+  /// No description provided for @conditionBrandNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand new'**
+  String get conditionBrandNew;
+
+  /// No description provided for @conditionLikeNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Like new'**
+  String get conditionLikeNew;
+
+  /// No description provided for @conditionGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get conditionGood;
+
+  /// No description provided for @conditionFair.
+  ///
+  /// In en, this message translates to:
+  /// **'Fair'**
+  String get conditionFair;
+
+  /// No description provided for @postedAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Posted today} =1{Posted yesterday} other{Posted {days} days ago}}'**
+  String postedAgo(int days);
+
+  /// No description provided for @noReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'No reviews yet'**
+  String get noReviews;
+
+  /// No description provided for @ratingSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{rating} (1 review)} other{{rating} ({count} reviews)}}'**
+  String ratingSummary(int count, String rating);
+
+  /// No description provided for @reviewsOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews of {name}'**
+  String reviewsOf(String name);
+
+  /// No description provided for @follow.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow'**
+  String get follow;
+
+  /// No description provided for @followSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Following is coming soon.'**
+  String get followSoon;
+
+  /// No description provided for @orTradeFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking to trade for:'**
+  String get orTradeFor;
+
+  /// No description provided for @itemDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Item details'**
+  String get itemDetails;
+
+  /// No description provided for @category.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get category;
+
+  /// No description provided for @condition.
+  ///
+  /// In en, this message translates to:
+  /// **'Condition'**
+  String get condition;
+
+  /// No description provided for @location.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get location;
+
+  /// No description provided for @moreLikeThis.
+  ///
+  /// In en, this message translates to:
+  /// **'More like this'**
+  String get moreLikeThis;
+
+  /// No description provided for @messageSeller.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get messageSeller;
+
+  /// No description provided for @chatSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat coming soon'**
+  String get chatSoon;
+
+  /// No description provided for @buyNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy Now'**
+  String get buyNow;
+
+  /// No description provided for @offerSwap.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer a Swap'**
+  String get offerSwap;
+
+  /// No description provided for @requestItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Request Item'**
+  String get requestItem;
+
+  /// No description provided for @edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit;
+
+  /// No description provided for @markAsSold.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as sold'**
+  String get markAsSold;
+
+  /// No description provided for @markedAsSold.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as sold.'**
+  String get markedAsSold;
+
+  /// No description provided for @deleteListing.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete listing'**
+  String get deleteListing;
+
+  /// No description provided for @deleteListingQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this listing?'**
+  String get deleteListingQuestion;
+
+  /// No description provided for @deleteListingWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'This cannot be undone.'**
+  String get deleteListingWarning;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @listingDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Listing deleted.'**
+  String get listingDeleted;
+
+  /// No description provided for @listingGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This item is no longer available.'**
+  String get listingGone;
+
+  /// No description provided for @chooseItemToOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one of your items'**
+  String get chooseItemToOffer;
+
+  /// No description provided for @chooseItemFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an item to offer first.'**
+  String get chooseItemFirst;
+
+  /// No description provided for @noItemsToOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no active items. Write a message instead.'**
+  String get noItemsToOffer;
+
+  /// No description provided for @offerMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message (optional)'**
+  String get offerMessage;
+
+  /// No description provided for @sendOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Send offer'**
+  String get sendOffer;
+
+  /// No description provided for @offerSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap offer sent!'**
+  String get offerSent;
+
+  /// No description provided for @tradeOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Trade only'**
+  String get tradeOnly;
+
+  /// No description provided for @markAsSwapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as swapped'**
+  String get markAsSwapped;
+
+  /// No description provided for @markAsGiven.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as given away'**
+  String get markAsGiven;
+
+  /// No description provided for @markedAsSwapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as swapped.'**
+  String get markedAsSwapped;
+
+  /// No description provided for @markedAsGiven.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as given away.'**
+  String get markedAsGiven;
+
+  /// No description provided for @completed.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get completed;
+
+  /// No description provided for @you.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get you;
+
+  /// No description provided for @yourListing.
+  ///
+  /// In en, this message translates to:
+  /// **'Your listing'**
+  String get yourListing;
+
+  /// No description provided for @yourReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Your reviews'**
+  String get yourReviews;
+
+  /// No description provided for @testAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Test as'**
+  String get testAs;
+
+  /// No description provided for @nowTestingAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Now testing as {name}'**
+  String nowTestingAs(String name);
+
+  /// No description provided for @darkMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark mode'**
+  String get darkMode;
+
+  /// No description provided for @lightMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Light mode'**
+  String get lightMode;
+
+  /// No description provided for @myListings.
+  ///
+  /// In en, this message translates to:
+  /// **'My listings'**
+  String get myListings;
+
+  /// No description provided for @savedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get savedTitle;
+
+  /// No description provided for @mySwaps.
+  ///
+  /// In en, this message translates to:
+  /// **'My swaps'**
+  String get mySwaps;
+
+  /// No description provided for @statusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get statusActive;
+
+  /// No description provided for @noListingsOfMine.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t listed anything yet'**
+  String get noListingsOfMine;
+
+  /// No description provided for @nothingInTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet.'**
+  String get nothingInTab;
+
+  /// No description provided for @noSavedListings.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved items yet.'**
+  String get noSavedListings;
+
+  /// No description provided for @removedFromSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from saved.'**
+  String get removedFromSaved;
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// No description provided for @received.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get received;
+
+  /// No description provided for @sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get sent;
+
+  /// No description provided for @noOffersReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'No offers received yet.'**
+  String get noOffersReceived;
+
+  /// No description provided for @noOffersSent.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t sent any offers yet.'**
+  String get noOffersSent;
+
+  /// No description provided for @theirItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Their item'**
+  String get theirItem;
+
+  /// No description provided for @yourItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Your item'**
+  String get yourItem;
+
+  /// No description provided for @noItemOffered.
+  ///
+  /// In en, this message translates to:
+  /// **'No item offered'**
+  String get noItemOffered;
+
+  /// No description provided for @statusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get statusPending;
+
+  /// No description provided for @statusAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get statusAccepted;
+
+  /// No description provided for @statusDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get statusDeclined;
+
+  /// No description provided for @statusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get statusCancelled;
+
+  /// No description provided for @accept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get accept;
+
+  /// No description provided for @decline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get decline;
+
+  /// No description provided for @cancelOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel offer'**
+  String get cancelOffer;
+
+  /// No description provided for @acceptSwapQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept this swap?'**
+  String get acceptSwapQuestion;
+
+  /// No description provided for @acceptSwapWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'The items in this swap will be marked as reserved.'**
+  String get acceptSwapWarning;
+
+  /// No description provided for @editListing.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit listing'**
+  String get editListing;
+
+  /// No description provided for @photos.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get photos;
+
+  /// No description provided for @addPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photos'**
+  String get addPhotos;
+
+  /// No description provided for @camera.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get camera;
+
+  /// No description provided for @gallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery'**
+  String get gallery;
+
+  /// No description provided for @coverPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover'**
+  String get coverPhoto;
+
+  /// No description provided for @removePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get removePhoto;
+
+  /// No description provided for @photoRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one photo'**
+  String get photoRequired;
+
+  /// No description provided for @photoFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not add the photo.'**
+  String get photoFailed;
+
+  /// No description provided for @titleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get titleLabel;
+
+  /// No description provided for @titleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Canon camera with lens'**
+  String get titleHint;
+
+  /// No description provided for @titleLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Use 5 to 60 characters'**
+  String get titleLength;
+
+  /// No description provided for @categoryRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a category'**
+  String get categoryRequired;
+
+  /// No description provided for @priceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get priceLabel;
+
+  /// No description provided for @currency.
+  ///
+  /// In en, this message translates to:
+  /// **'EGP'**
+  String get currency;
+
+  /// No description provided for @priceRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a price above 0'**
+  String get priceRequired;
+
+  /// No description provided for @tradeForLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking to trade for'**
+  String get tradeForLabel;
+
+  /// No description provided for @tradeForHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. LEGO Creator or Architecture'**
+  String get tradeForHint;
+
+  /// No description provided for @tradeForRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Say what you want in return'**
+  String get tradeForRequired;
+
+  /// No description provided for @freeInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'People can request this item for free'**
+  String get freeInfo;
+
+  /// No description provided for @conditionNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get conditionNew;
+
+  /// No description provided for @conditionRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the condition'**
+  String get conditionRequired;
+
+  /// No description provided for @descriptionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get descriptionLabel;
+
+  /// No description provided for @descriptionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything people should know (optional)'**
+  String get descriptionHint;
+
+  /// No description provided for @publishListing.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish listing'**
+  String get publishListing;
+
+  /// No description provided for @saveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get saveChanges;
+
+  /// No description provided for @listingLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Your listing is live!'**
+  String get listingLive;
+
+  /// No description provided for @discardChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard changes?'**
+  String get discardChanges;
+
+  /// No description provided for @discardWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'What you changed will be lost.'**
+  String get discardWarning;
+
+  /// No description provided for @discard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get discard;
+
+  /// No description provided for @buyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi! I\'d like to buy your {title}.'**
+  String buyMessage(String title);
+
+  /// No description provided for @requestMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi! Could I have your {title}?'**
+  String requestMessage(String title);
+
+  /// No description provided for @chatSoonWithMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat coming soon. Your message: {message}'**
+  String chatSoonWithMessage(String message);
+
+  /// No description provided for @whoGotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Who got it?'**
+  String get whoGotIt;
+
+  /// No description provided for @outsideHobiverse.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone outside Hobiverse'**
+  String get outsideHobiverse;
+
+  /// No description provided for @noOneAsked.
+  ///
+  /// In en, this message translates to:
+  /// **'No one has messaged you about this item yet.'**
+  String get noOneAsked;
+
+  /// No description provided for @rateName.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate {name}'**
+  String rateName(String name);
+
+  /// No description provided for @leaveReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave a review'**
+  String get leaveReview;
+
+  /// No description provided for @reviewComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment (optional)'**
+  String get reviewComment;
+
+  /// No description provided for @submitReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit review'**
+  String get submitReview;
+
+  /// No description provided for @reviewSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Review sent. Thank you!'**
+  String get reviewSent;
+
+  /// No description provided for @starCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 star} other{{count} stars}}'**
+  String starCount(int count);
+
+  /// No description provided for @memberFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Hobiverse member'**
+  String get memberFallback;
+
+  /// No description provided for @myPurchases.
+  ///
+  /// In en, this message translates to:
+  /// **'My purchases'**
+  String get myPurchases;
+
+  /// No description provided for @noPurchases.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing bought yet'**
+  String get noPurchases;
 }
 
 class _AppLocalizationsDelegate

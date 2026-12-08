@@ -40,4 +40,6 @@ flutter:
   assets:
     - .env
     - assets/images/
+    - assets/images/hobbies/
+    - assets/images/listings/
     - assets/icons/

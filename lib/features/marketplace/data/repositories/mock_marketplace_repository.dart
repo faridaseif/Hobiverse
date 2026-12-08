@@ -1,5 +1,7 @@
 // Owner: M1.
 import '../../../../core/constants/enums.dart';
+import '../models/deal_person.dart';
+import '../models/governorate_option.dart';
 import '../models/hobby_option.dart';
 import '../models/listing.dart';
 import '../models/listing_image.dart';
@@ -10,14 +12,22 @@ import 'mock_marketplace_data.dart';
 
 /// Keeps fake data in memory and follows the same rules as the database.
 class MockMarketplaceRepository implements MarketplaceRepository {
+  /// [currentUser] says who is signed in. Without it, that is Farida.
+  MockMarketplaceRepository({String Function()? currentUser})
+      : _currentUser = currentUser ?? (() => mockFarida);
+
+  final String Function() _currentUser;
   final List<Listing> _listings = mockListings();
   final List<SwapOffer> _offers = mockSwapOffers();
   final List<Review> _reviews = mockReviews();
-  final List<String> _savedIds = ['listing-1', 'listing-5']; // oldest first
+  // Saved listing ids of each user, oldest first.
+  final Map<String, List<String>> _saved = {
+    mockFarida: ['listing-1', 'listing-5'],
+  };
   int _nextId = 100;
 
   @override
-  String get currentUserId => mockMe;
+  String get currentUserId => _currentUser();
 
   @override
   Future<List<Listing>> getListings({
@@ -41,7 +51,10 @@ class MockMarketplaceRepository implements MarketplaceRepository {
       if (governorateId != null && l.governorateId != governorateId) {
         return false;
       }
-      return '${l.title} ${l.description}'.toLowerCase().contains(search);
+      final hobby = mockHobbies().firstWhere((h) => h.id == l.hobbyId);
+      final text =
+          '${l.title} ${l.description} ${hobby.nameEn} ${hobby.nameAr}';
+      return text.toLowerCase().contains(search);
     }).toList();
     result.sort((a, b) => b.createdAt.compareTo(a.createdAt));
     return result.take(limit).toList();
@@ -55,9 +68,34 @@ class MockMarketplaceRepository implements MarketplaceRepository {
   Future<List<HobbyOption>> getHobbies() async => mockHobbies();
 
   @override
+  Future<List<GovernorateOption>> getGovernorates() async => mockGovernorates();
+
+  @override
   Future<Listing?> getListingById(String id) async {
     final index = _listings.indexWhere((l) => l.id == id);
     return index == -1 ? null : _listings[index];
+  }
+
+  @override
+  Future<List<Listing>> getMyActiveListings() async {
+    final mine = await getMyListings();
+    return mine.where((l) => l.status == ListingStatus.active).toList();
+  }
+
+  @override
+  Future<List<Listing>> getMyListings() async {
+    final result = _listings.where((l) => l.sellerId == currentUserId).toList();
+    result.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+    return result;
+  }
+
+  @override
+  Future<List<Listing>> getMyPurchases() async {
+    final result = _listings.where((l) {
+      return l.status == ListingStatus.sold && l.buyerId == currentUserId;
+    }).toList();
+    result.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+    return result;
   }
 
   @override
@@ -69,6 +107,7 @@ class MockMarketplaceRepository implements MarketplaceRepository {
       'seller_id': currentUserId,
       'status': ListingStatus.active.name,
       'created_at': DateTime.now().toIso8601String(),
+      'buyer_id': null,
     });
     _listings.add(saved);
     return saved;
@@ -78,21 +117,65 @@ class MockMarketplaceRepository implements MarketplaceRepository {
   Future<Listing> updateListing(Listing listing) async {
     final old = _myListing(listing.id);
     _checkListing(listing);
-    // The seller, date and photos cannot be changed here.
+    // The seller, buyer, date and photos cannot be changed here.
     final saved = Listing.fromMap({
       ...listing.toMap(),
       'seller_id': old.sellerId,
       'created_at': old.createdAt.toIso8601String(),
+      'buyer_id': old.buyerId,
     }).copyWith(images: old.images);
     _replaceListing(saved);
     return saved;
+  }
+
+  // Without chat yet, every other test user could be the buyer.
+  @override
+  Future<List<DealPerson>> getBuyerCandidates(String listingId) async {
+    _myListing(listingId);
+    return [
+      for (final id in mockSellerNames.keys)
+        if (id != currentUserId)
+          DealPerson(id: id, name: mockSellerNames[id]!, avatarUrl: null),
+    ];
+  }
+
+  @override
+  Future<Listing> completeListing(String listingId, {String? buyerId}) async {
+    final listing = _myListing(listingId);
+    if (listing.status == ListingStatus.sold) {
+      throw Exception('This deal is already completed');
+    }
+    if (buyerId == currentUserId) {
+      throw Exception('You cannot be your own buyer');
+    }
+    return _sell(listing, buyerId);
+  }
+
+  @override
+  Future<void> completeSwap(String offerId) async {
+    final index = _offers.indexWhere((o) => o.id == offerId);
+    if (index == -1) throw Exception('Offer not found');
+    final offer = _offers[index];
+    final wanted = _findListing(offer.listingId);
+    if (offer.status != SwapOfferStatus.accepted ||
+        (currentUserId != wanted.sellerId &&
+            currentUserId != offer.offererId)) {
+      throw Exception('You are not allowed to do this');
+    }
+    if (wanted.status != ListingStatus.sold) _sell(wanted, offer.offererId);
+    final offeredId = offer.offeredListingId;
+    if (offeredId == null) return;
+    final offered = _findListing(offeredId);
+    if (offered.status != ListingStatus.sold) _sell(offered, wanted.sellerId);
   }
 
   @override
   Future<void> deleteListing(String id) async {
     _myListing(id);
     _listings.removeWhere((l) => l.id == id);
-    _savedIds.remove(id);
+    for (final ids in _saved.values) {
+      ids.remove(id);
+    }
     _offers.removeWhere((o) => o.listingId == id || o.offeredListingId == id);
   }
 
@@ -104,7 +187,7 @@ class MockMarketplaceRepository implements MarketplaceRepository {
       id: 'image-${_nextId++}',
       listingId: listingId,
       path: filePath, // the mock keeps the local file path
-      position: listing.images.length,
+      position: listing.images.isEmpty ? 0 : listing.images.last.position + 1,
       createdAt: DateTime.now(),
     );
     _replaceListing(listing.copyWith(images: [...listing.images, image]));
@@ -112,15 +195,26 @@ class MockMarketplaceRepository implements MarketplaceRepository {
   }
 
   @override
+  Future<void> deleteListingImage(ListingImage image) async {
+    final listing = _myListing(image.listingId);
+    _replaceListing(listing.copyWith(images: [
+      for (final other in listing.images)
+        if (other.id != image.id) other,
+    ]));
+  }
+
+  @override
   Future<List<Listing>> getSavedListings() async {
-    return [for (final id in _savedIds.reversed) _findListing(id)];
+    final ids = _saved[currentUserId] ?? [];
+    return [for (final id in ids.reversed) _findListing(id)];
   }
 
   @override
   Future<bool> toggleSaved(String listingId) async {
-    if (_savedIds.remove(listingId)) return false;
+    final ids = _saved.putIfAbsent(currentUserId, () => []);
+    if (ids.remove(listingId)) return false;
     _findListing(listingId);
-    _savedIds.add(listingId);
+    ids.add(listingId);
     return true;
   }
 
@@ -219,6 +313,11 @@ class MockMarketplaceRepository implements MarketplaceRepository {
   }
 
   @override
+  Future<List<Review>> getMyReviews() async {
+    return _reviews.where((r) => r.reviewerId == currentUserId).toList();
+  }
+
+  @override
   Future<Review> addReview({
     required String revieweeId,
     required String listingId,
@@ -235,9 +334,10 @@ class MockMarketplaceRepository implements MarketplaceRepository {
         o.listingId == listingId &&
         o.status == SwapOfferStatus.accepted &&
         people.contains(o.offererId));
-    // The database also checks that a sold item's buyer chatted with the seller.
-    if (!people.contains(listing.sellerId) ||
-        (listing.status != ListingStatus.sold && !swapped)) {
+    // The database also checks that the buyer and the seller chatted.
+    final bought = listing.status == ListingStatus.sold &&
+        people.contains(listing.buyerId);
+    if (!people.contains(listing.sellerId) || (!bought && !swapped)) {
       throw Exception('You can only review after a deal');
     }
     final alreadyReviewed = _reviews.any((r) =>
@@ -272,6 +372,17 @@ class MockMarketplaceRepository implements MarketplaceRepository {
       throw Exception('This is not your listing');
     }
     return listing;
+  }
+
+  // Saves the listing as sold to [buyerId].
+  Listing _sell(Listing listing, String? buyerId) {
+    final sold = Listing.fromMap({
+      ...listing.toMap(),
+      'status': ListingStatus.sold.name,
+      'buyer_id': buyerId,
+    }).copyWith(images: listing.images);
+    _replaceListing(sold);
+    return sold;
   }
 
   void _replaceListing(Listing listing) {
