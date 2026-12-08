@@ -2,6 +2,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../../core/constants/enums.dart';
 import '../../../../../core/theme/app_spacing.dart';
 import '../../../../../core/widgets/app_button.dart';
 import '../../../../../core/widgets/error_state.dart';
@@ -12,7 +13,7 @@ import '../../../../../l10n/app_localizations.dart';
 import '../../../data/models/listing.dart';
 import '../../providers/listing_details_provider.dart';
 import '../../providers/marketplace_repository_provider.dart';
-import '../../providers/swap_offers_provider.dart';
+import '../../providers/offers_provider.dart';
 import 'details_helpers.dart';
 
 /// Opens the swap offer form. Returns true if an offer was sent.
@@ -64,8 +65,9 @@ class _SwapOfferSheetState extends ConsumerState<SwapOfferSheet> {
     setState(() => _sending = true);
     try {
       final text = _message.text.trim();
-      await ref.read(swapOffersProvider.notifier).sendOffer(
+      await ref.read(offersProvider.notifier).sendOffer(
             listingId: widget.listingId,
+            type: OfferType.swap,
             offeredListingId: _chosenId,
             message: text.isEmpty ? null : text,
           );

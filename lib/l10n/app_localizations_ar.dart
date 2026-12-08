@@ -221,9 +221,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chatSoon => 'الشات جاي قريب';
 
   @override
-  String get buyNow => 'اشتري دلوقتي';
-
-  @override
   String get offerSwap => 'اعرض تبديل';
 
   @override
@@ -325,7 +322,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get savedTitle => 'المحفوظات';
 
   @override
-  String get mySwaps => 'تبديلاتي';
+  String get myOffers => 'عروضي';
 
   @override
   String get statusActive => 'متاحة';
@@ -392,7 +389,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get acceptSwapWarning =>
-      'الحاجات اللي في التبديل ده هتتعلّم إنها محجوزة.';
+      'الحاجتين هيتحجزوا، وباقي العروض المستنية عليهم هتترفض.';
 
   @override
   String get editListing => 'تعديل الإعلان';
@@ -485,21 +482,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get discard => 'تجاهل';
 
   @override
-  String buyMessage(String title) {
-    return 'أهلاً! عايز أشتري $title.';
-  }
-
-  @override
-  String requestMessage(String title) {
-    return 'أهلاً! ممكن آخد $title؟';
-  }
-
-  @override
-  String chatSoonWithMessage(String message) {
-    return 'الشات جاي قريب. رسالتك: $message';
-  }
-
-  @override
   String get whoGotIt => 'مين اللي أخدها؟';
 
   @override
@@ -546,4 +528,29 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noPurchases => 'لسه ما اشتريتش حاجة';
+
+  @override
+  String get requestToBuy => 'اطلب تشتري';
+
+  @override
+  String get requestSent => 'الطلب اتبعت';
+
+  @override
+  String get requestDelivered => 'طلبك اتبعت لصاحب الحاجة.';
+
+  @override
+  String get sendRequest => 'ابعت الطلب';
+
+  @override
+  String get offerTypeBuy => 'شراء';
+
+  @override
+  String get acceptRequestQuestion => 'تقبل الطلب ده؟';
+
+  @override
+  String get acceptRequestWarning =>
+      'الحاجة هتتحجز للشخص ده، وباقي الطلبات المستنية عليها هتترفض.';
+
+  @override
+  String get reservedForYou => 'محجوزة ليك، لسه ما استلمتهاش';
 }

@@ -42,7 +42,7 @@ supabase/functions/       edge functions
 ## Team ownership
 | Member | Features | Cross-cutting role |
 |---|---|---|
-| M1 | marketplace (listings, sell/swap/giveaway, swap offers, saved items, reviews) | Database schema lead |
+| M1 | marketplace (listings, sell/swap/giveaway, offers, saved items, reviews) | Database schema lead |
 | M2 | community (posts, comments, likes, Q&A, follows, reports), events (workshops, meetups, RSVP) | QA / testing lead |
 | M3 | discovery (hobby guides, starter kits), onboarding, feed | UI/UX lead: theme + shared widgets |
 | M4 | auth, profile, location, chat (realtime), notifications, router | Architecture & DevOps lead |
@@ -64,22 +64,22 @@ supabase/functions/       edge functions
 - Tables (all created in `supabase/migrations`):
   - shared: governorates, hobbies
   - M4: profiles, user_hobbies, conversations, conversation_members, messages, notifications, device_tokens
-  - M1: listings, listing_images, swap_offers, saved_listings, reviews
+  - M1: listings, listing_images, offers, saved_listings, reviews
   - M2: posts, post_images, comments, post_likes, follows, events, event_rsvps, reports
   - M3: hobby_guides
 - Notifications: **database triggers create every row** (type: message, swap_offer, comment, like, follow, rsvp, review). The app never inserts into `notifications`; it only reads, marks as read and deletes. M4's trigger on `notifications` + Edge Function sends the push.
 
 ## Database decisions (final)
 **Everyone**
-- Some writes go through a database function (`supabase.rpc(...)`), because direct writes are blocked: `open_conversation`, `register_device_token`, `mark_best_answer`, `complete_swap`.
+- Some writes go through a database function (`supabase.rpc(...)`), because direct writes are blocked: `open_conversation`, `register_device_token`, `mark_best_answer`, `complete_offer`.
 - Profile and listing coordinates are rounded to about 1 km, because every signed-in user can read them. Event venues are exact.
-- Notifications store no text. The app builds it from `type` + `actor_id` in the user's language. `entity_id` is what to open: message → conversation, swap_offer → swap offer, comment/like → post, rsvp → event, review → review, follow → null (open the actor's profile). The target may have been deleted, so handle "not found".
+- Notifications store no text. The app builds it from `type` + `actor_id` in the user's language. `entity_id` is what to open: message → conversation, swap_offer → offer (buy, swap or free), comment/like → post, rsvp → event, review → review, follow → null (open the actor's profile). The target may have been deleted, so handle "not found".
 
 **M1: marketplace**
-- Buyer: marking your listing `sold` also saves `buyer_id` (null = someone outside Hobiverse). It must be someone with a chat about the listing, and cannot be changed afterwards. `listing_buyer_candidates(about_listing_id)` returns who can be picked.
+- Buyer: `listings.buyer_id` is who is getting the item. Accepting an offer records it. Without an accepted offer, marking a listing `sold` saves someone from `listing_buyer_candidates(about_listing_id)` (people with a chat about it), or null for someone outside Hobiverse. A completed deal cannot be reopened or changed.
 - Price: `sell` > 0, `giveaway` = 0 (so budget filters include giveaways), `swap` = null.
-- Swap offers: one pending offer per user per listing. The offerer can cancel; the seller can accept or decline. Accepting sets both listings to `reserved`, and fails if either is no longer active. Either person completes the swap with `complete_swap(offer_id)`, which sets both to `sold`.
-- Reviews are allowed between the seller and the other person when (a) the listing is `sold`, that person is its recorded `buyer_id`, and both have messaged in a chat about it, or (b) the seller accepted that person's swap offer on it. One review per person per listing.
+- Offers (`offers.type`): `buy` on a `sell` listing and `free` on a `giveaway` (optional message, no offered listing), `swap` on a `swap` listing (a listing, a message, or both). One pending offer per user per listing. The offerer can cancel; the seller can accept or decline. Accepting sets the listing (both, for a swap) to `reserved`, records the buyer, declines the other pending offers on it, and fails if a listing is no longer active. `complete_offer(offer_id)` sets them to `sold`: the seller, or either person in a swap.
+- Reviews are allowed only between the seller and the recorded buyer, after the listing is `sold`, when they agreed through an accepted offer or both messaged in a chat about it. One review per person per listing.
 
 **M2: community, events**
 - Comments have one level of replies (`parent_id` must be a top-level comment on the same post).

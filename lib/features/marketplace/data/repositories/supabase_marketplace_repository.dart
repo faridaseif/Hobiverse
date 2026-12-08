@@ -11,7 +11,7 @@ import '../models/hobby_option.dart';
 import '../models/listing.dart';
 import '../models/listing_image.dart';
 import '../models/review.dart';
-import '../models/swap_offer.dart';
+import '../models/offer.dart';
 import 'marketplace_repository.dart';
 
 /// The real marketplace, stored in Supabase. The database enforces the rules.
@@ -136,8 +136,8 @@ class SupabaseMarketplaceRepository implements MarketplaceRepository {
           .from('listings')
           .select(_columns)
           .eq('buyer_id', me)
-          .eq('status', 'sold')
-          .order('created_at', ascending: false);
+          .inFilter('status', ['reserved', 'sold']).order('created_at',
+              ascending: false);
       return rows.map(Listing.fromMap).toList();
     } catch (e) {
       throw _error(e, 'Could not load your purchases');
@@ -221,13 +221,13 @@ class SupabaseMarketplaceRepository implements MarketplaceRepository {
     return Listing.fromMap(rows.first);
   }
 
-  // A database function, because one of the two listings is not yours.
+  // A database function: in a swap, one of the two listings is not yours.
   @override
-  Future<void> completeSwap(String offerId) async {
+  Future<void> completeOffer(String offerId) async {
     try {
-      await _client.rpc<void>('complete_swap', params: {'offer_id': offerId});
+      await _client.rpc<void>('complete_offer', params: {'offer_id': offerId});
     } catch (e) {
-      throw _error(e, 'Could not complete this swap');
+      throw _error(e, 'Could not complete this deal');
     }
   }
 
@@ -344,56 +344,57 @@ class SupabaseMarketplaceRepository implements MarketplaceRepository {
   }
 
   @override
-  Future<List<SwapOffer>> getSwapOffers() async {
+  Future<List<Offer>> getOffers() async {
     try {
       // The database only returns offers you sent or received.
       final rows = await _client
-          .from('swap_offers')
+          .from('offers')
           .select()
           .order('created_at', ascending: false);
-      return rows.map(SwapOffer.fromMap).toList();
+      return rows.map(Offer.fromMap).toList();
     } catch (e) {
-      throw _error(e, 'Could not load swap offers');
+      throw _error(e, 'Could not load offers');
     }
   }
 
   @override
-  Future<SwapOffer> sendSwapOffer({
+  Future<Offer> sendOffer({
     required String listingId,
+    required OfferType type,
     String? offeredListingId,
     String? message,
   }) async {
     final text = (message ?? '').trim();
-    if (offeredListingId == null && text.isEmpty) {
+    if (type == OfferType.swap && offeredListingId == null && text.isEmpty) {
       throw Exception('Offer one of your listings or write a message');
     }
     final me = currentUserId;
     try {
       final row = await _client
-          .from('swap_offers')
+          .from('offers')
           .insert({
             'listing_id': listingId,
+            'type': type.name,
             'offerer_id': me,
             'offered_listing_id': offeredListingId,
             'message': text.isEmpty ? null : text,
           })
           .select()
           .single();
-      return SwapOffer.fromMap(row);
+      return Offer.fromMap(row);
     } catch (e) {
-      throw _error(e, 'You cannot offer a swap on this listing',
+      throw _error(e, 'You cannot make an offer on this listing',
           duplicate: 'You already have a pending offer on this listing');
     }
   }
 
   @override
-  Future<SwapOffer> respondToSwapOffer(
-      String offerId, SwapOfferStatus status) async {
+  Future<Offer> respondToOffer(String offerId, OfferStatus status) async {
     final List<Map<String, dynamic>> rows;
     try {
       // Only pending offers can change.
       rows = await _client
-          .from('swap_offers')
+          .from('offers')
           .update({'status': status.name})
           .eq('id', offerId)
           .eq('status', 'pending')
@@ -402,7 +403,7 @@ class SupabaseMarketplaceRepository implements MarketplaceRepository {
       throw _error(e, 'You are not allowed to do this');
     }
     if (rows.isEmpty) throw Exception('This offer cannot be changed');
-    return SwapOffer.fromMap(rows.first);
+    return Offer.fromMap(rows.first);
   }
 
   @override

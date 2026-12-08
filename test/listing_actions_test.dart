@@ -46,7 +46,7 @@ void main() {
     await _tap(tester, find.text(_title).first);
     _expectTopButtons();
     expect(find.text('Message').hitTestable(), findsOneWidget);
-    expect(find.text('Buy Now').hitTestable(), findsOneWidget);
+    expect(find.text('Request to buy').hitTestable(), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

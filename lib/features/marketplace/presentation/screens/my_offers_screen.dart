@@ -7,17 +7,17 @@ import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/error_state.dart';
 import '../../../../core/widgets/loading_state.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../data/models/swap_offer.dart';
+import '../../data/models/offer.dart';
 import '../providers/current_user_provider.dart';
 import '../providers/marketplace_repository_provider.dart';
-import '../providers/swap_offers_provider.dart';
+import '../providers/offers_provider.dart';
 import '../widgets/dev_user_switcher.dart';
-import '../widgets/swaps/swap_offer_card.dart';
+import '../widgets/offers/offer_card.dart';
 
-/// Your swap offers, in Received and Sent tabs.
-class MySwapsScreen extends ConsumerWidget {
+/// Your buy, swap and free offers, in Received and Sent tabs.
+class MyOffersScreen extends ConsumerWidget {
   /// Creates the screen.
-  const MySwapsScreen({super.key});
+  const MyOffersScreen({super.key});
 
   /// Draws the title bar, the tabs and one list per tab.
   @override
@@ -28,7 +28,7 @@ class MySwapsScreen extends ConsumerWidget {
       length: 2,
       child: Scaffold(
         appBar: AppBar(
-          title: Text(l10n.mySwaps),
+          title: Text(l10n.myOffers),
           // DEV ONLY: remove when login is ready
           actions: const [if (useMockMarketplace) DevUserSwitcher()],
           bottom: TabBar(
@@ -43,10 +43,10 @@ class MySwapsScreen extends ConsumerWidget {
   // Loading, error or the two tabs.
   Widget _buildBody(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final offers = ref.watch(swapOffersProvider);
+    final offers = ref.watch(offersProvider);
     final me = ref.watch(currentUserIdProvider);
     if (offers.hasError && !offers.isLoading) {
-      return ErrorState(onRetry: () => ref.invalidate(swapOffersProvider));
+      return ErrorState(onRetry: () => ref.invalidate(offersProvider));
     }
     // isReloading: the user changed, so never show the old user's offers.
     final items = offers.value;
@@ -70,7 +70,7 @@ class MySwapsScreen extends ConsumerWidget {
 
   // The offers of one tab, or its empty state.
   Widget _buildTab(
-    List<SwapOffer> offers, {
+    List<Offer> offers, {
     required bool isSent,
     required String emptyText,
   }) {
@@ -85,7 +85,7 @@ class MySwapsScreen extends ConsumerWidget {
           itemCount: offers.length,
           itemBuilder: (context, index) => Padding(
             padding: const EdgeInsets.only(bottom: AppSpacing.md),
-            child: SwapOfferCard(
+            child: OfferCard(
               key: ValueKey(offers[index].id),
               offer: offers[index],
               isSent: isSent,

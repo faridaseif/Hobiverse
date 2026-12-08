@@ -40,8 +40,9 @@ class PendingReviewNotifier extends AsyncNotifier<PendingReview?> {
 
     PendingReview? deal;
     // A swap is reviewed once, on the listing the offer was made on.
-    for (final offer in await repository.getSwapOffers()) {
-      if (offer.status != SwapOfferStatus.accepted) continue;
+    for (final offer in await repository.getOffers()) {
+      if (offer.type != OfferType.swap) continue;
+      if (offer.status != OfferStatus.accepted) continue;
       if (offer.listingId != listingId && offer.offeredListingId != listingId) {
         continue;
       }

@@ -1,12 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hobiverse/core/constants/enums.dart';
-import 'package:hobiverse/features/marketplace/data/models/swap_offer.dart';
+import 'package:hobiverse/features/marketplace/data/models/offer.dart';
 import 'package:hobiverse/features/marketplace/data/repositories/mock_marketplace_data.dart';
 import 'package:hobiverse/features/marketplace/data/repositories/mock_marketplace_repository.dart';
 import 'package:hobiverse/features/marketplace/presentation/providers/mock_user_provider.dart';
 import 'package:hobiverse/features/marketplace/presentation/screens/listing_details_screen.dart';
-import 'package:hobiverse/features/marketplace/presentation/screens/my_swaps_screen.dart';
+import 'package:hobiverse/features/marketplace/presentation/screens/my_offers_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'listing_details_test.dart' show open, pumpApp;
@@ -23,9 +23,8 @@ MockMarketplaceRepository _repository(String user) {
   return MockMarketplaceRepository(currentUser: () => _user);
 }
 
-Future<SwapOffer> _offer(
-    MockMarketplaceRepository repository, String id) async {
-  final offers = await repository.getSwapOffers();
+Future<Offer> _offer(MockMarketplaceRepository repository, String id) async {
+  final offers = await repository.getOffers();
   return offers.firstWhere((offer) => offer.id == id);
 }
 
@@ -50,13 +49,13 @@ void main() {
     await tester.enterText(find.byType(TextField), 'Yarn for your LEGO?');
     await _tap(tester, find.text('Send offer'));
 
-    final offers = await repository.getSwapOffers();
+    final offers = await repository.getOffers();
     final sent = offers.firstWhere((offer) => offer.offererId == mockFarida);
     expect(sent.listingId, 'listing-8');
     expect(sent.offeredListingId, 'listing-3');
-    expect(sent.status, SwapOfferStatus.pending);
+    expect(sent.status, OfferStatus.pending);
 
-    await pumpApp(tester, repository, const MySwapsScreen());
+    await pumpApp(tester, repository, const MyOffersScreen());
     await _tap(tester, find.widgetWithText(Tab, 'Sent'));
     expect(find.text('Yarn for your LEGO?'), findsOneWidget);
     expect(find.text('Omar'), findsOneWidget);
@@ -67,7 +66,7 @@ void main() {
 
   testWidgets('accepting asks first, then reserves both items', (tester) async {
     final repository = _repository(mockFarida);
-    await pumpApp(tester, repository, const MySwapsScreen());
+    await pumpApp(tester, repository, const MyOffersScreen());
     expect(find.text('Youssef'), findsOneWidget);
     expect(find.text(_youssefGame), findsOneWidget);
     expect(find.text(_faridaGame), findsOneWidget);
@@ -75,16 +74,14 @@ void main() {
     // Backing out of the dialog changes nothing.
     await _tap(tester, find.text('Accept'));
     await _tap(tester, find.text('Cancel'));
-    expect(
-        (await _offer(repository, 'offer-1')).status, SwapOfferStatus.pending);
+    expect((await _offer(repository, 'offer-1')).status, OfferStatus.pending);
 
     await _tap(tester, find.text('Accept'));
     await _tap(
         tester,
         find.descendant(
             of: find.byType(AlertDialog), matching: find.text('Accept')));
-    expect(
-        (await _offer(repository, 'offer-1')).status, SwapOfferStatus.accepted);
+    expect((await _offer(repository, 'offer-1')).status, OfferStatus.accepted);
     expect(await _status(repository, 'listing-4'), ListingStatus.reserved);
     expect(await _status(repository, 'listing-5'), ListingStatus.reserved);
     expect(find.text('Accepted'), findsOneWidget);
@@ -97,11 +94,10 @@ void main() {
 
   testWidgets('declining marks the offer and keeps the items', (tester) async {
     final repository = _repository(mockFarida);
-    await pumpApp(tester, repository, const MySwapsScreen());
+    await pumpApp(tester, repository, const MyOffersScreen());
     await _tap(tester, find.text('Decline'));
 
-    expect(
-        (await _offer(repository, 'offer-1')).status, SwapOfferStatus.declined);
+    expect((await _offer(repository, 'offer-1')).status, OfferStatus.declined);
     expect(await _status(repository, 'listing-4'), ListingStatus.active);
     expect(await _status(repository, 'listing-5'), ListingStatus.active);
     expect(find.text('Declined'), findsOneWidget);
@@ -110,12 +106,12 @@ void main() {
 
   testWidgets('switching users updates both tabs at once', (tester) async {
     final repository = _repository(mockFarida);
-    await pumpApp(tester, repository, const MySwapsScreen());
+    await pumpApp(tester, repository, const MyOffersScreen());
     expect(find.text('Youssef'), findsOneWidget);
 
     // What "Test as" does.
     _user = mockSalma;
-    ProviderScope.containerOf(tester.element(find.byType(MySwapsScreen)))
+    ProviderScope.containerOf(tester.element(find.byType(MyOffersScreen)))
         .read(mockUserProvider.notifier)
         .select(mockSalma);
     await tester.pumpAndSettle();
@@ -131,18 +127,17 @@ void main() {
 
   testWidgets('cancelling, and both empty states, in Arabic', (tester) async {
     final repository = _repository(mockSalma);
-    await pumpApp(tester, repository, const MySwapsScreen(), locale: 'ar');
+    await pumpApp(tester, repository, const MyOffersScreen(), locale: 'ar');
     expect(find.text('لسه موصلكش أي عروض.'), findsOneWidget);
     await _tap(tester, find.widgetWithText(Tab, 'بعتها'));
     await _tap(tester, find.text('الغي العرض'));
-    expect((await _offer(repository, 'offer-2')).status,
-        SwapOfferStatus.cancelled);
+    expect((await _offer(repository, 'offer-2')).status, OfferStatus.cancelled);
     expect(find.text('ملغي'), findsOneWidget);
     expect(tester.takeException(), isNull);
 
     final nobody = _repository(mockMariam);
     await pumpApp(tester, nobody, const SizedBox());
-    await pumpApp(tester, nobody, const MySwapsScreen());
+    await pumpApp(tester, nobody, const MyOffersScreen());
     await _tap(tester, find.widgetWithText(Tab, 'Sent'));
     expect(find.text("You haven't sent any offers yet."), findsOneWidget);
   });

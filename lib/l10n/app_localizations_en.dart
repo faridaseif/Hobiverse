@@ -217,13 +217,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatSoon => 'Chat coming soon';
 
   @override
-  String get buyNow => 'Buy Now';
-
-  @override
   String get offerSwap => 'Offer a Swap';
 
   @override
-  String get requestItem => 'Request Item';
+  String get requestItem => 'Request item';
 
   @override
   String get edit => 'Edit';
@@ -322,7 +319,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get savedTitle => 'Saved';
 
   @override
-  String get mySwaps => 'My swaps';
+  String get myOffers => 'My offers';
 
   @override
   String get statusActive => 'Active';
@@ -389,7 +386,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get acceptSwapWarning =>
-      'The items in this swap will be marked as reserved.';
+      'Both items will be reserved. Other pending offers on them will be declined.';
 
   @override
   String get editListing => 'Edit listing';
@@ -482,21 +479,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get discard => 'Discard';
 
   @override
-  String buyMessage(String title) {
-    return 'Hi! I\'d like to buy your $title.';
-  }
-
-  @override
-  String requestMessage(String title) {
-    return 'Hi! Could I have your $title?';
-  }
-
-  @override
-  String chatSoonWithMessage(String message) {
-    return 'Chat coming soon. Your message: $message';
-  }
-
-  @override
   String get whoGotIt => 'Who got it?';
 
   @override
@@ -541,4 +523,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noPurchases => 'Nothing bought yet';
+
+  @override
+  String get requestToBuy => 'Request to buy';
+
+  @override
+  String get requestSent => 'Request sent';
+
+  @override
+  String get requestDelivered => 'Your request was sent to the owner.';
+
+  @override
+  String get sendRequest => 'Send request';
+
+  @override
+  String get offerTypeBuy => 'Buy';
+
+  @override
+  String get acceptRequestQuestion => 'Accept this request?';
+
+  @override
+  String get acceptRequestWarning =>
+      'The item will be reserved for this person. Other pending requests on it will be declined.';
+
+  @override
+  String get reservedForYou => 'Reserved for you, not handed over yet';
 }

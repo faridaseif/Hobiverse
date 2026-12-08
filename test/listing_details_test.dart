@@ -87,7 +87,7 @@ void main() {
 
   testWidgets('only other people get the buyer bar', (tester) async {
     await open(tester, MockMarketplaceRepository(), 'listing-1');
-    expect(find.text('Buy Now'), findsOneWidget);
+    expect(find.text('Request to buy'), findsOneWidget);
     expect(find.text('Follow'), findsOneWidget);
   });
 
@@ -144,7 +144,7 @@ void main() {
     await tester.tap(find.text('Send offer'));
     await tester.pumpAndSettle();
     expect(find.text('Swap offer sent!'), findsOneWidget);
-    final offers = await repository.getSwapOffers();
+    final offers = await repository.getOffers();
     expect(offers.where((o) => o.listingId == 'listing-5').length, 1);
   });
 

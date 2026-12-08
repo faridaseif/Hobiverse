@@ -6,7 +6,7 @@ import '../models/hobby_option.dart';
 import '../models/listing.dart';
 import '../models/listing_image.dart';
 import '../models/review.dart';
-import '../models/swap_offer.dart';
+import '../models/offer.dart';
 import 'marketplace_repository.dart';
 import 'mock_marketplace_data.dart';
 
@@ -18,7 +18,7 @@ class MockMarketplaceRepository implements MarketplaceRepository {
 
   final String Function() _currentUser;
   final List<Listing> _listings = mockListings();
-  final List<SwapOffer> _offers = mockSwapOffers();
+  final List<Offer> _offers = mockOffers();
   final List<Review> _reviews = mockReviews();
   // Saved listing ids of each user, oldest first.
   final Map<String, List<String>> _saved = {
@@ -92,7 +92,7 @@ class MockMarketplaceRepository implements MarketplaceRepository {
   @override
   Future<List<Listing>> getMyPurchases() async {
     final result = _listings.where((l) {
-      return l.status == ListingStatus.sold && l.buyerId == currentUserId;
+      return l.status != ListingStatus.active && l.buyerId == currentUserId;
     }).toList();
     result.sort((a, b) => b.createdAt.compareTo(a.createdAt));
     return result;
@@ -152,14 +152,15 @@ class MockMarketplaceRepository implements MarketplaceRepository {
   }
 
   @override
-  Future<void> completeSwap(String offerId) async {
+  Future<void> completeOffer(String offerId) async {
     final index = _offers.indexWhere((o) => o.id == offerId);
     if (index == -1) throw Exception('Offer not found');
     final offer = _offers[index];
     final wanted = _findListing(offer.listingId);
-    if (offer.status != SwapOfferStatus.accepted ||
-        (currentUserId != wanted.sellerId &&
-            currentUserId != offer.offererId)) {
+    final otherSwapper =
+        offer.type == OfferType.swap && currentUserId == offer.offererId;
+    if (offer.status != OfferStatus.accepted ||
+        (currentUserId != wanted.sellerId && !otherSwapper)) {
       throw Exception('You are not allowed to do this');
     }
     if (wanted.status != ListingStatus.sold) _sell(wanted, offer.offererId);
@@ -219,7 +220,7 @@ class MockMarketplaceRepository implements MarketplaceRepository {
   }
 
   @override
-  Future<List<SwapOffer>> getSwapOffers() async {
+  Future<List<Offer>> getOffers() async {
     final result = _offers.where((o) {
       return o.offererId == currentUserId ||
           _findListing(o.listingId).sellerId == currentUserId;
@@ -229,40 +230,50 @@ class MockMarketplaceRepository implements MarketplaceRepository {
   }
 
   @override
-  Future<SwapOffer> sendSwapOffer({
+  Future<Offer> sendOffer({
     required String listingId,
+    required OfferType type,
     String? offeredListingId,
     String? message,
   }) async {
     final listing = _findListing(listingId);
-    if (listing.type != ListingType.swap ||
+    const listingTypes = {
+      OfferType.buy: ListingType.sell,
+      OfferType.swap: ListingType.swap,
+      OfferType.free: ListingType.giveaway,
+    };
+    if (listing.type != listingTypes[type] ||
         listing.status != ListingStatus.active ||
         listing.sellerId == currentUserId) {
-      throw Exception('You cannot offer a swap on this listing');
+      throw Exception('You cannot make an offer on this listing');
     }
-    if (offeredListingId == null && (message ?? '').trim().isEmpty) {
+    if (type == OfferType.swap &&
+        offeredListingId == null &&
+        (message ?? '').trim().isEmpty) {
       throw Exception('Offer one of your listings or write a message');
     }
     if (offeredListingId != null &&
-        (offeredListingId == listingId ||
+        (type != OfferType.swap ||
+            offeredListingId == listingId ||
             _myListing(offeredListingId).status != ListingStatus.active)) {
       throw Exception('The listing you offered is not available');
     }
     final alreadySent = _offers.any((o) =>
         o.listingId == listingId &&
         o.offererId == currentUserId &&
-        o.status == SwapOfferStatus.pending);
+        o.status == OfferStatus.pending);
     if (alreadySent) {
       throw Exception('You already have a pending offer on this listing');
     }
 
-    final offer = SwapOffer(
+    final offer = Offer(
       id: 'offer-${_nextId++}',
       listingId: listingId,
+      type: type,
       offererId: currentUserId,
       offeredListingId: offeredListingId,
       message: message,
-      status: SwapOfferStatus.pending,
+      status: OfferStatus.pending,
       createdAt: DateTime.now(),
     );
     _offers.add(offer);
@@ -270,39 +281,53 @@ class MockMarketplaceRepository implements MarketplaceRepository {
   }
 
   @override
-  Future<SwapOffer> respondToSwapOffer(
-      String offerId, SwapOfferStatus status) async {
+  Future<Offer> respondToOffer(String offerId, OfferStatus status) async {
     final index = _offers.indexWhere((o) => o.id == offerId);
     if (index == -1) throw Exception('Offer not found');
     final offer = _offers[index];
-    if (offer.status != SwapOfferStatus.pending ||
-        status == SwapOfferStatus.pending) {
+    if (offer.status != OfferStatus.pending || status == OfferStatus.pending) {
       throw Exception('This offer cannot be changed');
     }
-    final allowedUser = status == SwapOfferStatus.cancelled
+    final allowedUser = status == OfferStatus.cancelled
         ? offer.offererId
         : _findListing(offer.listingId).sellerId;
     if (allowedUser != currentUserId) {
       throw Exception('You are not allowed to do this');
     }
-
-    if (status == SwapOfferStatus.accepted) {
-      final offeredId = offer.offeredListingId;
-      final both = [
-        _findListing(offer.listingId),
-        if (offeredId != null) _findListing(offeredId),
-      ];
-      // Check both before changing either one.
-      if (both.any((l) => l.status != ListingStatus.active)) {
-        throw Exception('A listing in this swap is no longer available');
-      }
-      for (final listing in both) {
-        _replaceListing(listing.copyWith(status: ListingStatus.reserved));
-      }
-    }
+    if (status == OfferStatus.accepted) _accept(offer);
 
     _offers[index] = offer.copyWith(status: status);
     return _offers[index];
+  }
+
+  // Reserves the listings, records who gets them and declines other offers.
+  void _accept(Offer offer) {
+    final wanted = _findListing(offer.listingId);
+    final offeredId = offer.offeredListingId;
+    final offered = offeredId == null ? null : _findListing(offeredId);
+    // Check both before changing either one.
+    if (wanted.status != ListingStatus.active ||
+        (offered != null && offered.status != ListingStatus.active)) {
+      throw Exception('A listing in this offer is no longer available');
+    }
+    _replaceListing(wanted.copyWith(
+      status: ListingStatus.reserved,
+      buyerId: offer.offererId,
+    ));
+    if (offered != null) {
+      _replaceListing(offered.copyWith(
+        status: ListingStatus.reserved,
+        buyerId: wanted.sellerId,
+      ));
+    }
+    for (var i = 0; i < _offers.length; i++) {
+      final other = _offers[i];
+      if (other.id != offer.id &&
+          other.status == OfferStatus.pending &&
+          (other.listingId == wanted.id || other.listingId == offeredId)) {
+        _offers[i] = other.copyWith(status: OfferStatus.declined);
+      }
+    }
   }
 
   @override
@@ -330,14 +355,10 @@ class MockMarketplaceRepository implements MarketplaceRepository {
     }
     final listing = _findListing(listingId);
     final people = [currentUserId, revieweeId];
-    final swapped = _offers.any((o) =>
-        o.listingId == listingId &&
-        o.status == SwapOfferStatus.accepted &&
-        people.contains(o.offererId));
-    // The database also checks that the buyer and the seller chatted.
-    final bought = listing.status == ListingStatus.sold &&
-        people.contains(listing.buyerId);
-    if (!people.contains(listing.sellerId) || (!bought && !swapped)) {
+    // Only the seller and the buyer, after the deal is completed.
+    if (listing.status != ListingStatus.sold ||
+        !people.contains(listing.sellerId) ||
+        !people.contains(listing.buyerId)) {
       throw Exception('You can only review after a deal');
     }
     final alreadyReviewed = _reviews.any((r) =>

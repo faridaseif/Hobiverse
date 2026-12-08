@@ -10,14 +10,14 @@
 //     onTap: () => openMyListings(context),
 //   ),
 //
-// Do the same with openSavedListings (l10n.savedTitle), openMySwaps
-// (l10n.mySwaps) and openMyPurchases (l10n.myPurchases). Then delete the three-dots menu marked
+// Do the same with openSavedListings (l10n.savedTitle), openMyOffers
+// (l10n.myOffers) and openMyPurchases (l10n.myPurchases). Then delete the three-dots menu marked
 // "DEV ONLY: move to profile" in marketplace_top_bar.dart.
 import 'package:material_ui/material_ui.dart';
 
 import 'my_listings_screen.dart';
 import 'my_purchases_screen.dart';
-import 'my_swaps_screen.dart';
+import 'my_offers_screen.dart';
 import 'saved_listings_screen.dart';
 
 /// Opens your own listings.
@@ -36,11 +36,11 @@ void openSavedListings(BuildContext context) {
   );
 }
 
-/// Opens your swap offers.
-void openMySwaps(BuildContext context) {
+/// Opens the offers you received and sent.
+void openMyOffers(BuildContext context) {
   Navigator.push(
     context,
-    MaterialPageRoute(builder: (_) => const MySwapsScreen()),
+    MaterialPageRoute(builder: (_) => const MyOffersScreen()),
   );
 }
 

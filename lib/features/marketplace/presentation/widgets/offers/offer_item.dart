@@ -10,9 +10,9 @@ import '../../providers/marketplace_repository_provider.dart';
 import '../../screens/listing_details_screen.dart';
 
 /// One side of a swap: a photo and title that open the item's details.
-class SwapItem extends ConsumerWidget {
+class OfferItem extends ConsumerWidget {
   /// Creates the side. [listingId] is null when no item was offered.
-  const SwapItem({super.key, required this.label, required this.listingId});
+  const OfferItem({super.key, required this.label, required this.listingId});
 
   final String label;
   final String? listingId;

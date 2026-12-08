@@ -8,11 +8,11 @@ import '../../../../../core/theme/app_spacing.dart';
 import '../../../../../core/widgets/app_button.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../../../data/models/listing.dart';
-import '../../../data/models/swap_offer.dart';
+import '../../../data/models/offer.dart';
 import '../../providers/listing_details_provider.dart';
 import '../../providers/listings_provider.dart';
 import '../../providers/marketplace_repository_provider.dart';
-import '../../providers/swap_offers_provider.dart';
+import '../../providers/offers_provider.dart';
 import '../../screens/create_listing_screen.dart';
 import '../deals/buyer_sheet.dart';
 import '../deals/rate_button.dart';
@@ -35,11 +35,11 @@ class OwnerBar extends ConsumerStatefulWidget {
 class _OwnerBarState extends ConsumerState<OwnerBar> {
   bool _busy = false;
 
-  // The accepted swap this listing is part of, if there is one.
-  SwapOffer? _acceptedSwap(List<SwapOffer> offers) {
+  // The accepted offer this listing is part of, if there is one.
+  Offer? _acceptedOffer(List<Offer> offers) {
     final id = widget.listing.id;
     for (final offer in offers) {
-      if (offer.status == SwapOfferStatus.accepted &&
+      if (offer.status == OfferStatus.accepted &&
           (offer.listingId == id || offer.offeredListingId == id)) {
         return offer;
       }
@@ -47,7 +47,7 @@ class _OwnerBarState extends ConsumerState<OwnerBar> {
     return null;
   }
 
-  // Finishes the deal. A swap already knows the other person; otherwise ask.
+  // Finishes the deal. An accepted offer already says who; otherwise ask.
   Future<void> _complete() async {
     final messenger = ScaffoldMessenger.of(context);
     final l10n = AppLocalizations.of(context)!;
@@ -55,10 +55,15 @@ class _OwnerBarState extends ConsumerState<OwnerBar> {
     setState(() => _busy = true);
     try {
       final repository = ref.read(marketplaceRepositoryProvider);
-      final swap = _acceptedSwap(await repository.getSwapOffers());
-      if (swap != null) {
-        await listings.completeSwap(swap.id);
-        showMessage(messenger, l10n.markedAsSwapped);
+      final accepted = _acceptedOffer(await repository.getOffers());
+      if (accepted != null) {
+        await listings.completeOffer(accepted.id);
+        showMessage(
+          messenger,
+          accepted.type == OfferType.swap
+              ? l10n.markedAsSwapped
+              : _doneText(l10n),
+        );
       } else if (mounted) {
         // No spinner behind the sheet: nothing is being saved yet.
         setState(() => _busy = false);
@@ -155,8 +160,8 @@ class _OwnerBarState extends ConsumerState<OwnerBar> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final done = widget.listing.status == ListingStatus.sold;
-    final offers = ref.watch(swapOffersProvider).value ?? [];
-    final isSwap = _acceptedSwap(offers) != null;
+    final offers = ref.watch(offersProvider).value ?? [];
+    final isSwap = _acceptedOffer(offers)?.type == OfferType.swap;
     return BottomBar(
       children: [
         // Only as wide as its text, to leave room for the longer button.

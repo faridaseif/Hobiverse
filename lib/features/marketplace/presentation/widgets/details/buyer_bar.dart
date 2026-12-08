@@ -1,4 +1,5 @@
 // Owner: M1.
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../core/constants/enums.dart';
@@ -6,60 +7,55 @@ import '../../../../../core/theme/app_spacing.dart';
 import '../../../../../core/widgets/app_button.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../../../data/models/listing.dart';
+import '../../providers/current_user_provider.dart';
+import '../../providers/offers_provider.dart';
 import '../deals/rate_button.dart';
 import 'bottom_bar.dart';
 import 'details_helpers.dart';
+import 'request_sheet.dart';
 import 'swap_offer_sheet.dart';
 
-/// Message and Buy / Swap / Request, for someone else's listing.
-class BuyerBar extends StatelessWidget {
+/// Message and Request / Swap, for someone else's listing.
+class BuyerBar extends ConsumerWidget {
   /// Creates the bar for [listing].
   const BuyerBar({super.key, required this.listing});
 
   final Listing listing;
 
-  // M4's ChatRepository has no openConversation yet, so this only says what
-  // would be sent. [firstMessage] is null for the plain "Message" button.
-  void _openChat(BuildContext context, [String? firstMessage]) {
-    // TODO(M1): call ChatRepository.openConversation(sellerId, listing.id)
-    // and put [firstMessage] in the chat.
-    final l10n = AppLocalizations.of(context)!;
+  // For arranging the meetup. M4's ChatRepository has no methods yet.
+  void _openChat(BuildContext context) {
+    // TODO(M1): call ChatRepository.openConversation(sellerId, listing.id).
     showMessage(
       ScaffoldMessenger.of(context),
-      firstMessage == null
-          ? l10n.chatSoon
-          : l10n.chatSoonWithMessage(firstMessage),
+      AppLocalizations.of(context)!.chatSoon,
     );
   }
 
-  // Swaps open the offer sheet. Buying and requesting happen in the chat.
+  // Swaps pick an item to offer. Buying and free items send a request.
   Future<void> _mainAction(BuildContext context) async {
-    final l10n = AppLocalizations.of(context)!;
-    if (listing.type != ListingType.swap) {
-      _openChat(
-        context,
-        listing.type == ListingType.sell
-            ? l10n.buyMessage(listing.title)
-            : l10n.requestMessage(listing.title),
-      );
-      return;
-    }
     final messenger = ScaffoldMessenger.of(context);
+    final l10n = AppLocalizations.of(context)!;
+    final isSwap = listing.type == ListingType.swap;
     try {
-      final sent = await showSwapOfferSheet(context, listing.id);
-      if (sent) showMessage(messenger, l10n.offerSent);
+      final sent = isSwap
+          ? await showSwapOfferSheet(context, listing.id)
+          : await showRequestSheet(context, listing);
+      if (sent) {
+        showMessage(messenger, isSwap ? l10n.offerSent : l10n.requestDelivered);
+      }
     } catch (e) {
       showMessage(messenger, errorText(l10n, e));
     }
   }
 
   // The label depends on the type, unless the item is no longer available.
-  String _mainLabel(AppLocalizations l10n) {
+  String _mainLabel(AppLocalizations l10n, bool requested) {
     if (listing.status == ListingStatus.sold) return l10n.completed;
     if (listing.status == ListingStatus.reserved) return l10n.statusReserved;
+    if (requested) return l10n.requestSent;
     switch (listing.type) {
       case ListingType.sell:
-        return l10n.buyNow;
+        return l10n.requestToBuy;
       case ListingType.swap:
         return l10n.offerSwap;
       case ListingType.giveaway:
@@ -69,12 +65,22 @@ class BuyerBar extends StatelessWidget {
 
   /// Draws the two buttons side by side.
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final available = listing.status == ListingStatus.active;
+    final me = ref.watch(currentUserIdProvider);
+    final offers = ref.watch(offersProvider).value ?? [];
+    // A waiting buy or free request cannot be sent twice.
+    final requested = listing.type != ListingType.swap &&
+        offers.any((offer) =>
+            offer.listingId == listing.id &&
+            offer.offererId == me &&
+            offer.status == OfferStatus.pending);
+    final available = listing.status == ListingStatus.active && !requested;
+
     return BottomBar(
       children: [
         Expanded(
+          flex: 2,
           child: OutlinedButton(
             style: outlinedPillStyle(),
             onPressed: () => _openChat(context),
@@ -83,11 +89,12 @@ class BuyerBar extends StatelessWidget {
         ),
         const SizedBox(width: AppSpacing.md),
         Expanded(
+          flex: 3, // the longer label
           // After the deal, the buyer gets "Rate {name}" here.
           child: RateButton(
             listingId: listing.id,
             fallback: AppButton(
-              label: _mainLabel(l10n),
+              label: _mainLabel(l10n, requested),
               onPressed: available ? () => _mainAction(context) : null,
             ),
           ),

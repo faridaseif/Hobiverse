@@ -5,7 +5,7 @@ import '../../data/models/listing.dart';
 import 'current_user_provider.dart';
 import 'marketplace_repository_provider.dart';
 
-/// The listings you got: bought, received for free or swapped for.
+/// The listings you got or are getting: bought, free or swapped for.
 final myPurchasesProvider =
     AsyncNotifierProvider.autoDispose<MyPurchasesNotifier, List<Listing>>(
   MyPurchasesNotifier.new,

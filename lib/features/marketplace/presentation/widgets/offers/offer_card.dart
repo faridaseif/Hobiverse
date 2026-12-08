@@ -7,54 +7,59 @@ import '../../../../../core/theme/app_colors.dart';
 import '../../../../../core/theme/app_spacing.dart';
 import '../../../../../core/widgets/app_button.dart';
 import '../../../../../l10n/app_localizations.dart';
-import '../../../data/models/swap_offer.dart';
+import '../../../data/models/offer.dart';
 import '../../providers/listing_details_provider.dart';
+import '../../providers/offers_provider.dart';
 import '../../providers/seller_names_provider.dart';
-import '../../providers/swap_offers_provider.dart';
 import '../deals/rate_button.dart';
 import '../details/details_helpers.dart';
+import 'offer_item.dart';
+import 'offer_type_label.dart';
+import 'requested_item.dart';
 import 'status_pill.dart';
-import 'swap_item.dart';
 
-/// One offer: the person, both items, the message and the actions.
-class SwapOfferCard extends ConsumerStatefulWidget {
+/// One offer: the person, the item or items, the message and the actions.
+class OfferCard extends ConsumerStatefulWidget {
   /// Creates the card. [isSent] is true for offers you made.
-  const SwapOfferCard({super.key, required this.offer, required this.isSent});
+  const OfferCard({super.key, required this.offer, required this.isSent});
 
-  final SwapOffer offer;
+  final Offer offer;
   final bool isSent;
 
   /// Creates the state that remembers if an answer is being saved.
   @override
-  ConsumerState<SwapOfferCard> createState() => _SwapOfferCardState();
+  ConsumerState<OfferCard> createState() => _OfferCardState();
 }
 
-class _SwapOfferCardState extends ConsumerState<SwapOfferCard> {
+class _OfferCardState extends ConsumerState<OfferCard> {
   bool _saving = false;
 
   // Saves the new status and says so if it fails.
-  Future<void> _respond(SwapOfferStatus status) async {
+  Future<void> _respond(OfferStatus status) async {
     final l10n = AppLocalizations.of(context)!;
     final messenger = ScaffoldMessenger.of(context);
     setState(() => _saving = true);
     try {
-      await ref
-          .read(swapOffersProvider.notifier)
-          .respond(widget.offer.id, status);
+      await ref.read(offersProvider.notifier).respond(widget.offer.id, status);
     } catch (e) {
       showMessage(messenger, errorText(l10n, e));
     }
     if (mounted) setState(() => _saving = false);
   }
 
-  // Asks before accepting, because it reserves the items.
+  // Asks before accepting: it reserves the item and declines other offers.
   Future<void> _confirmAccept() async {
     final l10n = AppLocalizations.of(context)!;
+    final isSwap = widget.offer.type == OfferType.swap;
     final yes = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(l10n.acceptSwapQuestion),
-        content: Text(l10n.acceptSwapWarning),
+        title: Text(
+          isSwap ? l10n.acceptSwapQuestion : l10n.acceptRequestQuestion,
+        ),
+        content: Text(
+          isSwap ? l10n.acceptSwapWarning : l10n.acceptRequestWarning,
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
@@ -67,19 +72,14 @@ class _SwapOfferCardState extends ConsumerState<SwapOfferCard> {
         ],
       ),
     );
-    if (yes == true && mounted) await _respond(SwapOfferStatus.accepted);
+    if (yes == true && mounted) await _respond(OfferStatus.accepted);
   }
 
   /// Draws the white rounded card.
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
     final offer = widget.offer;
     final message = offer.message ?? '';
-    // Sent: you want offer.listingId. Received: someone wants yours.
-    final theirs = widget.isSent ? offer.listingId : offer.offeredListingId;
-    final mine = widget.isSent ? offer.offeredListingId : offer.listingId;
-
     return Card(
       margin: EdgeInsets.zero,
       child: Padding(
@@ -89,21 +89,7 @@ class _SwapOfferCardState extends ConsumerState<SwapOfferCard> {
           children: [
             _buildPerson(),
             const SizedBox(height: AppSpacing.md),
-            // The other person's item first, then yours.
-            Row(
-              children: [
-                Expanded(
-                  child: SwapItem(label: l10n.theirItem, listingId: theirs),
-                ),
-                const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: AppSpacing.sm),
-                  child: Icon(Icons.swap_horiz, color: AppColors.terracotta),
-                ),
-                Expanded(
-                  child: SwapItem(label: l10n.yourItem, listingId: mine),
-                ),
-              ],
-            ),
+            _buildItems(),
             if (message.isNotEmpty) ...[
               const SizedBox(height: AppSpacing.sm),
               Text(message),
@@ -115,7 +101,33 @@ class _SwapOfferCardState extends ConsumerState<SwapOfferCard> {
     );
   }
 
-  // The other person's avatar and name, with the status at the end.
+  // A swap shows both items. A request shows one, with the price for buying.
+  Widget _buildItems() {
+    final l10n = AppLocalizations.of(context)!;
+    final offer = widget.offer;
+    if (offer.type != OfferType.swap) {
+      return RequestedItem(
+        listingId: offer.listingId,
+        showPrice: offer.type == OfferType.buy,
+      );
+    }
+    // Sent: you want offer.listingId. Received: someone wants yours.
+    final theirs = widget.isSent ? offer.listingId : offer.offeredListingId;
+    final mine = widget.isSent ? offer.offeredListingId : offer.listingId;
+    // The other person's item first, then yours.
+    return Row(
+      children: [
+        Expanded(child: OfferItem(label: l10n.theirItem, listingId: theirs)),
+        const Padding(
+          padding: EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+          child: Icon(Icons.swap_horiz, color: AppColors.terracotta),
+        ),
+        Expanded(child: OfferItem(label: l10n.yourItem, listingId: mine)),
+      ],
+    );
+  }
+
+  // The other person's avatar and name, then the type and the status.
   Widget _buildPerson() {
     final l10n = AppLocalizations.of(context)!;
     String? personId = widget.offer.offererId;
@@ -137,6 +149,8 @@ class _SwapOfferCardState extends ConsumerState<SwapOfferCard> {
         Expanded(
           child: Text(name, style: Theme.of(context).textTheme.titleSmall),
         ),
+        OfferTypeLabel(type: widget.offer.type),
+        const SizedBox(width: AppSpacing.xs),
         StatusPill(status: widget.offer.status),
       ],
     );
@@ -147,30 +161,31 @@ class _SwapOfferCardState extends ConsumerState<SwapOfferCard> {
     final l10n = AppLocalizations.of(context)!;
     const gap = SizedBox(height: AppSpacing.sm);
 
-    if (widget.offer.status == SwapOfferStatus.accepted) {
+    if (widget.offer.status == OfferStatus.accepted) {
       return [
         gap,
         OutlinedButton(
           style: outlinedPillStyle(),
+          // For arranging the meetup.
           // TODO(M1): use M4's ChatRepository.openConversation when ready.
           onPressed: () =>
               showMessage(ScaffoldMessenger.of(context), l10n.chatSoon),
           child: Text(l10n.messageSeller),
         ),
-        // Appears once the swap is completed and not yet reviewed.
+        // Appears once the deal is completed and not yet reviewed.
         RateButton(
           listingId: widget.offer.listingId,
           label: l10n.leaveReview,
         ),
       ];
     }
-    if (widget.offer.status != SwapOfferStatus.pending) return [];
+    if (widget.offer.status != OfferStatus.pending) return [];
 
     if (widget.isSent) {
       return [
         gap,
         TextButton(
-          onPressed: _saving ? null : () => _respond(SwapOfferStatus.cancelled),
+          onPressed: _saving ? null : () => _respond(OfferStatus.cancelled),
           child: Text(l10n.cancelOffer),
         ),
       ];
@@ -182,8 +197,7 @@ class _SwapOfferCardState extends ConsumerState<SwapOfferCard> {
           Expanded(
             child: OutlinedButton(
               style: outlinedPillStyle(),
-              onPressed:
-                  _saving ? null : () => _respond(SwapOfferStatus.declined),
+              onPressed: _saving ? null : () => _respond(OfferStatus.declined),
               child: Text(l10n.decline),
             ),
           ),
