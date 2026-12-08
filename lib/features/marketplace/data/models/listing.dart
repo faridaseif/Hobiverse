@@ -93,8 +93,12 @@ class Listing {
     };
   }
 
-  /// Returns a copy with a new status or new photos.
-  Listing copyWith({ListingStatus? status, List<ListingImage>? images}) {
+  /// Returns a copy with a new status, buyer or photos.
+  Listing copyWith({
+    ListingStatus? status,
+    String? buyerId,
+    List<ListingImage>? images,
+  }) {
     return Listing(
       id: id,
       sellerId: sellerId,
@@ -111,7 +115,7 @@ class Listing {
       lng: lng,
       createdAt: createdAt,
       images: images ?? this.images,
-      buyerId: buyerId,
+      buyerId: buyerId ?? this.buyerId,
     );
   }
 

@@ -2,6 +2,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/constants/enums.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/error_state.dart';
@@ -12,7 +13,8 @@ import '../providers/my_purchases_provider.dart';
 import '../widgets/deals/rate_button.dart';
 import '../widgets/marketplace_card.dart';
 
-/// The items you got from other people, with a chip to rate each seller.
+/// The items you got or are getting from other people. Completed ones have a
+/// chip to rate the seller.
 class MyPurchasesScreen extends ConsumerWidget {
   /// Creates the screen.
   const MyPurchasesScreen({super.key});
@@ -47,14 +49,14 @@ class MyPurchasesScreen extends ConsumerWidget {
         child: ListView.builder(
           padding: const EdgeInsets.all(AppSpacing.md),
           itemCount: items.length,
-          itemBuilder: (context, index) => _buildItem(items[index]),
+          itemBuilder: (context, index) => _buildItem(context, items[index]),
         ),
       ),
     );
   }
 
-  // One wide card, with "Rate {seller}" under it until you have reviewed.
-  Widget _buildItem(Listing item) {
+  // One wide card. Under it: still reserved, or "Rate {seller}".
+  Widget _buildItem(BuildContext context, Listing item) {
     return Padding(
       key: ValueKey(item.id),
       padding: const EdgeInsets.only(bottom: AppSpacing.sm),
@@ -69,7 +71,13 @@ class MyPurchasesScreen extends ConsumerWidget {
               heroGroup: 'bought',
             ),
           ),
-          RateButton(listingId: item.id, asChip: true),
+          if (item.status == ListingStatus.reserved)
+            Text(
+              AppLocalizations.of(context)!.reservedForYou,
+              style: Theme.of(context).textTheme.labelMedium,
+            )
+          else
+            RateButton(listingId: item.id, asChip: true),
         ],
       ),
     );

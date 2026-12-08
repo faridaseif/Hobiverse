@@ -1,12 +1,13 @@
 // Owner: M1.
 import '../../../../core/constants/enums.dart';
 
-/// An offer to swap something for a listing (a row of the swap_offers table).
-class SwapOffer {
-  /// Creates a swap offer.
-  SwapOffer({
+/// A request to buy, swap for or have a listing (a row of the offers table).
+class Offer {
+  /// Creates an offer.
+  Offer({
     required this.id,
     required this.listingId,
+    required this.type,
     required this.offererId,
     required this.offeredListingId,
     required this.message,
@@ -16,21 +17,23 @@ class SwapOffer {
 
   final String id;
   final String listingId; // the listing the offerer wants
+  final OfferType type;
   final String offererId;
-  final String? offeredListingId; // what the offerer gives, if it is listed
+  final String? offeredListingId; // what the offerer gives (swaps only)
   final String? message;
-  final SwapOfferStatus status;
+  final OfferStatus status;
   final DateTime createdAt;
 
   /// Builds an offer from a database row.
-  factory SwapOffer.fromMap(Map<String, dynamic> map) {
-    return SwapOffer(
+  factory Offer.fromMap(Map<String, dynamic> map) {
+    return Offer(
       id: map['id'] as String,
       listingId: map['listing_id'] as String,
+      type: OfferType.values.byName(map['type'] as String),
       offererId: map['offerer_id'] as String,
       offeredListingId: map['offered_listing_id'] as String?,
       message: map['message'] as String?,
-      status: SwapOfferStatus.values.byName(map['status'] as String),
+      status: OfferStatus.values.byName(map['status'] as String),
       createdAt: DateTime.parse(map['created_at'] as String),
     );
   }
@@ -40,6 +43,7 @@ class SwapOffer {
     return {
       'id': id,
       'listing_id': listingId,
+      'type': type.name,
       'offerer_id': offererId,
       'offered_listing_id': offeredListingId,
       'message': message,
@@ -49,10 +53,11 @@ class SwapOffer {
   }
 
   /// Returns a copy with a new status.
-  SwapOffer copyWith({required SwapOfferStatus status}) {
-    return SwapOffer(
+  Offer copyWith({required OfferStatus status}) {
+    return Offer(
       id: id,
       listingId: listingId,
+      type: type,
       offererId: offererId,
       offeredListingId: offeredListingId,
       message: message,

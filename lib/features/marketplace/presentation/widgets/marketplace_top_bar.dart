@@ -48,7 +48,7 @@ class MarketplaceTopBar extends ConsumerWidget {
       itemBuilder: (_) => [
         PopupMenuItem(value: openMyListings, child: Text(l10n.myListings)),
         PopupMenuItem(value: openSavedListings, child: Text(l10n.savedTitle)),
-        PopupMenuItem(value: openMySwaps, child: Text(l10n.mySwaps)),
+        PopupMenuItem(value: openMyOffers, child: Text(l10n.myOffers)),
         PopupMenuItem(value: openMyPurchases, child: Text(l10n.myPurchases)),
       ],
     );

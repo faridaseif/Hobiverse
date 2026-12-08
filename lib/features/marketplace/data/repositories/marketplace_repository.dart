@@ -6,7 +6,7 @@ import '../models/hobby_option.dart';
 import '../models/listing.dart';
 import '../models/listing_image.dart';
 import '../models/review.dart';
-import '../models/swap_offer.dart';
+import '../models/offer.dart';
 import 'listings_repository.dart';
 
 /// Everything the marketplace can do. getListings comes from ListingsRepository.
@@ -30,7 +30,8 @@ abstract class MarketplaceRepository implements ListingsRepository {
   /// All your listings (active, reserved and sold), newest first.
   Future<List<Listing>> getMyListings();
 
-  /// Completed listings that went to you (bought, free or swapped), newest first.
+  /// Listings going to you or already yours (bought, free or swapped): the
+  /// reserved and the completed ones, newest first.
   Future<List<Listing>> getMyPurchases();
 
   /// Saves a new listing. The id, seller, status and date are filled in for you.
@@ -46,8 +47,9 @@ abstract class MarketplaceRepository implements ListingsRepository {
   /// A null [buyerId] means someone outside Hobiverse.
   Future<Listing> completeListing(String listingId, {String? buyerId});
 
-  /// Marks both listings of an accepted swap as done. Either person can do it.
-  Future<void> completeSwap(String offerId);
+  /// Completes the deal of an accepted offer. The seller can do it, and for a
+  /// swap the other person too, which completes both listings.
+  Future<void> completeOffer(String offerId);
 
   /// Deletes your own listing.
   Future<void> deleteListing(String id);
@@ -65,18 +67,21 @@ abstract class MarketplaceRepository implements ListingsRepository {
   Future<bool> toggleSaved(String listingId);
 
   /// Offers you sent and offers on your listings, newest first.
-  Future<List<SwapOffer>> getSwapOffers();
+  Future<List<Offer>> getOffers();
 
-  /// Offers a swap. Give one of your listings, a message, or both.
-  Future<SwapOffer> sendSwapOffer({
+  /// Asks to buy, swap for or have a listing. A swap gives one of your
+  /// listings, a message, or both. Buy and free take only an optional message.
+  Future<Offer> sendOffer({
     required String listingId,
+    required OfferType type,
     String? offeredListingId,
     String? message,
   });
 
   /// The seller accepts or declines a pending offer; the offerer cancels it.
-  /// Accepting reserves both listings.
-  Future<SwapOffer> respondToSwapOffer(String offerId, SwapOfferStatus status);
+  /// Accepting reserves the listing (both for a swap), records the buyer and
+  /// declines the other pending offers on it.
+  Future<Offer> respondToOffer(String offerId, OfferStatus status);
 
   /// Reviews written about a user, newest first.
   Future<List<Review>> getReviewsForUser(String userId);

@@ -5,7 +5,7 @@ import 'package:hobiverse/features/marketplace/data/models/listing.dart';
 import 'package:hobiverse/features/marketplace/data/repositories/mock_marketplace_repository.dart';
 import 'package:hobiverse/features/marketplace/presentation/providers/listings_provider.dart';
 import 'package:hobiverse/features/marketplace/presentation/providers/marketplace_repository_provider.dart';
-import 'package:hobiverse/features/marketplace/presentation/providers/swap_offers_provider.dart';
+import 'package:hobiverse/features/marketplace/presentation/providers/offers_provider.dart';
 
 void main() {
   test('listing survives toMap and fromMap', () async {
@@ -28,13 +28,13 @@ void main() {
 
   test('accepting a swap reserves both listings', () async {
     final repository = MockMarketplaceRepository();
-    await repository.respondToSwapOffer('offer-1', SwapOfferStatus.accepted);
+    await repository.respondToOffer('offer-1', OfferStatus.accepted);
     for (final id in ['listing-4', 'listing-5']) {
       final listing = await repository.getListingById(id);
       expect(listing!.status, ListingStatus.reserved);
     }
     await expectLater(
-      repository.respondToSwapOffer('offer-1', SwapOfferStatus.declined),
+      repository.respondToOffer('offer-1', OfferStatus.declined),
       throwsException,
     );
   });
@@ -42,7 +42,7 @@ void main() {
   test('only the seller can accept an offer', () async {
     final repository = MockMarketplaceRepository();
     await expectLater(
-      repository.respondToSwapOffer('offer-2', SwapOfferStatus.accepted),
+      repository.respondToOffer('offer-2', OfferStatus.accepted),
       throwsException,
     );
   });
@@ -54,7 +54,7 @@ void main() {
     ]);
     addTearDown(container.dispose);
     container.listen(listingsProvider, (previous, next) {});
-    container.listen(swapOffersProvider, (previous, next) {});
+    container.listen(offersProvider, (previous, next) {});
     final listings = container.read(listingsProvider.notifier);
 
     await listings.setFilters(type: ListingType.swap);
@@ -62,10 +62,10 @@ void main() {
     expect(shown.every((l) => l.type == ListingType.swap), isTrue);
     expect(shown.any((l) => l.id == 'listing-5'), isTrue);
 
-    await container.read(swapOffersProvider.future);
+    await container.read(offersProvider.future);
     await container
-        .read(swapOffersProvider.notifier)
-        .respond('offer-1', SwapOfferStatus.accepted);
+        .read(offersProvider.notifier)
+        .respond('offer-1', OfferStatus.accepted);
     shown = await container.read(listingsProvider.future);
     expect(shown.any((l) => l.id == 'listing-5'), isFalse);
   });

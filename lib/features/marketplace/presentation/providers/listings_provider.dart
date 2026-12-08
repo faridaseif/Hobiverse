@@ -12,7 +12,7 @@ import 'marketplace_repository_provider.dart';
 import 'my_listings_provider.dart';
 import 'my_purchases_provider.dart';
 import 'saved_listings_provider.dart';
-import 'swap_offers_provider.dart';
+import 'offers_provider.dart';
 
 /// The browse list, with its filters.
 final listingsProvider =
@@ -139,8 +139,8 @@ class ListingsNotifier extends AsyncNotifier<List<Listing>> {
   }
 
   /// Marks both listings of an accepted swap as done.
-  Future<void> completeSwap(String offerId) async {
-    await ref.read(marketplaceRepositoryProvider).completeSwap(offerId);
+  Future<void> completeOffer(String offerId) async {
+    await ref.read(marketplaceRepositoryProvider).completeOffer(offerId);
     _refreshDeals();
   }
 
@@ -163,7 +163,7 @@ class ListingsNotifier extends AsyncNotifier<List<Listing>> {
   void _refreshAll() {
     ref.invalidateSelf();
     ref.invalidate(savedListingsProvider);
-    ref.invalidate(swapOffersProvider);
+    ref.invalidate(offersProvider);
     ref.invalidate(myListingsProvider);
   }
 }

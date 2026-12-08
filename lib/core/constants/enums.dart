@@ -19,7 +19,9 @@ enum NotificationType {
   review
 }
 
-enum SwapOfferStatus { pending, accepted, declined, cancelled }
+enum OfferType { buy, swap, free }
+
+enum OfferStatus { pending, accepted, declined, cancelled }
 
 enum ReportTarget { listing, post, comment, event, profile, message }
 

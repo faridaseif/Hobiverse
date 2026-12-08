@@ -5,7 +5,7 @@ import '../models/hobby_option.dart';
 import '../models/listing.dart';
 import '../models/listing_image.dart';
 import '../models/review.dart';
-import '../models/swap_offer.dart';
+import '../models/offer.dart';
 
 // Fake user ids. Farida is signed in unless you pick someone else.
 const mockFarida = 'user-farida';
@@ -241,24 +241,26 @@ List<Listing> mockListings() {
 }
 
 /// One offer waiting for Farida and one that Salma sent.
-List<SwapOffer> mockSwapOffers() {
+List<Offer> mockOffers() {
   return [
-    SwapOffer(
+    Offer(
       id: 'offer-1',
       listingId: 'listing-4', // Farida's game
+      type: OfferType.swap,
       offererId: mockYoussef,
       offeredListingId: 'listing-5',
       message: 'My God of War for your game?',
-      status: SwapOfferStatus.pending,
+      status: OfferStatus.pending,
       createdAt: DateTime(2026, 11, 20),
     ),
-    SwapOffer(
+    Offer(
       id: 'offer-2',
       listingId: 'listing-8', // Omar's LEGO
+      type: OfferType.swap,
       offererId: mockSalma,
       offeredListingId: 'listing-12',
       message: 'Would you take my Technic car?',
-      status: SwapOfferStatus.pending,
+      status: OfferStatus.pending,
       createdAt: DateTime(2026, 11, 22),
     ),
   ];

@@ -461,12 +461,6 @@ abstract class AppLocalizations {
   /// **'Chat coming soon'**
   String get chatSoon;
 
-  /// No description provided for @buyNow.
-  ///
-  /// In en, this message translates to:
-  /// **'Buy Now'**
-  String get buyNow;
-
   /// No description provided for @offerSwap.
   ///
   /// In en, this message translates to:
@@ -476,7 +470,7 @@ abstract class AppLocalizations {
   /// No description provided for @requestItem.
   ///
   /// In en, this message translates to:
-  /// **'Request Item'**
+  /// **'Request item'**
   String get requestItem;
 
   /// No description provided for @edit.
@@ -665,11 +659,11 @@ abstract class AppLocalizations {
   /// **'Saved'**
   String get savedTitle;
 
-  /// No description provided for @mySwaps.
+  /// No description provided for @myOffers.
   ///
   /// In en, this message translates to:
-  /// **'My swaps'**
-  String get mySwaps;
+  /// **'My offers'**
+  String get myOffers;
 
   /// No description provided for @statusActive.
   ///
@@ -800,7 +794,7 @@ abstract class AppLocalizations {
   /// No description provided for @acceptSwapWarning.
   ///
   /// In en, this message translates to:
-  /// **'The items in this swap will be marked as reserved.'**
+  /// **'Both items will be reserved. Other pending offers on them will be declined.'**
   String get acceptSwapWarning;
 
   /// No description provided for @editListing.
@@ -983,24 +977,6 @@ abstract class AppLocalizations {
   /// **'Discard'**
   String get discard;
 
-  /// No description provided for @buyMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Hi! I\'d like to buy your {title}.'**
-  String buyMessage(String title);
-
-  /// No description provided for @requestMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Hi! Could I have your {title}?'**
-  String requestMessage(String title);
-
-  /// No description provided for @chatSoonWithMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Chat coming soon. Your message: {message}'**
-  String chatSoonWithMessage(String message);
-
   /// No description provided for @whoGotIt.
   ///
   /// In en, this message translates to:
@@ -1072,6 +1048,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing bought yet'**
   String get noPurchases;
+
+  /// No description provided for @requestToBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Request to buy'**
+  String get requestToBuy;
+
+  /// No description provided for @requestSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent'**
+  String get requestSent;
+
+  /// No description provided for @requestDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Your request was sent to the owner.'**
+  String get requestDelivered;
+
+  /// No description provided for @sendRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Send request'**
+  String get sendRequest;
+
+  /// No description provided for @offerTypeBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy'**
+  String get offerTypeBuy;
+
+  /// No description provided for @acceptRequestQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept this request?'**
+  String get acceptRequestQuestion;
+
+  /// No description provided for @acceptRequestWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'The item will be reserved for this person. Other pending requests on it will be declined.'**
+  String get acceptRequestWarning;
+
+  /// No description provided for @reservedForYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserved for you, not handed over yet'**
+  String get reservedForYou;
 }
 
 class _AppLocalizationsDelegate

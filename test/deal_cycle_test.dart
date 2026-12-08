@@ -7,12 +7,12 @@ import 'package:hobiverse/features/marketplace/presentation/providers/mock_user_
 import 'package:hobiverse/features/marketplace/presentation/screens/listing_details_screen.dart';
 import 'package:hobiverse/features/marketplace/presentation/screens/my_listings_screen.dart';
 import 'package:hobiverse/features/marketplace/presentation/screens/my_purchases_screen.dart';
-import 'package:hobiverse/features/marketplace/presentation/screens/my_swaps_screen.dart';
+import 'package:hobiverse/features/marketplace/presentation/screens/my_offers_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'listing_details_test.dart' show open, pumpApp;
 
-// listing-9 is Farida's stand mixer (for sale). offer-1 is Youssef's
+// Deals recorded without a request. listing-9 is Farida's stand mixer. offer-1 is Youssef's
 // listing-5 for Farida's listing-4.
 String _user = mockFarida;
 MockMarketplaceRepository _repository() {
@@ -45,26 +45,6 @@ Future<void> _review(WidgetTester tester, int stars, String comment) async {
 }
 
 void main() {
-  testWidgets('Buy Now and Request Item prepare a message', (tester) async {
-    final repository = _repository();
-    await open(tester, repository, 'listing-1');
-    await _tap(tester, find.text('Buy Now'));
-    expect(
-      find.text("Chat coming soon. Your message: Hi! I'd like to buy your "
-          'Canon EOS 700D with 18-55mm lens.'),
-      findsOneWidget,
-    );
-
-    await pumpApp(tester, repository, const SizedBox());
-    await open(tester, repository, 'listing-6');
-    await _tap(tester, find.text('Request Item'));
-    expect(
-      find.text('Chat coming soon. Your message: '
-          'Hi! Could I have your Pothos cuttings?'),
-      findsOneWidget,
-    );
-  });
-
   testWidgets('sold with a buyer, then both sides review once', (tester) async {
     final repository = _repository();
     await open(tester, repository, 'listing-9');
@@ -158,10 +138,17 @@ void main() {
 
     // Omar buys the mixer; Youssef and Farida swap games.
     await repository.completeListing('listing-9', buyerId: mockOmar);
-    await repository.respondToSwapOffer('offer-1', SwapOfferStatus.accepted);
-    await repository.completeSwap('offer-1');
+    await repository.respondToOffer('offer-1', OfferStatus.accepted);
 
-    await pumpApp(tester, repository, const SizedBox());
+    // Accepted but not handed over yet: it is listed as reserved.
+    await tester.pumpWidget(const SizedBox());
+    await pumpApp(tester, repository, const MyPurchasesScreen());
+    expect(find.text('PS4 game: God of War'), findsOneWidget);
+    expect(find.text('Reserved for you, not handed over yet'), findsOneWidget);
+    expect(find.byType(ActionChip), findsNothing);
+    await repository.completeOffer('offer-1');
+
+    await tester.pumpWidget(const SizedBox());
     await pumpApp(tester, repository, const MyPurchasesScreen());
     expect(find.text('PS4 game: God of War'), findsOneWidget); // swapped for
     expect(find.text('Stand mixer, 5 litre bowl'), findsNothing); // sold
@@ -179,8 +166,8 @@ void main() {
   testWidgets('a swap completes both listings and is reviewed once',
       (tester) async {
     final repository = _repository();
-    await repository.respondToSwapOffer('offer-1', SwapOfferStatus.accepted);
-    await pumpApp(tester, repository, const MySwapsScreen());
+    await repository.respondToOffer('offer-1', OfferStatus.accepted);
+    await pumpApp(tester, repository, const MyOffersScreen());
     expect(find.text('Leave a review'), findsNothing); // not completed yet
 
     await pumpApp(tester, repository, const SizedBox());
@@ -196,7 +183,7 @@ void main() {
     expect(find.text('Rate Youssef'), findsOneWidget);
 
     await pumpApp(tester, repository, const SizedBox());
-    await pumpApp(tester, repository, const MySwapsScreen());
+    await pumpApp(tester, repository, const MyOffersScreen());
     await _tap(tester, find.text('Leave a review'));
     await _review(tester, 5, 'Smooth swap');
     expect(find.text('Leave a review'), findsNothing);

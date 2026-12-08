@@ -11,7 +11,7 @@ class StatusPill extends StatelessWidget {
   /// Creates the pill.
   const StatusPill({super.key, required this.status});
 
-  final SwapOfferStatus status;
+  final OfferStatus status;
 
   /// Sand for pending, sage for accepted, grey for declined or cancelled.
   @override
@@ -23,17 +23,17 @@ class StatusPill extends StatelessWidget {
     var foreground = onSurface;
     String text;
     switch (status) {
-      case SwapOfferStatus.pending:
+      case OfferStatus.pending:
         text = l10n.statusPending;
         background = AppColors.sand;
         foreground = AppColors.darkBrown;
-      case SwapOfferStatus.accepted:
+      case OfferStatus.accepted:
         text = l10n.statusAccepted;
         background = AppColors.sage;
         foreground = AppColors.white;
-      case SwapOfferStatus.declined:
+      case OfferStatus.declined:
         text = l10n.statusDeclined;
-      case SwapOfferStatus.cancelled:
+      case OfferStatus.cancelled:
         text = l10n.statusCancelled;
     }
 
