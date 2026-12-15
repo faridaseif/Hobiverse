@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hobiverse/app.dart';
 import 'package:hobiverse/features/marketplace/data/repositories/mock_marketplace_data.dart';
-import 'package:hobiverse/features/marketplace/presentation/providers/mock_user_provider.dart';
+import 'package:hobiverse/features/auth/presentation/providers/auth_provider.dart';
 import 'package:material_ui/material_ui.dart';
 
 // Farida's listing. Her own listings are hidden from browse, so browse is
@@ -40,7 +40,7 @@ void main() {
     final container = ProviderScope.containerOf(
       tester.element(find.byType(HobiverseApp)),
     );
-    container.read(mockUserProvider.notifier).select(mockOmar);
+    container.read(authProvider.notifier).testAs(mockOmar);
     await tester.pumpAndSettle();
 
     await _tap(tester, find.text(_title).first);

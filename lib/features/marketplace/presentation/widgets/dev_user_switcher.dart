@@ -1,12 +1,12 @@
 // Owner: M1.
-// DEV ONLY: remove when login is ready
+// DEV ONLY: shown only in mock mode (useMockData)
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/repositories/mock_marketplace_data.dart';
-import '../providers/mock_user_provider.dart';
+import '../../../auth/presentation/providers/auth_provider.dart';
 
 /// The person icon that opens the "Test as" sheet.
 class DevUserSwitcher extends ConsumerWidget {
@@ -23,10 +23,10 @@ class DevUserSwitcher extends ConsumerWidget {
         useRootNavigator: true,
         isScrollControlled: true,
         showDragHandle: true,
-        builder: (_) => _buildSheet(l10n, ref.read(mockUserProvider)),
+        builder: (_) => _buildSheet(l10n, ref.read(authProvider) ?? ''),
       );
       if (userId == null) return;
-      ref.read(mockUserProvider.notifier).select(userId);
+      ref.read(authProvider.notifier).testAs(userId);
       messenger.hideCurrentSnackBar();
       messenger.showSnackBar(
         SnackBar(

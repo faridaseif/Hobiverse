@@ -548,4 +548,72 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reservedForYou => 'Reserved for you, not handed over yet';
+
+  @override
+  String get logIn => 'Log in';
+
+  @override
+  String get signUp => 'Create account';
+
+  @override
+  String get logOut => 'Log out';
+
+  @override
+  String get welcomeBack => 'Welcome back';
+
+  @override
+  String get joinHobiverse => 'Join Hobiverse';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get confirmPassword => 'Confirm password';
+
+  @override
+  String get fullName => 'Full name';
+
+  @override
+  String get username => 'Username';
+
+  @override
+  String get noAccountYet => 'New here? Create an account';
+
+  @override
+  String get haveAccount => 'Already have an account? Log in';
+
+  @override
+  String get enterValidEmail => 'Enter a valid email';
+
+  @override
+  String get passwordTooShort => 'Use at least 6 characters';
+
+  @override
+  String get passwordsDontMatch => 'The passwords don\'t match';
+
+  @override
+  String get enterYourName => 'Enter your name';
+
+  @override
+  String get usernameRule => '3–20 letters, numbers or _';
+
+  @override
+  String get confirmEmailSent =>
+      'Check your email to confirm your account, then log in.';
+
+  @override
+  String get testAccountsHint =>
+      'Test mode: log in as farida, salma, omar or youssef @hobiverse.test with password123';
+
+  @override
+  String get logOutQuestion => 'Log out of Hobiverse?';
+
+  @override
+  String get showPassword => 'Show password';
+
+  @override
+  String get hidePassword => 'Hide password';
 }

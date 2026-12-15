@@ -553,4 +553,72 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reservedForYou => 'محجوزة ليك، لسه ما استلمتهاش';
+
+  @override
+  String get logIn => 'سجّل دخول';
+
+  @override
+  String get signUp => 'اعمل حساب';
+
+  @override
+  String get logOut => 'سجّل خروج';
+
+  @override
+  String get welcomeBack => 'أهلاً بيك تاني';
+
+  @override
+  String get joinHobiverse => 'انضم لهوبيفيرس';
+
+  @override
+  String get email => 'الإيميل';
+
+  @override
+  String get password => 'كلمة السر';
+
+  @override
+  String get confirmPassword => 'أكّد كلمة السر';
+
+  @override
+  String get fullName => 'الاسم بالكامل';
+
+  @override
+  String get username => 'اسم المستخدم';
+
+  @override
+  String get noAccountYet => 'جديد هنا؟ اعمل حساب';
+
+  @override
+  String get haveAccount => 'عندك حساب؟ سجّل دخول';
+
+  @override
+  String get enterValidEmail => 'اكتب إيميل صحيح';
+
+  @override
+  String get passwordTooShort => 'استخدم 6 حروف على الأقل';
+
+  @override
+  String get passwordsDontMatch => 'كلمتين السر مش زي بعض';
+
+  @override
+  String get enterYourName => 'اكتب اسمك';
+
+  @override
+  String get usernameRule => 'من 3 لـ 20 حرف إنجليزي أو رقم أو _';
+
+  @override
+  String get confirmEmailSent =>
+      'شوف إيميلك عشان تأكد حسابك، وبعدين سجّل دخول.';
+
+  @override
+  String get testAccountsHint =>
+      'وضع التجربة: سجّل دخول بـ farida أو salma أو omar أو youssef ‎@hobiverse.test وكلمة السر password123';
+
+  @override
+  String get logOutQuestion => 'عايز تسجّل خروج من هوبيفيرس؟';
+
+  @override
+  String get showPassword => 'اظهر كلمة السر';
+
+  @override
+  String get hidePassword => 'اخفي كلمة السر';
 }
