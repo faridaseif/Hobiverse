@@ -621,4 +621,52 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get hidePassword => 'اخفي كلمة السر';
+
+  @override
+  String get profileTitle => 'البروفايل';
+
+  @override
+  String get editProfile => 'عدّل البروفايل';
+
+  @override
+  String get bio => 'عنك';
+
+  @override
+  String get bioTooLong => 'خليها أقل من 160 حرف';
+
+  @override
+  String get changePhoto => 'غيّر الصورة';
+
+  @override
+  String get profileSaved => 'البروفايل اتحفظ';
+
+  @override
+  String get profileNotFound => 'مش لاقيين البروفايل بتاعك.';
+
+  @override
+  String get notSet => 'مش محدد';
+
+  @override
+  String get statListings => 'الإعلانات';
+
+  @override
+  String get statRating => 'التقييم';
+
+  @override
+  String statReviews(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تقييم',
+      many: '$count تقييم',
+      few: '$count تقييمات',
+      two: 'تقييمين',
+      one: 'تقييم واحد',
+      zero: 'لسه مفيش تقييمات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get memberSince => 'عضو من';
 }

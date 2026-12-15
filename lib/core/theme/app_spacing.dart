@@ -35,6 +35,7 @@ abstract class AppSizes {
   static const roundButton = 40.0; // the light and dark toggle
   static const smallIcon = 18.0;
   static const avatarRadius = 10.0;
+  static const profileAvatarRadius = 44.0; // the big photo on the profile
   static const bannerHeight = 176.0;
   static const smallFabHeight = 44.0; // the "List an Item" button
   static const categoryTileWidth = 105.0; // in the scrolling row

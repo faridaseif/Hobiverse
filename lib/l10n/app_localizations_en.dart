@@ -616,4 +616,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hidePassword => 'Hide password';
+
+  @override
+  String get profileTitle => 'Profile';
+
+  @override
+  String get editProfile => 'Edit profile';
+
+  @override
+  String get bio => 'About you';
+
+  @override
+  String get bioTooLong => 'Keep it under 160 characters';
+
+  @override
+  String get changePhoto => 'Change photo';
+
+  @override
+  String get profileSaved => 'Profile saved';
+
+  @override
+  String get profileNotFound => 'We couldn\'t find your profile.';
+
+  @override
+  String get notSet => 'Not set';
+
+  @override
+  String get statListings => 'Listings';
+
+  @override
+  String get statRating => 'Rating';
+
+  @override
+  String statReviews(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reviews',
+      one: '1 review',
+      zero: 'No reviews yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get memberSince => 'Member since';
 }

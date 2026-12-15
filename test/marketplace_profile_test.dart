@@ -2,9 +2,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hobiverse/core/widgets/theme_toggle_button.dart';
 import 'package:hobiverse/features/marketplace/data/repositories/mock_marketplace_repository.dart';
 import 'package:hobiverse/features/marketplace/presentation/screens/listing_details_screen.dart';
-import 'package:hobiverse/features/marketplace/presentation/screens/marketplace_screen.dart';
 import 'package:hobiverse/features/marketplace/presentation/screens/my_listings_screen.dart';
 import 'package:hobiverse/features/marketplace/presentation/screens/saved_listings_screen.dart';
+import 'package:hobiverse/features/profile/presentation/screens/profile_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'listing_details_test.dart' show pumpApp;
@@ -21,14 +21,12 @@ void main() {
     expect(find.byIcon(Icons.light_mode), findsOneWidget);
   });
 
-  testWidgets('the menu opens my listings in owner view', (tester) async {
+  testWidgets('the profile opens my listings in owner view', (tester) async {
     await pumpApp(
       tester,
       MockMarketplaceRepository(),
-      const MarketplaceScreen(),
+      const ProfileScreen(),
     );
-    await tester.tap(find.byIcon(Icons.more_vert));
-    await tester.pumpAndSettle();
     await tester.tap(find.text('My listings'));
     await tester.pumpAndSettle();
     expect(find.byType(MyListingsScreen), findsOneWidget);

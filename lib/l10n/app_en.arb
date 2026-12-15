@@ -226,5 +226,22 @@
   "testAccountsHint": "Test mode: log in as farida, salma, omar or youssef @hobiverse.test with password123",
   "logOutQuestion": "Log out of Hobiverse?",
   "showPassword": "Show password",
-  "hidePassword": "Hide password"
+  "hidePassword": "Hide password",
+  "profileTitle": "Profile",
+  "editProfile": "Edit profile",
+  "bio": "About you",
+  "bioTooLong": "Keep it under 160 characters",
+  "changePhoto": "Change photo",
+  "profileSaved": "Profile saved",
+  "profileNotFound": "We couldn't find your profile.",
+  "notSet": "Not set",
+  "statListings": "Listings",
+  "statRating": "Rating",
+  "statReviews": "{count, plural, =0{No reviews yet} =1{1 review} other{{count} reviews}}",
+  "@statReviews": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "memberSince": "Member since"
 }

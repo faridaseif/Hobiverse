@@ -96,7 +96,10 @@ void main() {
 
     await tester.tap(find.text('Profile').last);
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Log out'));
+    final logOut = find.widgetWithText(ListTile, 'Log out');
+    await tester.ensureVisible(logOut);
+    await tester.pumpAndSettle();
+    await tester.tap(logOut);
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(TextButton, 'Log out'));
     await tester.pumpAndSettle();

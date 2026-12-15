@@ -53,7 +53,7 @@ void main() {
   testWidgets('from My listings: top buttons and the owner bar',
       (tester) async {
     await _openMarketplace(tester);
-    await _tap(tester, find.byIcon(Icons.more_vert));
+    await _tap(tester, find.text('Profile').last);
     await _tap(tester, find.text('My listings'));
 
     await _tap(tester, find.text(_title));

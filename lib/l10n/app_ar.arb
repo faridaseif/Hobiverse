@@ -188,5 +188,17 @@
   "testAccountsHint": "وضع التجربة: سجّل دخول بـ farida أو salma أو omar أو youssef ‎@hobiverse.test وكلمة السر password123",
   "logOutQuestion": "عايز تسجّل خروج من هوبيفيرس؟",
   "showPassword": "اظهر كلمة السر",
-  "hidePassword": "اخفي كلمة السر"
+  "hidePassword": "اخفي كلمة السر",
+  "profileTitle": "البروفايل",
+  "editProfile": "عدّل البروفايل",
+  "bio": "عنك",
+  "bioTooLong": "خليها أقل من 160 حرف",
+  "changePhoto": "غيّر الصورة",
+  "profileSaved": "البروفايل اتحفظ",
+  "profileNotFound": "مش لاقيين البروفايل بتاعك.",
+  "notSet": "مش محدد",
+  "statListings": "الإعلانات",
+  "statRating": "التقييم",
+  "statReviews": "{count, plural, =0{لسه مفيش تقييمات} =1{تقييم واحد} =2{تقييمين} few{{count} تقييمات} many{{count} تقييم} other{{count} تقييم}}",
+  "memberSince": "عضو من"
 }
