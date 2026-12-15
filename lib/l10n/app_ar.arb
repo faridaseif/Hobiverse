@@ -204,5 +204,13 @@
   "useMyLocation": "استخدم موقعي",
   "locationOff": "شغّل الموقع على موبايلك وجرّب تاني.",
   "locationDenied": "اسمح لهوبيفيرس باستخدام موقعك من إعدادات الموبايل.",
-  "locationFound": "لقيناك في {place}"
+  "locationFound": "لقيناك في {place}",
+  "messagesTitle": "الرسايل",
+  "noChatsYet": "مفيش محادثات لسه. دوس على رسالة في أي إعلان عشان تبدأ.",
+  "sayHello": "مفيش رسايل لسه. قول أهلاً!",
+  "typeMessage": "اكتب رسالة…",
+  "sendMessage": "ابعت",
+  "aboutListing": "بخصوص: {title}",
+  "hobiverseUser": "مستخدم هوبيفيرس",
+  "noMessagesInChat": "محادثة جديدة"
 }

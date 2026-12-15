@@ -252,5 +252,18 @@
     "placeholders": {
       "place": { "type": "String" }
     }
-  }
+  },
+  "messagesTitle": "Messages",
+  "noChatsYet": "No chats yet. Tap Message on a listing to start one.",
+  "sayHello": "No messages yet. Say hello!",
+  "typeMessage": "Write a message…",
+  "sendMessage": "Send",
+  "aboutListing": "About: {title}",
+  "@aboutListing": {
+    "placeholders": {
+      "title": { "type": "String" }
+    }
+  },
+  "hobiverseUser": "Hobiverse user",
+  "noMessagesInChat": "New chat"
 }

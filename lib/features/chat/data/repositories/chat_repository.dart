@@ -1,7 +1,26 @@
+import '../models/conversation.dart';
+import '../models/message.dart';
+
 /// CONTRACT for chat. Owner: M4.
-/// Other members use ONLY this interface, never the tables directly.
-/// Agree on the method signatures in week 1, then keep them stable.
+/// Other members use ONLY this interface (usually through openChatWith in
+/// chat_entry.dart), never the chat tables directly.
 abstract class ChatRepository {
-  // TODO(M4): add the methods, e.g.
-  // Future<List<Listing>> getListings({List<String>? hobbyIds, double? maxPrice, int? governorateId, int limit = 20});
+  /// Returns the id of your chat with [otherUserId] about [listingId],
+  /// creating it the first time. One chat per pair of users per listing.
+  Future<String> openConversation(String otherUserId, {String? listingId});
+
+  /// Your chats, the most recent message first.
+  Future<List<Conversation>> getConversations();
+
+  /// The messages of one chat, oldest first.
+  Future<List<Message>> getMessages(String conversationId);
+
+  /// Sends a text message from you.
+  Future<Message> sendMessage(String conversationId, String body);
+
+  /// Sends every new message in the chat as it arrives (Supabase Realtime).
+  Stream<Message> watchNewMessages(String conversationId);
+
+  /// Marks the chat as read by you now.
+  Future<void> markRead(String conversationId);
 }

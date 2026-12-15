@@ -676,4 +676,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String locationFound(String place) {
     return 'Found you in $place';
   }
+
+  @override
+  String get messagesTitle => 'Messages';
+
+  @override
+  String get noChatsYet =>
+      'No chats yet. Tap Message on a listing to start one.';
+
+  @override
+  String get sayHello => 'No messages yet. Say hello!';
+
+  @override
+  String get typeMessage => 'Write a message…';
+
+  @override
+  String get sendMessage => 'Send';
+
+  @override
+  String aboutListing(String title) {
+    return 'About: $title';
+  }
+
+  @override
+  String get hobiverseUser => 'Hobiverse user';
+
+  @override
+  String get noMessagesInChat => 'New chat';
 }

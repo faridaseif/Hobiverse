@@ -684,4 +684,31 @@ class AppLocalizationsAr extends AppLocalizations {
   String locationFound(String place) {
     return 'لقيناك في $place';
   }
+
+  @override
+  String get messagesTitle => 'الرسايل';
+
+  @override
+  String get noChatsYet =>
+      'مفيش محادثات لسه. دوس على رسالة في أي إعلان عشان تبدأ.';
+
+  @override
+  String get sayHello => 'مفيش رسايل لسه. قول أهلاً!';
+
+  @override
+  String get typeMessage => 'اكتب رسالة…';
+
+  @override
+  String get sendMessage => 'ابعت';
+
+  @override
+  String aboutListing(String title) {
+    return 'بخصوص: $title';
+  }
+
+  @override
+  String get hobiverseUser => 'مستخدم هوبيفيرس';
+
+  @override
+  String get noMessagesInChat => 'محادثة جديدة';
 }

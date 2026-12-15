@@ -10,10 +10,16 @@ import '../../../../core/theme/app_spacing.dart';
 /// A round photo, or the first letter of the name when there is none.
 class ProfileAvatar extends StatelessWidget {
   /// Creates the avatar. [url] is a web link, or a file path in mock mode.
-  const ProfileAvatar({super.key, required this.url, required this.name});
+  const ProfileAvatar({
+    super.key,
+    required this.url,
+    required this.name,
+    this.radius = AppSizes.profileAvatarRadius,
+  });
 
   final String? url;
   final String name;
+  final double radius;
 
   /// Draws the photo or the letter.
   @override
@@ -26,14 +32,16 @@ class ProfileAvatar extends StatelessWidget {
       image = FileImage(File(link));
     }
     return CircleAvatar(
-      radius: AppSizes.profileAvatarRadius,
+      radius: radius,
       backgroundColor: AppColors.sand,
       foregroundColor: AppColors.darkBrown,
       backgroundImage: image,
       child: image == null
           ? Text(
               name.isEmpty ? '?' : name.substring(0, 1).toUpperCase(),
-              style: Theme.of(context).textTheme.headlineMedium,
+              style: radius < AppSizes.profileAvatarRadius
+                  ? Theme.of(context).textTheme.titleMedium
+                  : Theme.of(context).textTheme.headlineMedium,
             )
           : null,
     );

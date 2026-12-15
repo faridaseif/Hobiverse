@@ -94,3 +94,24 @@ class AvatarPicker {
     return photo?.path;
   }
 }
+
+/// Anyone's profile by id, for showing names and photos (chat, posts...).
+final profileByIdProvider = AsyncNotifierProvider.autoDispose
+    .family<ProfileByIdNotifier, Profile?, String>(
+  ProfileByIdNotifier.new,
+  retry: (count, error) => null,
+);
+
+/// Loads one user's profile.
+class ProfileByIdNotifier extends AsyncNotifier<Profile?> {
+  /// Remembers whose profile to load.
+  ProfileByIdNotifier(this.userId);
+
+  final String userId;
+
+  /// Loads the profile (null if it doesn't exist).
+  @override
+  Future<Profile?> build() {
+    return ref.watch(profileRepositoryProvider).getProfile(userId);
+  }
+}

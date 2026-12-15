@@ -1324,6 +1324,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Found you in {place}'**
   String locationFound(String place);
+
+  /// No description provided for @messagesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get messagesTitle;
+
+  /// No description provided for @noChatsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No chats yet. Tap Message on a listing to start one.'**
+  String get noChatsYet;
+
+  /// No description provided for @sayHello.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet. Say hello!'**
+  String get sayHello;
+
+  /// No description provided for @typeMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a message…'**
+  String get typeMessage;
+
+  /// No description provided for @sendMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get sendMessage;
+
+  /// No description provided for @aboutListing.
+  ///
+  /// In en, this message translates to:
+  /// **'About: {title}'**
+  String aboutListing(String title);
+
+  /// No description provided for @hobiverseUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Hobiverse user'**
+  String get hobiverseUser;
+
+  /// No description provided for @noMessagesInChat.
+  ///
+  /// In en, this message translates to:
+  /// **'New chat'**
+  String get noMessagesInChat;
 }
 
 class _AppLocalizationsDelegate
