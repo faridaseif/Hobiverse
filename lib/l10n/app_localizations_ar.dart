@@ -669,4 +669,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get memberSince => 'عضو من';
+
+  @override
+  String get useMyLocation => 'استخدم موقعي';
+
+  @override
+  String get locationOff => 'شغّل الموقع على موبايلك وجرّب تاني.';
+
+  @override
+  String get locationDenied =>
+      'اسمح لهوبيفيرس باستخدام موقعك من إعدادات الموبايل.';
+
+  @override
+  String locationFound(String place) {
+    return 'لقيناك في $place';
+  }
 }

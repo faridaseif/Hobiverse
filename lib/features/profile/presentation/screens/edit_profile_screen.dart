@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../location/data/services/location_service.dart';
 import '../../../location/presentation/providers/location_providers.dart';
 import '../../data/models/profile.dart';
 import '../providers/profile_providers.dart';
@@ -32,6 +33,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
   late int? _governorateId = widget.profile.governorateId;
   bool _isSaving = false;
   bool _isUploading = false;
+  bool _isLocating = false;
 
   @override
   void dispose() {
@@ -130,11 +132,39 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
     );
   }
 
+  // Finds the governorate from the phone's location and picks it.
+  Future<void> _useMyLocation() async {
+    final l10n = AppLocalizations.of(context)!;
+    final language = Localizations.localeOf(context).languageCode;
+    setState(() => _isLocating = true);
+    try {
+      final id = await ref.read(locationServiceProvider).detectGovernorateId();
+      final places = await ref.read(governoratesProvider.future);
+      var name = '';
+      for (final place in places) {
+        if (place.id == id) name = place.nameFor(language);
+      }
+      if (!mounted) return;
+      setState(() => _governorateId = id);
+      _show(l10n.locationFound(name));
+    } on LocationOffException {
+      _show(l10n.locationOff);
+    } on LocationDeniedException {
+      _show(l10n.locationDenied);
+    } catch (_) {
+      _show(l10n.somethingWentWrong);
+    } finally {
+      if (mounted) setState(() => _isLocating = false);
+    }
+  }
+
   // The governorate menu, in the app's language.
   Widget _buildGovernorate(AppLocalizations l10n) {
     final language = Localizations.localeOf(context).languageCode;
     final places = ref.watch(governoratesProvider).value ?? [];
     return DropdownButtonFormField<int>(
+      // A new key redraws the menu when "Use my location" changes it.
+      key: ValueKey(_governorateId),
       initialValue: _governorateId,
       menuMaxHeight: AppSizes.menuHeight,
       isExpanded: true,
@@ -193,6 +223,21 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                   ),
                   const SizedBox(height: AppSpacing.md),
                   _buildGovernorate(l10n),
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: TextButton.icon(
+                      onPressed: _isLocating ? null : _useMyLocation,
+                      icon: _isLocating
+                          ? const SizedBox.square(
+                              dimension: AppSizes.spinner,
+                              child: CircularProgressIndicator(
+                                strokeWidth: AppSizes.spinnerStroke,
+                              ),
+                            )
+                          : const Icon(Icons.my_location),
+                      label: Text(l10n.useMyLocation),
+                    ),
+                  ),
                   const SizedBox(height: AppSpacing.md),
                   TextFormField(
                     controller: _bio,

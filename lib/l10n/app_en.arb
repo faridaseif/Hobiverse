@@ -243,5 +243,14 @@
       "count": { "type": "int" }
     }
   },
-  "memberSince": "Member since"
+  "memberSince": "Member since",
+  "useMyLocation": "Use my location",
+  "locationOff": "Turn on location on your phone, then try again.",
+  "locationDenied": "Allow Hobiverse to use your location in your phone settings.",
+  "locationFound": "Found you in {place}",
+  "@locationFound": {
+    "placeholders": {
+      "place": { "type": "String" }
+    }
+  }
 }

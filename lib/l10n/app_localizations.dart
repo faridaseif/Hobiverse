@@ -1300,6 +1300,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Member since'**
   String get memberSince;
+
+  /// No description provided for @useMyLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my location'**
+  String get useMyLocation;
+
+  /// No description provided for @locationOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on location on your phone, then try again.'**
+  String get locationOff;
+
+  /// No description provided for @locationDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow Hobiverse to use your location in your phone settings.'**
+  String get locationDenied;
+
+  /// No description provided for @locationFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Found you in {place}'**
+  String locationFound(String place);
 }
 
 class _AppLocalizationsDelegate

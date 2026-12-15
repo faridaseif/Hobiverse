@@ -7,6 +7,10 @@ import '../../data/models/governorate.dart';
 import '../../data/repositories/location_repository.dart';
 import '../../data/repositories/mock_location_repository.dart';
 import '../../data/repositories/supabase_location_repository.dart';
+import '../../data/services/gps_location_service.dart';
+import '../../data/services/location_service.dart';
+import '../../data/services/mock_location_service.dart';
+import '../../../profile/presentation/providers/profile_providers.dart';
 
 /// The location repository: mock in mock mode, else Supabase.
 final locationRepositoryProvider = Provider<LocationRepository>((ref) {
@@ -28,3 +32,15 @@ class GovernoratesNotifier extends AsyncNotifier<List<Governorate>> {
     return ref.watch(locationRepositoryProvider).getGovernorates();
   }
 }
+
+/// Reads the phone's location: pretends Cairo in mock mode, else GPS.
+final locationServiceProvider = Provider<LocationService>((ref) {
+  if (useMockData) return MockLocationService();
+  return GpsLocationService();
+});
+
+/// The signed-in user's governorate id from their profile, or null if they
+/// haven't set one. Other features watch this (for example "Nearby").
+final myGovernorateProvider = Provider<int?>((ref) {
+  return ref.watch(myProfileProvider).value?.governorateId;
+});

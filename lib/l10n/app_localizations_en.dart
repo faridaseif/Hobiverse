@@ -661,4 +661,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get memberSince => 'Member since';
+
+  @override
+  String get useMyLocation => 'Use my location';
+
+  @override
+  String get locationOff => 'Turn on location on your phone, then try again.';
+
+  @override
+  String get locationDenied =>
+      'Allow Hobiverse to use your location in your phone settings.';
+
+  @override
+  String locationFound(String place) {
+    return 'Found you in $place';
+  }
 }

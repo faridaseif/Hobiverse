@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hobiverse/features/location/data/services/governorate_centers.dart';
 import 'package:hobiverse/features/marketplace/data/repositories/mock_marketplace_repository.dart';
 import 'package:hobiverse/features/profile/data/repositories/mock_profile_repository.dart';
 import 'package:hobiverse/features/profile/presentation/screens/edit_profile_screen.dart';
@@ -86,4 +87,28 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('Use my location picks the governorate', (tester) async {
+    await pumpApp(tester, MockMarketplaceRepository(), const ProfileScreen());
+    await tester.tap(find.byTooltip('Edit profile'));
+    await tester.pumpAndSettle();
+    await tester
+        .tap(find.widgetWithText(DropdownButtonFormField<int>, 'Cairo'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Giza').last);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Use my location'));
+    await tester.pumpAndSettle();
+    expect(find.text('Found you in Cairo'), findsOneWidget);
+    expect(
+      find.widgetWithText(DropdownButtonFormField<int>, 'Cairo'),
+      findsOneWidget,
+    );
+  });
+
+  test('the nearest governorate to a point', () {
+    expect(nearestGovernorateId(31.21, 29.95), 3); // Alexandria
+    expect(nearestGovernorateId(25.70, 32.63), 26); // Luxor
+  });
 }
