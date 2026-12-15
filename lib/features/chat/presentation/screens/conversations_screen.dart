@@ -8,6 +8,7 @@ import '../../../../core/widgets/error_state.dart';
 import '../../../../core/widgets/loading_state.dart';
 import '../../../../core/widgets/theme_toggle_button.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../notifications/presentation/widgets/notifications_bell.dart';
 import '../providers/chat_providers.dart';
 import '../widgets/conversation_tile.dart';
 
@@ -76,6 +77,7 @@ class ConversationsScreen extends ConsumerWidget {
                           style: Theme.of(context).textTheme.headlineSmall,
                         ),
                       ),
+                      const NotificationsBell(),
                       const ThemeToggleButton(),
                     ],
                   ),

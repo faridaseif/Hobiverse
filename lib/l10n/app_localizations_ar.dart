@@ -711,4 +711,54 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noMessagesInChat => 'محادثة جديدة';
+
+  @override
+  String get notificationsTitle => 'الإشعارات';
+
+  @override
+  String get markAllRead => 'علّم الكل كمقروء';
+
+  @override
+  String get noNotifications => 'مفيش إشعارات لسه.';
+
+  @override
+  String get notificationDeleted => 'الإشعار اتمسح';
+
+  @override
+  String get openSoon => 'الجزء ده هيفتح أول ما يخلص.';
+
+  @override
+  String notifMessage(String name) {
+    return '$name بعتلك رسالة';
+  }
+
+  @override
+  String notifOffer(String name) {
+    return 'تحديث على عرض من $name';
+  }
+
+  @override
+  String notifComment(String name) {
+    return '$name علّق على البوست بتاعك';
+  }
+
+  @override
+  String notifLike(String name) {
+    return '$name عمل لايك على البوست بتاعك';
+  }
+
+  @override
+  String notifFollow(String name) {
+    return '$name بدأ يتابعك';
+  }
+
+  @override
+  String notifRsvp(String name) {
+    return '$name هيحضر الإيفنت بتاعك';
+  }
+
+  @override
+  String notifReview(String name) {
+    return '$name كتبلك تقييم';
+  }
 }

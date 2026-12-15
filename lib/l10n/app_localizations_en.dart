@@ -703,4 +703,54 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noMessagesInChat => 'New chat';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get markAllRead => 'Mark all read';
+
+  @override
+  String get noNotifications => 'No notifications yet.';
+
+  @override
+  String get notificationDeleted => 'Notification deleted';
+
+  @override
+  String get openSoon => 'This opens once that part of the app is ready.';
+
+  @override
+  String notifMessage(String name) {
+    return '$name sent you a message';
+  }
+
+  @override
+  String notifOffer(String name) {
+    return 'Offer update from $name';
+  }
+
+  @override
+  String notifComment(String name) {
+    return '$name commented on your post';
+  }
+
+  @override
+  String notifLike(String name) {
+    return '$name liked your post';
+  }
+
+  @override
+  String notifFollow(String name) {
+    return '$name started following you';
+  }
+
+  @override
+  String notifRsvp(String name) {
+    return '$name is going to your event';
+  }
+
+  @override
+  String notifReview(String name) {
+    return '$name left you a review';
+  }
 }

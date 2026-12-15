@@ -265,5 +265,52 @@
     }
   },
   "hobiverseUser": "Hobiverse user",
-  "noMessagesInChat": "New chat"
+  "noMessagesInChat": "New chat",
+  "notificationsTitle": "Notifications",
+  "markAllRead": "Mark all read",
+  "noNotifications": "No notifications yet.",
+  "notificationDeleted": "Notification deleted",
+  "openSoon": "This opens once that part of the app is ready.",
+  "notifMessage": "{name} sent you a message",
+  "@notifMessage": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "notifOffer": "Offer update from {name}",
+  "@notifOffer": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "notifComment": "{name} commented on your post",
+  "@notifComment": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "notifLike": "{name} liked your post",
+  "@notifLike": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "notifFollow": "{name} started following you",
+  "@notifFollow": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "notifRsvp": "{name} is going to your event",
+  "@notifRsvp": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "notifReview": "{name} left you a review",
+  "@notifReview": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  }
 }

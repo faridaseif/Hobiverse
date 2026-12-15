@@ -1372,6 +1372,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New chat'**
   String get noMessagesInChat;
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationsTitle;
+
+  /// No description provided for @markAllRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all read'**
+  String get markAllRead;
+
+  /// No description provided for @noNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications yet.'**
+  String get noNotifications;
+
+  /// No description provided for @notificationDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification deleted'**
+  String get notificationDeleted;
+
+  /// No description provided for @openSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'This opens once that part of the app is ready.'**
+  String get openSoon;
+
+  /// No description provided for @notifMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} sent you a message'**
+  String notifMessage(String name);
+
+  /// No description provided for @notifOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer update from {name}'**
+  String notifOffer(String name);
+
+  /// No description provided for @notifComment.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} commented on your post'**
+  String notifComment(String name);
+
+  /// No description provided for @notifLike.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} liked your post'**
+  String notifLike(String name);
+
+  /// No description provided for @notifFollow.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} started following you'**
+  String notifFollow(String name);
+
+  /// No description provided for @notifRsvp.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is going to your event'**
+  String notifRsvp(String name);
+
+  /// No description provided for @notifReview.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} left you a review'**
+  String notifReview(String name);
 }
 
 class _AppLocalizationsDelegate

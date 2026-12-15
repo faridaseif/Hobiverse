@@ -11,6 +11,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../auth/presentation/providers/auth_provider.dart';
 import '../../../marketplace/presentation/screens/marketplace_profile_entry.dart';
 import '../../data/models/profile.dart';
+import '../../../notifications/presentation/widgets/notifications_bell.dart';
 import '../providers/profile_providers.dart';
 import '../widgets/profile_header.dart';
 import '../widgets/profile_stats_row.dart';
@@ -175,6 +176,7 @@ class ProfileScreen extends ConsumerWidget {
                           icon: const Icon(Icons.edit_outlined),
                           onPressed: () => _edit(context, loaded),
                         ),
+                      const NotificationsBell(),
                       const ThemeToggleButton(),
                     ],
                   ),

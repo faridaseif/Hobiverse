@@ -212,5 +212,17 @@
   "sendMessage": "ابعت",
   "aboutListing": "بخصوص: {title}",
   "hobiverseUser": "مستخدم هوبيفيرس",
-  "noMessagesInChat": "محادثة جديدة"
+  "noMessagesInChat": "محادثة جديدة",
+  "notificationsTitle": "الإشعارات",
+  "markAllRead": "علّم الكل كمقروء",
+  "noNotifications": "مفيش إشعارات لسه.",
+  "notificationDeleted": "الإشعار اتمسح",
+  "openSoon": "الجزء ده هيفتح أول ما يخلص.",
+  "notifMessage": "{name} بعتلك رسالة",
+  "notifOffer": "تحديث على عرض من {name}",
+  "notifComment": "{name} علّق على البوست بتاعك",
+  "notifLike": "{name} عمل لايك على البوست بتاعك",
+  "notifFollow": "{name} بدأ يتابعك",
+  "notifRsvp": "{name} هيحضر الإيفنت بتاعك",
+  "notifReview": "{name} كتبلك تقييم"
 }
