@@ -553,4 +553,209 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reservedForYou => 'محجوزة ليك، لسه ما استلمتهاش';
+
+  @override
+  String get onboardingTitle => 'إيه اللي بتحبه؟';
+
+  @override
+  String get onboardingSubtitle =>
+      'اختار كام هواية وهنملا الصفحة الرئيسية بحاجات هتعجبك.';
+
+  @override
+  String onboardingSelected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'اخترت $count هواية',
+      many: 'اخترت $count هواية',
+      few: 'اخترت $count هوايات',
+      two: 'اخترت هوايتين',
+      one: 'اخترت هواية واحدة',
+      zero: 'لسه ما اخترتش',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onboardingSkip => 'تخطي';
+
+  @override
+  String get onboardingNext => 'التالي';
+
+  @override
+  String get onboardingSaved => 'تم حفظ هواياتك.';
+
+  @override
+  String get noHobbies => 'لا توجد هوايات لعرضها حاليًا.';
+
+  @override
+  String get discoverTitle => 'اكتشف هواية';
+
+  @override
+  String get discoverSubtitle =>
+      'أدلة للمبتدئين فيها أول الخطوات والتكلفة الحقيقية.';
+
+  @override
+  String get difficultyEasy => 'سهلة';
+
+  @override
+  String get difficultyMedium => 'متوسطة';
+
+  @override
+  String get difficultyHard => 'صعبة';
+
+  @override
+  String costRange(String min, String max) {
+    return '$min – $max';
+  }
+
+  @override
+  String get noGuides => 'لا توجد أدلة في هذا المستوى حاليًا.';
+
+  @override
+  String get noGuideYet => 'لا يوجد دليل لهذه الهواية حتى الآن.';
+
+  @override
+  String get guideFirstSteps => 'أول الخطوات';
+
+  @override
+  String get guideWhatYouNeed => 'هتحتاج إيه';
+
+  @override
+  String get guideLevel => 'المستوى';
+
+  @override
+  String get guideCost => 'تكلفة البداية';
+
+  @override
+  String get guideItems => 'الأدوات';
+
+  @override
+  String get essential => 'أساسي';
+
+  @override
+  String get niceToHave => 'إضافي';
+
+  @override
+  String aboutPrice(String price) {
+    return 'حوالي $price';
+  }
+
+  @override
+  String get buildStarterKit => 'جهّز طقم البداية';
+
+  @override
+  String get visitCommunity => 'زور المجتمع';
+
+  @override
+  String get starterKitTitle => 'طقم البداية';
+
+  @override
+  String get starterKitIntro =>
+      'اختار هواية وميزانية، وهنجهزلك طقم من منتجات حقيقية في السوق.';
+
+  @override
+  String get kitHobby => 'الهواية';
+
+  @override
+  String get kitHobbyRequired => 'اختار هواية';
+
+  @override
+  String get kitBudget => 'الميزانية (جنيه)';
+
+  @override
+  String get kitBudgetInvalid => 'اكتب ميزانية أكبر من صفر';
+
+  @override
+  String get kitBuild => 'جهّز الطقم';
+
+  @override
+  String kitTotal(String total, String budget) {
+    return '$total من $budget';
+  }
+
+  @override
+  String kitLeft(String amount) {
+    return 'متبقي $amount';
+  }
+
+  @override
+  String get kitFound => 'موجود في السوق';
+
+  @override
+  String get kitStillNeeded => 'لسه محتاجه';
+
+  @override
+  String get kitNotListed => 'مش موجود في السوق في حدود ميزانيتك حاليًا';
+
+  @override
+  String get kitNothingFits =>
+      'مفيش حاجة في السوق مناسبة للميزانية دي حاليًا. جرّب ميزانية أعلى.';
+
+  @override
+  String get kitNoItems => 'الهواية دي لسه مالهاش قائمة بداية.';
+
+  @override
+  String get kitStartHint => 'الطقم بتاعك هيظهر هنا.';
+
+  @override
+  String get feedEditHobbies => 'عدّل هواياتي';
+
+  @override
+  String get feedPickTitle => 'قولنا بتحب إيه';
+
+  @override
+  String get feedPickBody =>
+      'اختار هواياتك عشان تشوف منتجات ومجتمعات وفعاليات مناسبة ليك.';
+
+  @override
+  String get feedPickButton => 'اختار هواياتك';
+
+  @override
+  String get feedDiscoverBody => 'أدلة للمبتدئين';
+
+  @override
+  String get feedKitBody => 'ابدأ بميزانية بسيطة';
+
+  @override
+  String get feedForYou => 'مختارة ليك';
+
+  @override
+  String get feedNoListings => 'لا توجد منتجات لهواياتك حتى الآن.';
+
+  @override
+  String get feedCommunities => 'مجتمعاتك';
+
+  @override
+  String get feedUpcomingEvents => 'فعاليات قادمة';
+
+  @override
+  String get feedNoEvents => 'لا توجد فعاليات قادمة حاليًا.';
+
+  @override
+  String get feedFromCommunity => 'من المجتمع';
+
+  @override
+  String get feedNoPosts => 'لا توجد منشورات حتى الآن.';
+
+  @override
+  String get eventWorkshop => 'ورشة';
+
+  @override
+  String get eventMeetup => 'لقاء';
+
+  @override
+  String eventSpotsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'باقي $count مكان',
+      many: 'باقي $count مكان',
+      few: 'باقي $count أماكن',
+      two: 'باقي مكانين',
+      one: 'باقي مكان واحد',
+      zero: 'مكتمل',
+    );
+    return '$_temp0';
+  }
 }

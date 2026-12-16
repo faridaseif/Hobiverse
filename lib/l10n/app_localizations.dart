@@ -1096,6 +1096,342 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reserved for you, not handed over yet'**
   String get reservedForYou;
+
+  /// No description provided for @onboardingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you love?'**
+  String get onboardingTitle;
+
+  /// No description provided for @onboardingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a few hobbies and we\'ll fill your feed with things you\'ll like.'**
+  String get onboardingSubtitle;
+
+  /// No description provided for @onboardingSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing picked yet} =1{1 hobby picked} other{{count} hobbies picked}}'**
+  String onboardingSelected(int count);
+
+  /// No description provided for @onboardingSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onboardingSkip;
+
+  /// No description provided for @onboardingNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get onboardingNext;
+
+  /// No description provided for @onboardingSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your hobbies are saved.'**
+  String get onboardingSaved;
+
+  /// No description provided for @noHobbies.
+  ///
+  /// In en, this message translates to:
+  /// **'No hobbies to show yet.'**
+  String get noHobbies;
+
+  /// No description provided for @discoverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover a hobby'**
+  String get discoverTitle;
+
+  /// No description provided for @discoverSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Beginner guides with first steps and real costs.'**
+  String get discoverSubtitle;
+
+  /// No description provided for @difficultyEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy'**
+  String get difficultyEasy;
+
+  /// No description provided for @difficultyMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get difficultyMedium;
+
+  /// No description provided for @difficultyHard.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard'**
+  String get difficultyHard;
+
+  /// No description provided for @costRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{min} – {max}'**
+  String costRange(String min, String max);
+
+  /// No description provided for @noGuides.
+  ///
+  /// In en, this message translates to:
+  /// **'No guides at this level yet.'**
+  String get noGuides;
+
+  /// No description provided for @noGuideYet.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no guide for this hobby yet.'**
+  String get noGuideYet;
+
+  /// No description provided for @guideFirstSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'First steps'**
+  String get guideFirstSteps;
+
+  /// No description provided for @guideWhatYouNeed.
+  ///
+  /// In en, this message translates to:
+  /// **'What you need'**
+  String get guideWhatYouNeed;
+
+  /// No description provided for @guideLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get guideLevel;
+
+  /// No description provided for @guideCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting cost'**
+  String get guideCost;
+
+  /// No description provided for @guideItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Items'**
+  String get guideItems;
+
+  /// No description provided for @essential.
+  ///
+  /// In en, this message translates to:
+  /// **'Essential'**
+  String get essential;
+
+  /// No description provided for @niceToHave.
+  ///
+  /// In en, this message translates to:
+  /// **'Nice to have'**
+  String get niceToHave;
+
+  /// No description provided for @aboutPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'about {price}'**
+  String aboutPrice(String price);
+
+  /// No description provided for @buildStarterKit.
+  ///
+  /// In en, this message translates to:
+  /// **'Build a starter kit'**
+  String get buildStarterKit;
+
+  /// No description provided for @visitCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit the community'**
+  String get visitCommunity;
+
+  /// No description provided for @starterKitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Starter kit'**
+  String get starterKitTitle;
+
+  /// No description provided for @starterKitIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a hobby and a budget. We\'ll build a kit from real items on the marketplace.'**
+  String get starterKitIntro;
+
+  /// No description provided for @kitHobby.
+  ///
+  /// In en, this message translates to:
+  /// **'Hobby'**
+  String get kitHobby;
+
+  /// No description provided for @kitHobbyRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a hobby'**
+  String get kitHobbyRequired;
+
+  /// No description provided for @kitBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget (EGP)'**
+  String get kitBudget;
+
+  /// No description provided for @kitBudgetInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a budget above 0'**
+  String get kitBudgetInvalid;
+
+  /// No description provided for @kitBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Build my kit'**
+  String get kitBuild;
+
+  /// No description provided for @kitTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{total} of {budget}'**
+  String kitTotal(String total, String budget);
+
+  /// No description provided for @kitLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left'**
+  String kitLeft(String amount);
+
+  /// No description provided for @kitFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Found on the marketplace'**
+  String get kitFound;
+
+  /// No description provided for @kitStillNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Still needed'**
+  String get kitStillNeeded;
+
+  /// No description provided for @kitNotListed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not on the marketplace within your budget yet'**
+  String get kitNotListed;
+
+  /// No description provided for @kitNothingFits.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing on the marketplace fits this budget yet. Try a higher budget.'**
+  String get kitNothingFits;
+
+  /// No description provided for @kitNoItems.
+  ///
+  /// In en, this message translates to:
+  /// **'This hobby has no starter list yet.'**
+  String get kitNoItems;
+
+  /// No description provided for @kitStartHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your kit will appear here.'**
+  String get kitStartHint;
+
+  /// No description provided for @feedEditHobbies.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit my hobbies'**
+  String get feedEditHobbies;
+
+  /// No description provided for @feedPickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what you love'**
+  String get feedPickTitle;
+
+  /// No description provided for @feedPickBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your hobbies to get items, communities and events made for you.'**
+  String get feedPickBody;
+
+  /// No description provided for @feedPickButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick hobbies'**
+  String get feedPickButton;
+
+  /// No description provided for @feedDiscoverBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Guides for beginners'**
+  String get feedDiscoverBody;
+
+  /// No description provided for @feedKitBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Start on a budget'**
+  String get feedKitBody;
+
+  /// No description provided for @feedForYou.
+  ///
+  /// In en, this message translates to:
+  /// **'For you'**
+  String get feedForYou;
+
+  /// No description provided for @feedNoListings.
+  ///
+  /// In en, this message translates to:
+  /// **'No items for your hobbies yet.'**
+  String get feedNoListings;
+
+  /// No description provided for @feedCommunities.
+  ///
+  /// In en, this message translates to:
+  /// **'Your communities'**
+  String get feedCommunities;
+
+  /// No description provided for @feedUpcomingEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming events'**
+  String get feedUpcomingEvents;
+
+  /// No description provided for @feedNoEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'No upcoming events yet.'**
+  String get feedNoEvents;
+
+  /// No description provided for @feedFromCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'From the community'**
+  String get feedFromCommunity;
+
+  /// No description provided for @feedNoPosts.
+  ///
+  /// In en, this message translates to:
+  /// **'No posts yet.'**
+  String get feedNoPosts;
+
+  /// No description provided for @eventWorkshop.
+  ///
+  /// In en, this message translates to:
+  /// **'Workshop'**
+  String get eventWorkshop;
+
+  /// No description provided for @eventMeetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Meetup'**
+  String get eventMeetup;
+
+  /// No description provided for @eventSpotsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Full} =1{1 spot left} other{{count} spots left}}'**
+  String eventSpotsLeft(int count);
 }
 
 class _AppLocalizationsDelegate

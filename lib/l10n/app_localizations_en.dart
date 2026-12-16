@@ -548,4 +548,203 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reservedForYou => 'Reserved for you, not handed over yet';
+
+  @override
+  String get onboardingTitle => 'What do you love?';
+
+  @override
+  String get onboardingSubtitle =>
+      'Pick a few hobbies and we\'ll fill your feed with things you\'ll like.';
+
+  @override
+  String onboardingSelected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hobbies picked',
+      one: '1 hobby picked',
+      zero: 'Nothing picked yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onboardingSkip => 'Skip';
+
+  @override
+  String get onboardingNext => 'Next';
+
+  @override
+  String get onboardingSaved => 'Your hobbies are saved.';
+
+  @override
+  String get noHobbies => 'No hobbies to show yet.';
+
+  @override
+  String get discoverTitle => 'Discover a hobby';
+
+  @override
+  String get discoverSubtitle =>
+      'Beginner guides with first steps and real costs.';
+
+  @override
+  String get difficultyEasy => 'Easy';
+
+  @override
+  String get difficultyMedium => 'Medium';
+
+  @override
+  String get difficultyHard => 'Hard';
+
+  @override
+  String costRange(String min, String max) {
+    return '$min – $max';
+  }
+
+  @override
+  String get noGuides => 'No guides at this level yet.';
+
+  @override
+  String get noGuideYet => 'There is no guide for this hobby yet.';
+
+  @override
+  String get guideFirstSteps => 'First steps';
+
+  @override
+  String get guideWhatYouNeed => 'What you need';
+
+  @override
+  String get guideLevel => 'Level';
+
+  @override
+  String get guideCost => 'Starting cost';
+
+  @override
+  String get guideItems => 'Items';
+
+  @override
+  String get essential => 'Essential';
+
+  @override
+  String get niceToHave => 'Nice to have';
+
+  @override
+  String aboutPrice(String price) {
+    return 'about $price';
+  }
+
+  @override
+  String get buildStarterKit => 'Build a starter kit';
+
+  @override
+  String get visitCommunity => 'Visit the community';
+
+  @override
+  String get starterKitTitle => 'Starter kit';
+
+  @override
+  String get starterKitIntro =>
+      'Pick a hobby and a budget. We\'ll build a kit from real items on the marketplace.';
+
+  @override
+  String get kitHobby => 'Hobby';
+
+  @override
+  String get kitHobbyRequired => 'Pick a hobby';
+
+  @override
+  String get kitBudget => 'Budget (EGP)';
+
+  @override
+  String get kitBudgetInvalid => 'Enter a budget above 0';
+
+  @override
+  String get kitBuild => 'Build my kit';
+
+  @override
+  String kitTotal(String total, String budget) {
+    return '$total of $budget';
+  }
+
+  @override
+  String kitLeft(String amount) {
+    return '$amount left';
+  }
+
+  @override
+  String get kitFound => 'Found on the marketplace';
+
+  @override
+  String get kitStillNeeded => 'Still needed';
+
+  @override
+  String get kitNotListed => 'Not on the marketplace within your budget yet';
+
+  @override
+  String get kitNothingFits =>
+      'Nothing on the marketplace fits this budget yet. Try a higher budget.';
+
+  @override
+  String get kitNoItems => 'This hobby has no starter list yet.';
+
+  @override
+  String get kitStartHint => 'Your kit will appear here.';
+
+  @override
+  String get feedEditHobbies => 'Edit my hobbies';
+
+  @override
+  String get feedPickTitle => 'Tell us what you love';
+
+  @override
+  String get feedPickBody =>
+      'Pick your hobbies to get items, communities and events made for you.';
+
+  @override
+  String get feedPickButton => 'Pick hobbies';
+
+  @override
+  String get feedDiscoverBody => 'Guides for beginners';
+
+  @override
+  String get feedKitBody => 'Start on a budget';
+
+  @override
+  String get feedForYou => 'For you';
+
+  @override
+  String get feedNoListings => 'No items for your hobbies yet.';
+
+  @override
+  String get feedCommunities => 'Your communities';
+
+  @override
+  String get feedUpcomingEvents => 'Upcoming events';
+
+  @override
+  String get feedNoEvents => 'No upcoming events yet.';
+
+  @override
+  String get feedFromCommunity => 'From the community';
+
+  @override
+  String get feedNoPosts => 'No posts yet.';
+
+  @override
+  String get eventWorkshop => 'Workshop';
+
+  @override
+  String get eventMeetup => 'Meetup';
+
+  @override
+  String eventSpotsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count spots left',
+      one: '1 spot left',
+      zero: 'Full',
+    );
+    return '$_temp0';
+  }
 }
