@@ -548,4 +548,120 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reservedForYou => 'Reserved for you, not handed over yet';
+
+  @override
+  String get communitiesTitle => 'Communities';
+
+  @override
+  String get communitySearchHint => 'Search communities…';
+
+  @override
+  String get communityFilterAll => 'All';
+
+  @override
+  String get communityFilterJoined => 'Joined';
+
+  @override
+  String get communityJoin => 'Join';
+
+  @override
+  String get communityJoined => 'Joined';
+
+  @override
+  String get communityLeave => 'Leave';
+
+  @override
+  String communityMemberCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count members',
+      one: '1 member',
+      zero: 'No members',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String communityPostCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count posts',
+      one: '1 post',
+      zero: 'No posts',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get communityTabPosts => 'Posts';
+
+  @override
+  String get communityTabQuestions => 'Questions';
+
+  @override
+  String get communityTabMembers => 'Members';
+
+  @override
+  String get communityNoResults => 'No communities match your search.';
+
+  @override
+  String get communityNoJoined => 'You haven\'t joined a community yet.';
+
+  @override
+  String get communityNoPosts => 'No posts yet. Be the first to share!';
+
+  @override
+  String get communityNoQuestions => 'No questions yet. Ask the community!';
+
+  @override
+  String get communityNoMembers => 'No members yet.';
+
+  @override
+  String get communityNotFound => 'This community doesn\'t exist anymore.';
+
+  @override
+  String communityJoinedMessage(String name) {
+    return 'You joined $name.';
+  }
+
+  @override
+  String communityLeftMessage(String name) {
+    return 'You left $name.';
+  }
+
+  @override
+  String get communitySignInNeeded => 'Sign in to do this.';
+
+  @override
+  String get communityTypeDiscussion => 'Discussion';
+
+  @override
+  String get communityTypeQuestion => 'Question';
+
+  @override
+  String get communityTypeShowcase => 'Showcase';
+
+  @override
+  String communityLikeCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count likes',
+      one: '1 like',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String communityCommentCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count comments',
+      one: '1 comment',
+    );
+    return '$_temp0';
+  }
 }

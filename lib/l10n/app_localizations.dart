@@ -1096,6 +1096,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reserved for you, not handed over yet'**
   String get reservedForYou;
+
+  /// No description provided for @communitiesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Communities'**
+  String get communitiesTitle;
+
+  /// No description provided for @communitySearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search communities…'**
+  String get communitySearchHint;
+
+  /// No description provided for @communityFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get communityFilterAll;
+
+  /// No description provided for @communityFilterJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined'**
+  String get communityFilterJoined;
+
+  /// No description provided for @communityJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Join'**
+  String get communityJoin;
+
+  /// No description provided for @communityJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined'**
+  String get communityJoined;
+
+  /// No description provided for @communityLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get communityLeave;
+
+  /// No description provided for @communityMemberCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No members} =1{1 member} other{{count} members}}'**
+  String communityMemberCount(int count);
+
+  /// No description provided for @communityPostCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No posts} =1{1 post} other{{count} posts}}'**
+  String communityPostCount(int count);
+
+  /// No description provided for @communityTabPosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Posts'**
+  String get communityTabPosts;
+
+  /// No description provided for @communityTabQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions'**
+  String get communityTabQuestions;
+
+  /// No description provided for @communityTabMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Members'**
+  String get communityTabMembers;
+
+  /// No description provided for @communityNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No communities match your search.'**
+  String get communityNoResults;
+
+  /// No description provided for @communityNoJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t joined a community yet.'**
+  String get communityNoJoined;
+
+  /// No description provided for @communityNoPosts.
+  ///
+  /// In en, this message translates to:
+  /// **'No posts yet. Be the first to share!'**
+  String get communityNoPosts;
+
+  /// No description provided for @communityNoQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'No questions yet. Ask the community!'**
+  String get communityNoQuestions;
+
+  /// No description provided for @communityNoMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'No members yet.'**
+  String get communityNoMembers;
+
+  /// No description provided for @communityNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This community doesn\'t exist anymore.'**
+  String get communityNotFound;
+
+  /// No description provided for @communityJoinedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You joined {name}.'**
+  String communityJoinedMessage(String name);
+
+  /// No description provided for @communityLeftMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You left {name}.'**
+  String communityLeftMessage(String name);
+
+  /// No description provided for @communitySignInNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to do this.'**
+  String get communitySignInNeeded;
+
+  /// No description provided for @communityTypeDiscussion.
+  ///
+  /// In en, this message translates to:
+  /// **'Discussion'**
+  String get communityTypeDiscussion;
+
+  /// No description provided for @communityTypeQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Question'**
+  String get communityTypeQuestion;
+
+  /// No description provided for @communityTypeShowcase.
+  ///
+  /// In en, this message translates to:
+  /// **'Showcase'**
+  String get communityTypeShowcase;
+
+  /// No description provided for @communityLikeCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 like} other{{count} likes}}'**
+  String communityLikeCount(int count);
+
+  /// No description provided for @communityCommentCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 comment} other{{count} comments}}'**
+  String communityCommentCount(int count);
 }
 
 class _AppLocalizationsDelegate

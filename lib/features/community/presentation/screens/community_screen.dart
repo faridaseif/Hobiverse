@@ -1,11 +1,94 @@
+// Owner: M2.
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Owner: M2
-class CommunityScreen extends StatelessWidget {
-  const CommunityScreen({super.key});
+import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/widgets/empty_state.dart';
+import '../../../../core/widgets/error_state.dart';
+import '../../../../core/widgets/loading_state.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../data/models/community.dart';
+import '../providers/community_details_provider.dart';
+import '../widgets/community_header.dart';
+import '../widgets/community_members_tab.dart';
+import '../widgets/community_posts_tab.dart';
 
+/// One community, with Posts, Questions and Members tabs.
+class CommunityScreen extends ConsumerWidget {
+  /// Creates the screen for the community of [hobbyId].
+  const CommunityScreen({super.key, required this.hobbyId});
+
+  final String hobbyId;
+
+  /// Draws the loading, error, not-found or tabbed page.
   @override
-  Widget build(BuildContext context) {
-    return const Scaffold(body: Center(child: Text('CommunityScreen')));
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final details = ref.watch(communityDetailsProvider(hobbyId));
+
+    if (details.hasError && !details.isLoading) {
+      return Scaffold(
+        appBar: AppBar(),
+        body: ErrorState(
+          onRetry: () => ref.invalidate(communityDetailsProvider(hobbyId)),
+        ),
+      );
+    }
+    if (!details.hasValue) {
+      return Scaffold(appBar: AppBar(), body: const LoadingState());
+    }
+    final community = details.value;
+    if (community == null) {
+      return Scaffold(
+        appBar: AppBar(),
+        body: EmptyState(
+          icon: Icons.groups_outlined,
+          message: l10n.communityNotFound,
+        ),
+      );
+    }
+    return _buildTabs(context, community);
+  }
+
+  // The header and the three tabs.
+  Widget _buildTabs(BuildContext context, Community community) {
+    final l10n = AppLocalizations.of(context)!;
+    final language = Localizations.localeOf(context).languageCode;
+
+    return DefaultTabController(
+      length: 3,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(community.name(language)),
+          bottom: TabBar(
+            tabs: [
+              Tab(text: l10n.communityTabPosts),
+              Tab(text: l10n.communityTabQuestions),
+              Tab(text: l10n.communityTabMembers),
+            ],
+          ),
+        ),
+        body: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: AppSizes.pageWidth),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                CommunityHeader(community: community),
+                Expanded(
+                  child: TabBarView(
+                    children: [
+                      CommunityPostsTab(hobbyId: hobbyId, questions: false),
+                      CommunityPostsTab(hobbyId: hobbyId, questions: true),
+                      CommunityMembersTab(hobbyId: hobbyId),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }

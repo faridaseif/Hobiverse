@@ -1,0 +1,56 @@
+// Owner: M2.
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../../core/supabase/supabase_provider.dart';
+import '../../data/repositories/community_repository.dart';
+import '../../data/repositories/follows_repository.dart';
+import '../../data/repositories/mock_community_repository.dart';
+import '../../data/repositories/mock_community_store.dart';
+import '../../data/repositories/mock_follows_repository.dart';
+import '../../data/repositories/mock_posts_repository.dart';
+import '../../data/repositories/posts_repository.dart';
+import '../../data/repositories/supabase_community_repository.dart';
+import '../../data/repositories/supabase_follows_repository.dart';
+import '../../data/repositories/supabase_posts_repository.dart';
+import 'community_session_provider.dart';
+
+/// True uses the fake data (no sign-in needed). Set to false for Supabase.
+const useMockCommunity = true;
+
+/// DEV ONLY: the fake data, created once so changes survive navigation
+/// and switching test users.
+final mockCommunityStoreProvider =
+    Provider<MockCommunityStore>((ref) => MockCommunityStore());
+
+/// Communities and membership.
+final communityRepositoryProvider = Provider<CommunityRepository>((ref) {
+  if (useMockCommunity) {
+    return MockCommunityRepository(
+      ref.watch(mockCommunityStoreProvider),
+      () => ref.read(communityCurrentUserProvider),
+    );
+  }
+  return SupabaseCommunityRepository(ref.watch(supabaseProvider));
+});
+
+/// Posts, comments, likes and best answers.
+final postsRepositoryProvider = Provider<PostsRepository>((ref) {
+  if (useMockCommunity) {
+    return MockPostsRepository(
+      ref.watch(mockCommunityStoreProvider),
+      () => ref.read(communityCurrentUserProvider),
+    );
+  }
+  return SupabasePostsRepository(ref.watch(supabaseProvider));
+});
+
+/// Following other hobbyists.
+final followsRepositoryProvider = Provider<FollowsRepository>((ref) {
+  if (useMockCommunity) {
+    return MockFollowsRepository(
+      ref.watch(mockCommunityStoreProvider),
+      () => ref.read(communityCurrentUserProvider),
+    );
+  }
+  return SupabaseFollowsRepository(ref.watch(supabaseProvider));
+});

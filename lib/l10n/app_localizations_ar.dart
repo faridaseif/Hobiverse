@@ -553,4 +553,128 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reservedForYou => 'محجوزة ليك، لسه ما استلمتهاش';
+
+  @override
+  String get communitiesTitle => 'المجتمعات';
+
+  @override
+  String get communitySearchHint => 'دوّر على مجتمع…';
+
+  @override
+  String get communityFilterAll => 'الكل';
+
+  @override
+  String get communityFilterJoined => 'مجتمعاتي';
+
+  @override
+  String get communityJoin => 'انضم';
+
+  @override
+  String get communityJoined => 'منضم';
+
+  @override
+  String get communityLeave => 'اخرج';
+
+  @override
+  String communityMemberCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عضو',
+      few: '$count أعضاء',
+      two: 'عضوين',
+      one: 'عضو واحد',
+      zero: 'مفيش أعضاء',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String communityPostCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count منشور',
+      few: '$count منشورات',
+      two: 'منشورين',
+      one: 'منشور واحد',
+      zero: 'مفيش منشورات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get communityTabPosts => 'المنشورات';
+
+  @override
+  String get communityTabQuestions => 'الأسئلة';
+
+  @override
+  String get communityTabMembers => 'الأعضاء';
+
+  @override
+  String get communityNoResults => 'مفيش مجتمعات بالاسم ده.';
+
+  @override
+  String get communityNoJoined => 'لسه ما انضمتش لأي مجتمع.';
+
+  @override
+  String get communityNoPosts => 'مفيش منشورات لسه. كن أول واحد يشارك!';
+
+  @override
+  String get communityNoQuestions => 'مفيش أسئلة لسه. اسأل المجتمع!';
+
+  @override
+  String get communityNoMembers => 'مفيش أعضاء لسه.';
+
+  @override
+  String get communityNotFound => 'المجتمع ده مبقاش موجود.';
+
+  @override
+  String communityJoinedMessage(String name) {
+    return 'انضميت لمجتمع $name.';
+  }
+
+  @override
+  String communityLeftMessage(String name) {
+    return 'خرجت من مجتمع $name.';
+  }
+
+  @override
+  String get communitySignInNeeded => 'سجّل دخول عشان تعمل كده.';
+
+  @override
+  String get communityTypeDiscussion => 'نقاش';
+
+  @override
+  String get communityTypeQuestion => 'سؤال';
+
+  @override
+  String get communityTypeShowcase => 'عرض مشروع';
+
+  @override
+  String communityLikeCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count إعجاب',
+      few: '$count إعجابات',
+      two: 'إعجابين',
+      one: 'إعجاب واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String communityCommentCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تعليق',
+      few: '$count تعليقات',
+      two: 'تعليقين',
+      one: 'تعليق واحد',
+    );
+    return '$_temp0';
+  }
 }
