@@ -17,6 +17,12 @@ export '../../../marketplace/presentation/widgets/dev_user_switcher.dart'
 export '../../../marketplace/presentation/providers/photo_picker_provider.dart'
     show PhotoPicker, photoPickerProvider;
 
+/// The hobby and governorate option types used by the two lists below.
+/// TEMPORARY: M1's models until M3's and M4's are ready.
+export '../../../marketplace/data/models/governorate_option.dart'
+    show GovernorateOption;
+export '../../../marketplace/data/models/hobby_option.dart' show HobbyOption;
+
 /// The signed-in user's id ('' when nobody is signed in).
 /// TEMPORARY: comes from M1's "Test as" user until M4's AuthRepository is ready.
 final communityCurrentUserProvider = Provider<String>((ref) {

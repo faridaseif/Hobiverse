@@ -9,6 +9,8 @@ import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/error_state.dart';
 import '../../../../core/widgets/loading_state.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../events/presentation/providers/events_provider.dart';
+import '../../../events/presentation/screens/events_screen.dart';
 import '../../data/models/community.dart';
 import '../providers/community_details_provider.dart';
 import '../widgets/community_header.dart';
@@ -50,11 +52,11 @@ class CommunityScreen extends ConsumerWidget {
         ),
       );
     }
-    return _buildTabs(context, community);
+    return _buildTabs(context, ref, community);
   }
 
   // The header and the three tabs.
-  Widget _buildTabs(BuildContext context, Community community) {
+  Widget _buildTabs(BuildContext context, WidgetRef ref, Community community) {
     final l10n = AppLocalizations.of(context)!;
     final language = Localizations.localeOf(context).languageCode;
 
@@ -63,6 +65,22 @@ class CommunityScreen extends ConsumerWidget {
       child: Scaffold(
         appBar: AppBar(
           title: Text(community.name(language)),
+          actions: [
+            // This hobby's upcoming workshops and meetups.
+            IconButton(
+              tooltip: l10n.eventsTitle,
+              icon: const Icon(Icons.event_outlined),
+              onPressed: () {
+                ref
+                    .read(eventsProvider.notifier)
+                    .setFilters(hobbyId: hobbyId)
+                    .catchError((_) {}); // the list shows any error
+                Navigator.of(context).push(MaterialPageRoute(
+                  builder: (_) => const EventsScreen(),
+                ));
+              },
+            ),
+          ],
           bottom: TabBar(
             tabs: [
               Tab(text: l10n.communityTabPosts),

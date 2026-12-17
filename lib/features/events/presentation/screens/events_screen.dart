@@ -1,11 +1,123 @@
+// Owner: M2.
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Owner: M2
-class EventsScreen extends StatelessWidget {
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/widgets/empty_state.dart';
+import '../../../../core/widgets/error_state.dart';
+import '../../../../core/widgets/loading_state.dart';
+import '../../../../core/widgets/theme_toggle_button.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../providers/events_provider.dart';
+import '../widgets/event_card.dart';
+import '../widgets/events_filter_bar.dart';
+import 'create_event_screen.dart';
+import 'event_details_screen.dart';
+
+/// Upcoming workshops and meetups across Egypt, with filters.
+class EventsScreen extends ConsumerWidget {
+  /// Creates the screen.
   const EventsScreen({super.key});
 
+  // Loads the list again with the same filters.
+  Future<void> _refresh(WidgetRef ref) async {
+    ref.invalidate(eventsProvider);
+    try {
+      await ref.read(eventsProvider.future);
+    } catch (_) {
+      // The error state is shown instead.
+    }
+  }
+
+  // Removes the hobby and governorate filters, keeping the type.
+  Future<void> _clearFilters(WidgetRef ref) async {
+    final events = ref.read(eventsProvider.notifier);
+    try {
+      await events.setFilters(type: events.type);
+    } catch (_) {
+      // The error state is shown instead.
+    }
+  }
+
+  // The cards, or the loading, error or empty state.
+  List<Widget> _buildList(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final events = ref.watch(eventsProvider);
+    if (events.hasError && !events.isLoading) {
+      return [ErrorState(onRetry: () => _refresh(ref))];
+    }
+    final items = events.value;
+    if (items == null) return const [LoadingState()];
+    if (items.isEmpty) {
+      final hasFilters = ref.read(eventsProvider.notifier).hasFilters;
+      return [
+        EmptyState(
+          icon: Icons.event_busy_outlined,
+          message: l10n.eventsNone,
+          actionLabel: hasFilters ? l10n.clearFilters : null,
+          onAction: hasFilters ? () => _clearFilters(ref) : null,
+        ),
+      ];
+    }
+    return [
+      for (final event in items)
+        Padding(
+          key: ValueKey(event.id),
+          padding: const EdgeInsets.only(bottom: AppSpacing.md),
+          child: EventCard(
+            event: event,
+            onTap: () => Navigator.of(context).push(MaterialPageRoute(
+              builder: (_) => EventDetailsScreen(eventId: event.id),
+            )),
+          ),
+        ),
+    ];
+  }
+
+  /// Draws the filters, the list and the "Create event" button.
   @override
-  Widget build(BuildContext context) {
-    return const Scaffold(body: Center(child: Text('EventsScreen')));
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(l10n.eventsTitle),
+        actions: const [
+          ThemeToggleButton(),
+          SizedBox(width: AppSpacing.sm),
+        ],
+      ),
+      body: RefreshIndicator(
+        onRefresh: () => _refresh(ref),
+        child: ListView(
+          // Room under the last card for the "Create event" button.
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.md,
+            AppSpacing.md,
+            AppSpacing.md,
+            AppSizes.fabClearance,
+          ),
+          children: [
+            const EventsFilterBar(),
+            const SizedBox(height: AppSpacing.md),
+            ..._buildList(context, ref),
+          ],
+        ),
+      ),
+      floatingActionButton: SizedBox(
+        height: AppSizes.smallFabHeight,
+        child: FloatingActionButton.extended(
+          backgroundColor: AppColors.terracotta,
+          foregroundColor: AppColors.white,
+          shape: const StadiumBorder(),
+          icon: const Icon(Icons.add, size: AppSizes.smallIcon),
+          label: Text(l10n.eventsCreate),
+          onPressed: () => Navigator.of(context).push(
+            MaterialPageRoute(builder: (_) => const CreateEventScreen()),
+          ),
+        ),
+      ),
+    );
   }
 }

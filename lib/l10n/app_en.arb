@@ -314,5 +314,125 @@
   "communityMarkBest": "Mark as best answer",
   "communityUnmarkBest": "Remove best answer",
   "communityNotAllowed": "You can't do that.",
-  "communityInvalidReply": "You can only reply to a top-level comment."
+  "communityInvalidReply": "You can only reply to a top-level comment.",
+  "communityFollowing": "Following",
+  "communityUnfollow": "Unfollow",
+  "communityFollowers": "Followers",
+  "communityFollowerCount": "{count, plural, =1{1 follower} other{{count} followers}}",
+  "@communityFollowerCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "communityFollowingCount": "{count} following",
+  "@communityFollowingCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "communityNoFollowers": "No followers yet.",
+  "communityNoFollowing": "Not following anyone yet.",
+  "communityNowFollowing": "You're following {name}.",
+  "@communityNowFollowing": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "communityUnfollowed": "You unfollowed {name}.",
+  "@communityUnfollowed": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "communityNoMemberPosts": "{name} hasn't posted yet.",
+  "@communityNoMemberPosts": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "communityMyPage": "My community page",
+  "eventsTitle": "Events",
+  "eventsAll": "All",
+  "eventsWorkshops": "Workshops",
+  "eventsMeetups": "Meetups",
+  "eventTypeWorkshop": "Workshop",
+  "eventTypeMeetup": "Meetup",
+  "eventsHobby": "Hobby",
+  "eventsAnyHobby": "Any hobby",
+  "eventsAllEgypt": "All Egypt",
+  "eventsNone": "No upcoming events match your filters.",
+  "eventsCreate": "Create event",
+  "eventGoingCount": "{count} going",
+  "@eventGoingCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "eventSpotsLeft": "{count, plural, =1{1 spot left} other{{count} spots left}}",
+  "@eventSpotsLeft": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "eventFull": "Full",
+  "eventYouAreGoing": "You're going",
+  "eventRsvp": "I'm going",
+  "eventCancelRsvp": "Cancel my RSVP",
+  "eventRsvpDone": "See you there!",
+  "eventRsvpCancelled": "Your RSVP was cancelled.",
+  "eventFullError": "Sorry, this event is full.",
+  "eventOrganizedBy": "Organized by {name}",
+  "@eventOrganizedBy": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "eventWhen": "When",
+  "eventWhere": "Where",
+  "eventPrice": "Price",
+  "eventPlaces": "Places",
+  "eventNoLimit": "No limit",
+  "eventCapacityLine": "{going} of {capacity} places taken",
+  "@eventCapacityLine": {
+    "placeholders": {
+      "going": { "type": "int" },
+      "capacity": { "type": "int" }
+    }
+  },
+  "eventAbout": "About",
+  "eventAttendees": "Who's going",
+  "eventNoAttendees": "Nobody is going yet. Be the first!",
+  "eventNotFound": "This event was cancelled.",
+  "eventDeleteAction": "Cancel event",
+  "eventDeleteQuestion": "Cancel this event?",
+  "eventDeleteWarning": "It will be deleted for everyone who is going. This can't be undone.",
+  "eventDeleted": "Event cancelled.",
+  "eventTimeRange": "{start} – {end}",
+  "@eventTimeRange": {
+    "placeholders": {
+      "start": { "type": "String" },
+      "end": { "type": "String" }
+    }
+  },
+  "eventFormType": "Type",
+  "eventFormTitle": "Title",
+  "eventFormDescription": "Description (optional)",
+  "eventFormVenue": "Venue address",
+  "eventFormDate": "Date",
+  "eventFormStart": "Starts at",
+  "eventFormEnd": "Ends at (optional)",
+  "eventFormCapacity": "Places (optional)",
+  "eventFormCapacityHelp": "Leave empty for no limit.",
+  "eventFormPrice": "Price (EGP)",
+  "eventFormPriceHelp": "0 means free.",
+  "eventFormPhoto": "Photo (optional)",
+  "eventFormGroupHelp": "Local hobby groups are meetups. Mention how often you meet in the description.",
+  "eventRequired": "Required",
+  "eventPickOne": "Choose one",
+  "eventWholeNumber": "Enter a whole number above 0",
+  "eventEndBeforeStart": "The end must be after the start.",
+  "eventStartInPast": "Pick a time in the future.",
+  "eventPublish": "Publish event",
+  "eventCreated": "Your event is published.",
+  "eventInvalid": "Some details are not valid. Check the form."
 }

@@ -791,4 +791,242 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get communityInvalidReply =>
       'You can only reply to a top-level comment.';
+
+  @override
+  String get communityFollowing => 'Following';
+
+  @override
+  String get communityUnfollow => 'Unfollow';
+
+  @override
+  String get communityFollowers => 'Followers';
+
+  @override
+  String communityFollowerCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count followers',
+      one: '1 follower',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String communityFollowingCount(int count) {
+    return '$count following';
+  }
+
+  @override
+  String get communityNoFollowers => 'No followers yet.';
+
+  @override
+  String get communityNoFollowing => 'Not following anyone yet.';
+
+  @override
+  String communityNowFollowing(String name) {
+    return 'You\'re following $name.';
+  }
+
+  @override
+  String communityUnfollowed(String name) {
+    return 'You unfollowed $name.';
+  }
+
+  @override
+  String communityNoMemberPosts(String name) {
+    return '$name hasn\'t posted yet.';
+  }
+
+  @override
+  String get communityMyPage => 'My community page';
+
+  @override
+  String get eventsTitle => 'Events';
+
+  @override
+  String get eventsAll => 'All';
+
+  @override
+  String get eventsWorkshops => 'Workshops';
+
+  @override
+  String get eventsMeetups => 'Meetups';
+
+  @override
+  String get eventTypeWorkshop => 'Workshop';
+
+  @override
+  String get eventTypeMeetup => 'Meetup';
+
+  @override
+  String get eventsHobby => 'Hobby';
+
+  @override
+  String get eventsAnyHobby => 'Any hobby';
+
+  @override
+  String get eventsAllEgypt => 'All Egypt';
+
+  @override
+  String get eventsNone => 'No upcoming events match your filters.';
+
+  @override
+  String get eventsCreate => 'Create event';
+
+  @override
+  String eventGoingCount(int count) {
+    return '$count going';
+  }
+
+  @override
+  String eventSpotsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count spots left',
+      one: '1 spot left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventFull => 'Full';
+
+  @override
+  String get eventYouAreGoing => 'You\'re going';
+
+  @override
+  String get eventRsvp => 'I\'m going';
+
+  @override
+  String get eventCancelRsvp => 'Cancel my RSVP';
+
+  @override
+  String get eventRsvpDone => 'See you there!';
+
+  @override
+  String get eventRsvpCancelled => 'Your RSVP was cancelled.';
+
+  @override
+  String get eventFullError => 'Sorry, this event is full.';
+
+  @override
+  String eventOrganizedBy(String name) {
+    return 'Organized by $name';
+  }
+
+  @override
+  String get eventWhen => 'When';
+
+  @override
+  String get eventWhere => 'Where';
+
+  @override
+  String get eventPrice => 'Price';
+
+  @override
+  String get eventPlaces => 'Places';
+
+  @override
+  String get eventNoLimit => 'No limit';
+
+  @override
+  String eventCapacityLine(int going, int capacity) {
+    return '$going of $capacity places taken';
+  }
+
+  @override
+  String get eventAbout => 'About';
+
+  @override
+  String get eventAttendees => 'Who\'s going';
+
+  @override
+  String get eventNoAttendees => 'Nobody is going yet. Be the first!';
+
+  @override
+  String get eventNotFound => 'This event was cancelled.';
+
+  @override
+  String get eventDeleteAction => 'Cancel event';
+
+  @override
+  String get eventDeleteQuestion => 'Cancel this event?';
+
+  @override
+  String get eventDeleteWarning =>
+      'It will be deleted for everyone who is going. This can\'t be undone.';
+
+  @override
+  String get eventDeleted => 'Event cancelled.';
+
+  @override
+  String eventTimeRange(String start, String end) {
+    return '$start – $end';
+  }
+
+  @override
+  String get eventFormType => 'Type';
+
+  @override
+  String get eventFormTitle => 'Title';
+
+  @override
+  String get eventFormDescription => 'Description (optional)';
+
+  @override
+  String get eventFormVenue => 'Venue address';
+
+  @override
+  String get eventFormDate => 'Date';
+
+  @override
+  String get eventFormStart => 'Starts at';
+
+  @override
+  String get eventFormEnd => 'Ends at (optional)';
+
+  @override
+  String get eventFormCapacity => 'Places (optional)';
+
+  @override
+  String get eventFormCapacityHelp => 'Leave empty for no limit.';
+
+  @override
+  String get eventFormPrice => 'Price (EGP)';
+
+  @override
+  String get eventFormPriceHelp => '0 means free.';
+
+  @override
+  String get eventFormPhoto => 'Photo (optional)';
+
+  @override
+  String get eventFormGroupHelp =>
+      'Local hobby groups are meetups. Mention how often you meet in the description.';
+
+  @override
+  String get eventRequired => 'Required';
+
+  @override
+  String get eventPickOne => 'Choose one';
+
+  @override
+  String get eventWholeNumber => 'Enter a whole number above 0';
+
+  @override
+  String get eventEndBeforeStart => 'The end must be after the start.';
+
+  @override
+  String get eventStartInPast => 'Pick a time in the future.';
+
+  @override
+  String get eventPublish => 'Publish event';
+
+  @override
+  String get eventCreated => 'Your event is published.';
+
+  @override
+  String get eventInvalid => 'Some details are not valid. Check the form.';
 }

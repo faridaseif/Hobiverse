@@ -2,11 +2,9 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../l10n/app_localizations.dart';
 import '../../data/models/post.dart';
-import '../providers/community_session_provider.dart';
-import 'like_button.dart';
-import 'person_avatar.dart';
+import 'author_header.dart';
+import 'post_stats_row.dart';
 import 'post_photo.dart';
 import 'post_type_badge.dart';
 
@@ -29,10 +27,7 @@ class PostTile extends StatelessWidget {
   /// Draws the post.
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
-    final name = communityUserName(post.authorId);
-    final days = DateTime.now().difference(post.createdAt).inDays;
 
     return Card(
       clipBehavior: Clip.antiAlias,
@@ -44,24 +39,10 @@ class PostTile extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                children: [
-                  PersonAvatar(name: name),
-                  const SizedBox(width: AppSpacing.sm),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(name, style: theme.textTheme.titleSmall),
-                        Text(
-                          l10n.postedAgo(days < 0 ? 0 : days),
-                          style: theme.textTheme.bodySmall,
-                        ),
-                      ],
-                    ),
-                  ),
-                  PostTypeBadge(type: post.type),
-                ],
+              AuthorHeader(
+                authorId: post.authorId,
+                createdAt: post.createdAt,
+                trailing: PostTypeBadge(type: post.type),
               ),
               const SizedBox(height: AppSpacing.sm),
               if (post.title != null)
@@ -84,21 +65,7 @@ class PostTile extends StatelessWidget {
                 ),
               ],
               const SizedBox(height: AppSpacing.sm),
-              Row(
-                children: [
-                  LikeButton(
-                    liked: post.likedByMe,
-                    count: post.likeCount,
-                    onPressed: onLike,
-                  ),
-                  const SizedBox(width: AppSpacing.md),
-                  const Icon(Icons.chat_bubble_outline,
-                      size: AppSizes.smallIcon),
-                  const SizedBox(width: AppSpacing.xs),
-                  Text(l10n.communityCommentCount(post.commentCount),
-                      style: theme.textTheme.bodySmall),
-                ],
-              ),
+              PostStatsRow(post: post, onLike: onLike),
             ],
           ),
         ),

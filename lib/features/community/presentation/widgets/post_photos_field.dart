@@ -11,17 +11,19 @@ import '../providers/community_session_provider.dart';
 import 'community_sizes.dart';
 import 'post_photo.dart';
 
-/// The row of picked photos (up to Post.maxPhotos) with an add button.
+/// The row of picked photos (up to [maxPhotos]) with an add button.
 class PostPhotosField extends ConsumerWidget {
   /// Creates the field for the file paths in [photos].
   const PostPhotosField({
     super.key,
     required this.photos,
     required this.onChanged,
+    this.maxPhotos = Post.maxPhotos,
   });
 
   final List<String> photos;
   final ValueChanged<List<String>> onChanged;
+  final int maxPhotos; // events allow one photo
 
   // Asks "Camera or Gallery?", then adds the compressed photos.
   Future<void> _add(BuildContext context, WidgetRef ref) async {
@@ -51,7 +53,7 @@ class PostPhotosField extends ConsumerWidget {
     );
     if (source == null) return;
     try {
-      final room = Post.maxPhotos - photos.length;
+      final room = maxPhotos - photos.length;
       final picked = await ref.read(photoPickerProvider).pick(source, room);
       if (picked.isNotEmpty) onChanged([...photos, ...picked.take(room)]);
     } catch (_) {
@@ -73,7 +75,7 @@ class PostPhotosField extends ConsumerWidget {
             scrollDirection: Axis.horizontal,
             children: [
               for (var i = 0; i < photos.length; i++) _buildPhoto(l10n, i),
-              if (photos.length < Post.maxPhotos)
+              if (photos.length < maxPhotos)
                 Material(
                   color: AppColors.sand.withValues(alpha: 0.3),
                   borderRadius: BorderRadius.circular(AppRadius.md),
@@ -95,11 +97,13 @@ class PostPhotosField extends ConsumerWidget {
             ],
           ),
         ),
-        const SizedBox(height: AppSpacing.xs),
-        Text(
-          l10n.communityPhotoLimit(Post.maxPhotos),
-          style: Theme.of(context).textTheme.bodySmall,
-        ),
+        if (maxPhotos > 1) ...[
+          const SizedBox(height: AppSpacing.xs),
+          Text(
+            l10n.communityPhotoLimit(maxPhotos),
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+        ],
       ],
     );
   }

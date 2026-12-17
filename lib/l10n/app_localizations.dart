@@ -1486,6 +1486,414 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You can only reply to a top-level comment.'**
   String get communityInvalidReply;
+
+  /// No description provided for @communityFollowing.
+  ///
+  /// In en, this message translates to:
+  /// **'Following'**
+  String get communityFollowing;
+
+  /// No description provided for @communityUnfollow.
+  ///
+  /// In en, this message translates to:
+  /// **'Unfollow'**
+  String get communityUnfollow;
+
+  /// No description provided for @communityFollowers.
+  ///
+  /// In en, this message translates to:
+  /// **'Followers'**
+  String get communityFollowers;
+
+  /// No description provided for @communityFollowerCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 follower} other{{count} followers}}'**
+  String communityFollowerCount(int count);
+
+  /// No description provided for @communityFollowingCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} following'**
+  String communityFollowingCount(int count);
+
+  /// No description provided for @communityNoFollowers.
+  ///
+  /// In en, this message translates to:
+  /// **'No followers yet.'**
+  String get communityNoFollowers;
+
+  /// No description provided for @communityNoFollowing.
+  ///
+  /// In en, this message translates to:
+  /// **'Not following anyone yet.'**
+  String get communityNoFollowing;
+
+  /// No description provided for @communityNowFollowing.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re following {name}.'**
+  String communityNowFollowing(String name);
+
+  /// No description provided for @communityUnfollowed.
+  ///
+  /// In en, this message translates to:
+  /// **'You unfollowed {name}.'**
+  String communityUnfollowed(String name);
+
+  /// No description provided for @communityNoMemberPosts.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} hasn\'t posted yet.'**
+  String communityNoMemberPosts(String name);
+
+  /// No description provided for @communityMyPage.
+  ///
+  /// In en, this message translates to:
+  /// **'My community page'**
+  String get communityMyPage;
+
+  /// No description provided for @eventsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Events'**
+  String get eventsTitle;
+
+  /// No description provided for @eventsAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get eventsAll;
+
+  /// No description provided for @eventsWorkshops.
+  ///
+  /// In en, this message translates to:
+  /// **'Workshops'**
+  String get eventsWorkshops;
+
+  /// No description provided for @eventsMeetups.
+  ///
+  /// In en, this message translates to:
+  /// **'Meetups'**
+  String get eventsMeetups;
+
+  /// No description provided for @eventTypeWorkshop.
+  ///
+  /// In en, this message translates to:
+  /// **'Workshop'**
+  String get eventTypeWorkshop;
+
+  /// No description provided for @eventTypeMeetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Meetup'**
+  String get eventTypeMeetup;
+
+  /// No description provided for @eventsHobby.
+  ///
+  /// In en, this message translates to:
+  /// **'Hobby'**
+  String get eventsHobby;
+
+  /// No description provided for @eventsAnyHobby.
+  ///
+  /// In en, this message translates to:
+  /// **'Any hobby'**
+  String get eventsAnyHobby;
+
+  /// No description provided for @eventsAllEgypt.
+  ///
+  /// In en, this message translates to:
+  /// **'All Egypt'**
+  String get eventsAllEgypt;
+
+  /// No description provided for @eventsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No upcoming events match your filters.'**
+  String get eventsNone;
+
+  /// No description provided for @eventsCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create event'**
+  String get eventsCreate;
+
+  /// No description provided for @eventGoingCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} going'**
+  String eventGoingCount(int count);
+
+  /// No description provided for @eventSpotsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 spot left} other{{count} spots left}}'**
+  String eventSpotsLeft(int count);
+
+  /// No description provided for @eventFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Full'**
+  String get eventFull;
+
+  /// No description provided for @eventYouAreGoing.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re going'**
+  String get eventYouAreGoing;
+
+  /// No description provided for @eventRsvp.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m going'**
+  String get eventRsvp;
+
+  /// No description provided for @eventCancelRsvp.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel my RSVP'**
+  String get eventCancelRsvp;
+
+  /// No description provided for @eventRsvpDone.
+  ///
+  /// In en, this message translates to:
+  /// **'See you there!'**
+  String get eventRsvpDone;
+
+  /// No description provided for @eventRsvpCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Your RSVP was cancelled.'**
+  String get eventRsvpCancelled;
+
+  /// No description provided for @eventFullError.
+  ///
+  /// In en, this message translates to:
+  /// **'Sorry, this event is full.'**
+  String get eventFullError;
+
+  /// No description provided for @eventOrganizedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Organized by {name}'**
+  String eventOrganizedBy(String name);
+
+  /// No description provided for @eventWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'When'**
+  String get eventWhen;
+
+  /// No description provided for @eventWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Where'**
+  String get eventWhere;
+
+  /// No description provided for @eventPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get eventPrice;
+
+  /// No description provided for @eventPlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Places'**
+  String get eventPlaces;
+
+  /// No description provided for @eventNoLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'No limit'**
+  String get eventNoLimit;
+
+  /// No description provided for @eventCapacityLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{going} of {capacity} places taken'**
+  String eventCapacityLine(int going, int capacity);
+
+  /// No description provided for @eventAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get eventAbout;
+
+  /// No description provided for @eventAttendees.
+  ///
+  /// In en, this message translates to:
+  /// **'Who\'s going'**
+  String get eventAttendees;
+
+  /// No description provided for @eventNoAttendees.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody is going yet. Be the first!'**
+  String get eventNoAttendees;
+
+  /// No description provided for @eventNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This event was cancelled.'**
+  String get eventNotFound;
+
+  /// No description provided for @eventDeleteAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel event'**
+  String get eventDeleteAction;
+
+  /// No description provided for @eventDeleteQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this event?'**
+  String get eventDeleteQuestion;
+
+  /// No description provided for @eventDeleteWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'It will be deleted for everyone who is going. This can\'t be undone.'**
+  String get eventDeleteWarning;
+
+  /// No description provided for @eventDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Event cancelled.'**
+  String get eventDeleted;
+
+  /// No description provided for @eventTimeRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} – {end}'**
+  String eventTimeRange(String start, String end);
+
+  /// No description provided for @eventFormType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get eventFormType;
+
+  /// No description provided for @eventFormTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get eventFormTitle;
+
+  /// No description provided for @eventFormDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description (optional)'**
+  String get eventFormDescription;
+
+  /// No description provided for @eventFormVenue.
+  ///
+  /// In en, this message translates to:
+  /// **'Venue address'**
+  String get eventFormVenue;
+
+  /// No description provided for @eventFormDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get eventFormDate;
+
+  /// No description provided for @eventFormStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts at'**
+  String get eventFormStart;
+
+  /// No description provided for @eventFormEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends at (optional)'**
+  String get eventFormEnd;
+
+  /// No description provided for @eventFormCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Places (optional)'**
+  String get eventFormCapacity;
+
+  /// No description provided for @eventFormCapacityHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty for no limit.'**
+  String get eventFormCapacityHelp;
+
+  /// No description provided for @eventFormPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price (EGP)'**
+  String get eventFormPrice;
+
+  /// No description provided for @eventFormPriceHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'0 means free.'**
+  String get eventFormPriceHelp;
+
+  /// No description provided for @eventFormPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo (optional)'**
+  String get eventFormPhoto;
+
+  /// No description provided for @eventFormGroupHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Local hobby groups are meetups. Mention how often you meet in the description.'**
+  String get eventFormGroupHelp;
+
+  /// No description provided for @eventRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get eventRequired;
+
+  /// No description provided for @eventPickOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one'**
+  String get eventPickOne;
+
+  /// No description provided for @eventWholeNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number above 0'**
+  String get eventWholeNumber;
+
+  /// No description provided for @eventEndBeforeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'The end must be after the start.'**
+  String get eventEndBeforeStart;
+
+  /// No description provided for @eventStartInPast.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a time in the future.'**
+  String get eventStartInPast;
+
+  /// No description provided for @eventPublish.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish event'**
+  String get eventPublish;
+
+  /// No description provided for @eventCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Your event is published.'**
+  String get eventCreated;
+
+  /// No description provided for @eventInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Some details are not valid. Check the form.'**
+  String get eventInvalid;
 }
 
 class _AppLocalizationsDelegate

@@ -6,6 +6,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/models/comment.dart';
 import '../providers/community_session_provider.dart';
+import '../screens/community_member_screen.dart';
 import 'community_sizes.dart';
 import 'person_avatar.dart';
 
@@ -55,7 +56,12 @@ class CommentTile extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            PersonAvatar(name: name),
+            // Tapping the avatar opens the author's community page.
+            InkWell(
+              customBorder: const CircleBorder(),
+              onTap: () => openMemberPage(context, comment.authorId),
+              child: PersonAvatar(name: name),
+            ),
             const SizedBox(width: AppSpacing.sm),
             Expanded(
               child: Column(

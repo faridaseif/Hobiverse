@@ -803,4 +803,246 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get communityInvalidReply => 'تقدر ترد على التعليقات الأساسية بس.';
+
+  @override
+  String get communityFollowing => 'بتتابعه';
+
+  @override
+  String get communityUnfollow => 'إلغاء المتابعة';
+
+  @override
+  String get communityFollowers => 'المتابِعين';
+
+  @override
+  String communityFollowerCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count متابِع',
+      few: '$count متابِعين',
+      two: 'متابِعين اتنين',
+      one: 'متابِع واحد',
+      zero: 'مفيش متابِعين',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String communityFollowingCount(int count) {
+    return 'بيتابع $count';
+  }
+
+  @override
+  String get communityNoFollowers => 'مفيش متابِعين لسه.';
+
+  @override
+  String get communityNoFollowing => 'مش بيتابع حد لسه.';
+
+  @override
+  String communityNowFollowing(String name) {
+    return 'انت بتتابع $name دلوقتي.';
+  }
+
+  @override
+  String communityUnfollowed(String name) {
+    return 'لغيت متابعة $name.';
+  }
+
+  @override
+  String communityNoMemberPosts(String name) {
+    return '$name لسه ما نشرش حاجة.';
+  }
+
+  @override
+  String get communityMyPage => 'صفحتي في المجتمعات';
+
+  @override
+  String get eventsTitle => 'الفعاليات';
+
+  @override
+  String get eventsAll => 'الكل';
+
+  @override
+  String get eventsWorkshops => 'ورش';
+
+  @override
+  String get eventsMeetups => 'لقاءات';
+
+  @override
+  String get eventTypeWorkshop => 'ورشة';
+
+  @override
+  String get eventTypeMeetup => 'لقاء';
+
+  @override
+  String get eventsHobby => 'الهواية';
+
+  @override
+  String get eventsAnyHobby => 'أي هواية';
+
+  @override
+  String get eventsAllEgypt => 'كل مصر';
+
+  @override
+  String get eventsNone => 'مفيش فعاليات جاية بالفلاتر دي.';
+
+  @override
+  String get eventsCreate => 'اعمل فعالية';
+
+  @override
+  String eventGoingCount(int count) {
+    return '$count رايحين';
+  }
+
+  @override
+  String eventSpotsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'فاضل $count مكان',
+      few: 'فاضل $count أماكن',
+      two: 'فاضل مكانين',
+      one: 'فاضل مكان واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventFull => 'كامل العدد';
+
+  @override
+  String get eventYouAreGoing => 'انت رايح';
+
+  @override
+  String get eventRsvp => 'أنا رايح';
+
+  @override
+  String get eventCancelRsvp => 'إلغاء الحجز';
+
+  @override
+  String get eventRsvpDone => 'نشوفك هناك!';
+
+  @override
+  String get eventRsvpCancelled => 'حجزك اتلغى.';
+
+  @override
+  String get eventFullError => 'للأسف الفعالية دي كاملة العدد.';
+
+  @override
+  String eventOrganizedBy(String name) {
+    return 'تنظيم $name';
+  }
+
+  @override
+  String get eventWhen => 'إمتى';
+
+  @override
+  String get eventWhere => 'فين';
+
+  @override
+  String get eventPrice => 'السعر';
+
+  @override
+  String get eventPlaces => 'الأماكن';
+
+  @override
+  String get eventNoLimit => 'من غير حد';
+
+  @override
+  String eventCapacityLine(int going, int capacity) {
+    return '$going من $capacity أماكن اتحجزت';
+  }
+
+  @override
+  String get eventAbout => 'عن الفعالية';
+
+  @override
+  String get eventAttendees => 'مين رايح';
+
+  @override
+  String get eventNoAttendees => 'محدش رايح لسه. كن أول واحد!';
+
+  @override
+  String get eventNotFound => 'الفعالية دي اتلغت.';
+
+  @override
+  String get eventDeleteAction => 'إلغاء الفعالية';
+
+  @override
+  String get eventDeleteQuestion => 'تلغي الفعالية دي؟';
+
+  @override
+  String get eventDeleteWarning => 'هتتمسح عند كل اللي رايحين، ومينفعش ترجعها.';
+
+  @override
+  String get eventDeleted => 'الفعالية اتلغت.';
+
+  @override
+  String eventTimeRange(String start, String end) {
+    return '$start – $end';
+  }
+
+  @override
+  String get eventFormType => 'النوع';
+
+  @override
+  String get eventFormTitle => 'العنوان';
+
+  @override
+  String get eventFormDescription => 'الوصف (اختياري)';
+
+  @override
+  String get eventFormVenue => 'عنوان المكان';
+
+  @override
+  String get eventFormDate => 'التاريخ';
+
+  @override
+  String get eventFormStart => 'بتبدأ الساعة';
+
+  @override
+  String get eventFormEnd => 'بتخلص الساعة (اختياري)';
+
+  @override
+  String get eventFormCapacity => 'عدد الأماكن (اختياري)';
+
+  @override
+  String get eventFormCapacityHelp => 'سيبه فاضي لو مفيش حد.';
+
+  @override
+  String get eventFormPrice => 'السعر (جنيه)';
+
+  @override
+  String get eventFormPriceHelp => '0 يعني مجاني.';
+
+  @override
+  String get eventFormPhoto => 'صورة (اختياري)';
+
+  @override
+  String get eventFormGroupHelp =>
+      'مجموعات الهوايات المحلية بتتعمل كلقاءات. اكتب في الوصف بتتقابلوا كل قد إيه.';
+
+  @override
+  String get eventRequired => 'مطلوب';
+
+  @override
+  String get eventPickOne => 'اختار واحد';
+
+  @override
+  String get eventWholeNumber => 'اكتب رقم صحيح أكبر من 0';
+
+  @override
+  String get eventEndBeforeStart => 'النهاية لازم تكون بعد البداية.';
+
+  @override
+  String get eventStartInPast => 'اختار وقت في المستقبل.';
+
+  @override
+  String get eventPublish => 'انشر الفعالية';
+
+  @override
+  String get eventCreated => 'فعاليتك اتنشرت.';
+
+  @override
+  String get eventInvalid => 'في بيانات مش صح. راجع الفورم.';
 }

@@ -1,6 +1,6 @@
 # M2 progress: community + events (+ QA lead)
 
-_Last updated: 2026-12-17 (Phase 3)_
+_Last updated: 2026-12-17 (Phase 5)_
 
 ## Status by phase
 | Phase | Scope | Status |
@@ -8,9 +8,9 @@ _Last updated: 2026-12-17 (Phase 3)_
 | 0 | Repo inspection, environment, baseline | Done |
 | 1 | Community models, contracts, mock data, providers | Done |
 | 2 | Communities list, search, join/leave, details (Posts / Questions / Members tabs) | Done |
-| 3 | Posts, images, showcase, likes, comments + replies, best answer, edit/delete | Done, waiting for review |
-| 4 | Follow/unfollow, counts, follower/following lists | Not started |
-| 5 | Events: list, filters, details, create, RSVP/cancel, capacity | Not started |
+| 3 | Posts, images, showcase, likes, comments + replies, best answer, edit/delete | Done |
+| 4 | Follow/unfollow, counts, follower/following lists | Done |
+| 5 | Events: list, filters, details, create, RSVP/cancel, capacity | Done, waiting for review |
 | 6 | Reporting posts/comments (+ events/profiles if wanted) | Not started |
 | 7 | Supabase implementations | Not started |
 | 8 | Tests, QA docs, l10n/dark-mode/regression pass | Not started |
@@ -100,14 +100,44 @@ Only stubs: empty `Post`, `Comment`, `Event` models; empty `PostsRepository`, `F
 - Tests: `test/posts_screens_test.dart` (9 widget tests: create showcase with photo + validation, question default from the Questions tab, like/unlike, comment + reply + edit + delete, best answer by the author, no best-answer option for others, author edits and deletes, small dark phone in en/ar).
 - Notifications for comments and likes come from the database triggers; the app does not create them.
 
+## Phase 4: completed
+- `CommunityMemberScreen(userId)`: a hobbyist's page in the communities, with avatar, name, follower and following counts (tap to open the lists), Follow / Following button, and their posts (open, like). Opened from post authors, comment avatars, Members rows, follower lists, and the new "My community page" button on the Communities top bar. It is **not** M4's profile: no bio, photo or settings.
+- `FollowListScreen(userId, showFollowing)`: Followers and Following tabs; each row is a `PersonRow` (avatar, name, Follow button or "You"); empty states for both tabs.
+- `FollowButton(userId)`: reusable, hidden on your own page (no self-follow), spinner while saving, SnackBars for follow, unfollow and errors. M4 can use it on the profile screen, and M1 can replace the "Following is coming soon" placeholder on the seller card with it.
+- Members tab rows now have Follow buttons and open the member page.
+- `follow_providers.dart`: `followStatsProvider(userId)` (followers, following, followed-by-me, `toggleFollow` which also refreshes your own counts) and `memberPostsProvider(userId)` (posts by author, `toggleLike`).
+- New `AuthorHeader` (tappable author on post cards and the post page) and `PostStatsRow` (likes and comments in a `Wrap`). The Wrap fixes an overflow the Arabic small-phone test found on post cards with longer counts.
+- 11 new strings in both `.arb` files; reuses the existing `follow` and `you`.
+- Follow notifications come from the database trigger; the app does not create them.
+- Tests: `test/follow_screens_test.dart` (9 widget tests: unfollow + follow with counts, own page without button, new member with zero counts and no posts, follower/following lists and navigation, empty lists, follow from Members, author tap, small dark phone in en/ar).
+
+## Phase 5: completed
+- `Event` model (all columns of `events`, plus `goingCount` and `isGoing`, with `isFull` and `spotsLeft`), `EventException` (notSignedIn, notFound, notOwner, full, invalid).
+- `EventsRepository` contract: `getUpcoming({hobbyIds, governorateId, type, limit})` (the M3 contract), `getEventById`, `createEvent`, `deleteEvent`, `rsvp`, `cancelRsvp`, `getAttendeeIds`, `getImageUrl`. The mock enforces the database rules: capacity (like the `check_event_capacity` trigger), RSVP twice does nothing, organizer-only delete, title/venue/description limits, `ends_at > starts_at`, capacity > 0, price >= 0. The Supabase class is a Phase 7 stub.
+- 8 sample events in Cairo, Giza and Alexandria with dates relative to today (one in the past, one full: "Sourdough basics", 2 of 2).
+- Providers: `eventsProvider` (filters hobby, governorate, type; `createEvent`), `eventDetailsProvider(id)` (`toggleRsvp`, `deleteEvent`), `eventAttendeesProvider(id)`. The current user comes from the community bridge.
+- `EventsScreen`: All / Workshops / Meetups switcher, hobby and governorate dropdowns, cards with photo, type, price, time, place and "spots left / Full / You're going", pull to refresh, empty state with "Clear filters", "Create event" button. Opened from the Communities top bar (calendar icon) and from each community page (filtered to that hobby).
+- `EventDetailsScreen`: organizer (opens the member page), when, where, price, places ("3 of 12 places taken" or "No limit"), description, who is going, and a bottom button: "I'm going", "Cancel my RSVP", or a disabled "Full". The organizer can cancel (delete) the event after a confirmation.
+- `CreateEventScreen`: type, hobby, title, description, governorate, venue, date and start/end time pickers, places (empty = no limit), price (0 = free), one optional photo, all with validators. Local hobby groups are meetups (helper text says so).
+- `PostPhotosField` got an optional `maxPhotos` (events use 1).
+- 57 `event*` strings in both `.arb` files, with Arabic plurals for "spots left".
+- RSVP notifications come from the database trigger; the app does not create them. Venues are exact, as decided.
+- Not done: editing an event (the contract has no update yet), map pin / lat-lng (needs M4's location picker).
+- Tests: `test/events_repository_test.dart` (9: round trip, upcoming order, filters, RSVP/cancel, full event, organizer delete, create limits, signed out, provider filters + create) and `test/events_screens_test.dart` (9: list order, filters + clear, RSVP and cancel, full event, organizer cancels, no menu for others, form validation, small dark phone in en/ar).
+
 ## Testing results
 - Phase 1: `dart format` done. `flutter analyze`: 0 errors, 12 `unused_field` warnings (11 pre-existing + `supabase_community_repository.dart`, gone in Phase 7). `flutter test --no-pub`: 75/75 passed.
 - Phase 2: `dart format lib test` (0 changed). `flutter analyze --no-pub`: 0 errors, same 12 `unused_field` warnings. `flutter test --no-pub`: 85/85 passed.
 - Phase 3: `dart format lib test` (0 changed). `flutter analyze --no-pub`: 0 errors, same 12 `unused_field` warnings. `flutter test --no-pub`: 94/94 passed.
+- Phase 4: `dart format lib test` (0 changed). `flutter analyze --no-pub`: 0 errors, same 12 `unused_field` warnings. `flutter test --no-pub`: 103/103 passed.
+- Phase 5: `dart format lib test` (0 changed). `flutter analyze --no-pub`: 0 errors, same 12 `unused_field` warnings. `flutter test --no-pub`: 121/121 passed.
 - Without `--no-pub`, the older SDK regenerates `pubspec.lock` + `app_localizations.dart`, and 6 marketplace Arabic/small-phone layout tests then fail. With the committed files they pass. Not caused by M2 code.
 
 ## Dependencies on other members
-- M4: real auth (`currentUser`), `ProfileRepository.getProfile(id)` for names/avatars, maybe membership via `user_hobbies`.
+- M4: real auth (`currentUser`), `ProfileRepository.getProfile(id)` for names/avatars, maybe membership via `user_hobbies`. M4 can show follow counts and `FollowButton` on the profile screen through `FollowsRepository` / `followStatsProvider`.
+- M3: the feed can call `EventsRepository.getUpcoming({hobbyIds, governorateId})` through `eventsRepositoryProvider`.
+- M4: a venue map pin (lat/lng) once the location picker exists.
+- M1 (optional): the seller card's "Follow" placeholder can use `FollowButton`.
 - M3: `PostCard`, `UserAvatar`, `HobbiesRepository`.
 - M1: reuse of `currentUserIdProvider`, `mockUserProvider`, `DevUserSwitcher`, `PhotoPicker`, hobby/governorate options (read-only, all through `community_session_provider.dart`).
 
@@ -117,4 +147,4 @@ Only stubs: empty `Post`, `Comment`, `Event` models; empty `PostsRepository`, `F
 - Editing a post cannot add or remove photos yet (the schema allows it; left out to keep the form simple).
 
 ## Next phase
-Phase 4 (follow/unfollow, follower and following counts and lists), after review.
+Phase 6 (reporting posts and comments, and events/profiles if wanted), after review.

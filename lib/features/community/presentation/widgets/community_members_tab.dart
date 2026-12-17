@@ -7,10 +7,10 @@ import '../../../../core/widgets/error_state.dart';
 import '../../../../core/widgets/loading_state.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../providers/community_details_provider.dart';
-import '../providers/community_session_provider.dart';
-import 'person_avatar.dart';
+import 'person_row.dart';
 
-/// The Members tab: one row per member, with "You" next to yourself.
+/// The Members tab: one row per member with a Follow button
+/// ("You" next to yourself). Tapping a row opens their page.
 class CommunityMembersTab extends ConsumerWidget {
   /// Creates the tab for the community of [hobbyId].
   const CommunityMembersTab({super.key, required this.hobbyId});
@@ -22,7 +22,6 @@ class CommunityMembersTab extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final members = ref.watch(communityMembersProvider(hobbyId));
-    final me = ref.watch(communityCurrentUserProvider);
 
     if (members.hasError && !members.isLoading) {
       return ErrorState(
@@ -40,15 +39,8 @@ class CommunityMembersTab extends ConsumerWidget {
 
     return ListView.builder(
       itemCount: ids.length,
-      itemBuilder: (context, index) {
-        final name = communityUserName(ids[index]);
-        return ListTile(
-          key: ValueKey(ids[index]),
-          leading: PersonAvatar(name: name),
-          title: Text(name),
-          trailing: ids[index] == me ? Text(l10n.you) : null,
-        );
-      },
+      itemBuilder: (context, index) =>
+          PersonRow(key: ValueKey(ids[index]), userId: ids[index]),
     );
   }
 }

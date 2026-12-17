@@ -9,6 +9,7 @@ import '../../../../core/widgets/loading_state.dart';
 import '../../../../core/widgets/pill_switcher.dart';
 import '../../../../core/widgets/theme_toggle_button.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../events/presentation/screens/events_screen.dart';
 import '../../data/models/community.dart';
 import '../providers/communities_provider.dart';
 import '../providers/community_repository_providers.dart';
@@ -16,6 +17,7 @@ import '../providers/community_session_provider.dart';
 import '../widgets/community_card.dart';
 import '../widgets/community_messages.dart';
 import '../widgets/community_search_field.dart';
+import 'community_member_screen.dart';
 import 'community_screen.dart';
 
 /// The Communities tab: search, All / Joined, and a grid of hobby communities.
@@ -91,6 +93,26 @@ class _CommunitiesScreenState extends ConsumerState<CommunitiesScreen> {
           child: Text(
             l10n.communitiesTitle,
             style: Theme.of(context).textTheme.headlineSmall,
+          ),
+        ),
+        // Workshops and meetups across Egypt.
+        IconButton(
+          tooltip: l10n.eventsTitle,
+          icon: const Icon(Icons.event_outlined),
+          onPressed: () => Navigator.of(context, rootNavigator: true).push(
+            MaterialPageRoute(builder: (_) => const EventsScreen()),
+          ),
+        ),
+        // Your followers, following and posts.
+        IconButton(
+          tooltip: l10n.communityMyPage,
+          icon: const Icon(Icons.badge_outlined),
+          onPressed: () => Navigator.of(context, rootNavigator: true).push(
+            MaterialPageRoute(
+              builder: (_) => CommunityMemberScreen(
+                userId: ref.read(communityCurrentUserProvider),
+              ),
+            ),
           ),
         ),
         // DEV ONLY: remove when login is ready

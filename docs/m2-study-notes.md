@@ -1,4 +1,4 @@
-# M2 study notes: community feature
+# M2 study notes: community and events features
 
 Simple explanations for the oral exam. Updated after Phase 2.
 
@@ -57,6 +57,22 @@ Why does the list change when you switch test user? `build()` calls `ref.watch(c
 - **Keeping counts right**: after a like or comment, the notifier calls `ref.invalidate(...)` on the other providers that show the same numbers (the post, the community list).
 - **Confirm before deleting**: `showDialog<bool>` with an `AlertDialog`; it returns `true` only for Delete.
 
+## 6c. Following (Phase 4)
+- The **follows** table has one row per pair (follower_id, followee_id). Its primary key stops duplicates and a `check` stops following yourself.
+- `followStatsProvider(userId)` loads three things with `await`, one after another: followers, following, and "do I follow them?". They go into a small `FollowStats` class (screen state, not a table, so no `fromMap`).
+- After follow/unfollow, `toggleFollow` invalidates **two** providers: the person's stats (their follower count) and **my** stats (my following count).
+- `FollowButton` returns `SizedBox.shrink()` on your own page, so the UI never offers a self-follow.
+- `PersonRow` is used by the Members tab and both follow lists, so a person looks the same everywhere.
+- `Wrap` instead of `Row` for the likes/comments line: if the Arabic text is too wide, it moves to the next line instead of overflowing.
+
+## 6d. Events (Phase 5)
+- An **events** row is a workshop or a meetup. A local hobby group is just a repeating meetup, so there is no groups table.
+- An **event_rsvps** row means "going". Cancelling deletes the row. The count of rows is `goingCount`.
+- **Capacity**: `capacity` null means no limit. The database trigger `check_event_capacity` refuses an RSVP when the event is full; the mock throws `EventException(full)` the same way, and the screen shows "Sorry, this event is full." The button is disabled when `isFull`, but the database check is the real guard (two people could tap at the same time).
+- `eventsProvider` keeps the filters as fields on the notifier (`hobbyId`, `governorateId`, `type`). `setFilters` changes them and calls `ref.invalidateSelf()`, so `build` runs again with the new filters.
+- After RSVP, `toggleRsvp` invalidates the list, the attendees and the event, so every screen shows the new count.
+- The create form uses read-only `TextFormField`s that open `showDatePicker` and `showTimePicker`, so the validators still work on date and time.
+
 ## 7. UI rules followed
 - Colors only from `AppColors`, sizes from `AppSpacing` / `AppRadius` / `AppSizes`.
 - Every string from `AppLocalizations` (`app_en.arb` + `app_ar.arb`), with Arabic plural forms (`=2`, `few`, `other`).
@@ -74,3 +90,9 @@ Why does the list change when you switch test user? `build()` calls `ref.watch(c
 8. *Why can't you reply to a reply?* The database trigger `check_comment_parent` rejects it; the UI hides Reply on replies.
 9. *How does the like button update the count everywhere?* The notifier saves the like, then invalidates the providers that show the post, so they load the new count.
 10. *Why use `Builder` around the New post button?* To get a `context` under `DefaultTabController`, so `DefaultTabController.of(context).index` tells which tab is open.
+11. *Is the member page the same as the Profile tab?* No. The Profile tab is M4's. The member page only shows community things (follows and posts), and M4 can reuse `FollowButton` and `followStatsProvider`.
+12. *How do the follower counts update after you follow someone?* `toggleFollow` invalidates both people's `followStatsProvider`, so both load again.
+
+13. *What stops a 13th person joining a 12-place workshop?* The `check_event_capacity` trigger in the database. The app also disables the button, but only the database is safe from two taps at the same moment.
+14. *How do the event filters work?* The notifier stores them and rebuilds with `invalidateSelf()`; `getUpcoming` gets them as optional parameters.
+15. *Why is the RSVP notification not created by the app?* A database trigger creates it, so it can't be forgotten or duplicated.

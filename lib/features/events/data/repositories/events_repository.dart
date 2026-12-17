@@ -1,7 +1,51 @@
-/// CONTRACT for events. Owner: M2.
-/// Other members use ONLY this interface, never the tables directly.
-/// Agree on the method signatures in week 1, then keep them stable.
+// CONTRACT for events. Owner: M2.
+// Other members use ONLY this interface, never the tables directly.
+import '../../../../core/constants/enums.dart';
+import '../models/event.dart';
+
+/// Workshops and meetups, and who is going.
 abstract class EventsRepository {
-  // TODO(M2): add the methods, e.g.
-  // Future<List<Listing>> getListings({List<String>? hobbyIds, double? maxPrice, int? governorateId, int limit = 20});
+  /// Events that have not started yet, soonest first. Every filter is optional.
+  /// M3's feed uses this with [hobbyIds] and [governorateId].
+  Future<List<Event>> getUpcoming({
+    List<String>? hobbyIds,
+    int? governorateId,
+    EventType? type,
+    int limit = 50,
+  });
+
+  /// One event, or null if it was deleted.
+  Future<Event?> getEventById(String eventId);
+
+  /// Creates an event organized by the signed-in user.
+  /// [imagePath] is a local file to upload, or null.
+  Future<Event> createEvent({
+    required String hobbyId,
+    required EventType type,
+    required String title,
+    String description = '',
+    required int governorateId,
+    required String venue,
+    required DateTime startsAt,
+    DateTime? endsAt,
+    int? capacity,
+    double price = 0,
+    String? imagePath,
+  });
+
+  /// Deletes the signed-in user's own event (and its RSVPs).
+  Future<void> deleteEvent(String eventId);
+
+  /// The signed-in user is going. Twice does nothing.
+  /// Throws EventError.full when every place is taken.
+  Future<void> rsvp(String eventId);
+
+  /// Cancels the signed-in user's RSVP.
+  Future<void> cancelRsvp(String eventId);
+
+  /// Who is going, in the order they RSVP'd.
+  Future<List<String>> getAttendeeIds(String eventId);
+
+  /// The web address of an event photo, from its path.
+  String getImageUrl(String path);
 }
