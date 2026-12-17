@@ -2,6 +2,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/constants/enums.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/empty_state.dart';
@@ -15,6 +16,7 @@ import '../../../community/presentation/widgets/community_dialogs.dart';
 import '../../../community/presentation/widgets/person_avatar.dart';
 import '../../../community/presentation/widgets/person_row.dart';
 import '../../../community/presentation/widgets/post_photo.dart';
+import '../../../community/presentation/widgets/report_dialog.dart';
 import '../../data/models/event.dart';
 import '../providers/event_details_provider.dart';
 import '../providers/events_repository_provider.dart';
@@ -129,17 +131,26 @@ class _EventDetailsScreenState extends ConsumerState<EventDetailsScreen> {
     return Scaffold(
       appBar: AppBar(
         actions: [
-          if (isMine)
-            PopupMenuButton<String>(
-              tooltip: l10n.communityMoreActions,
-              onSelected: (_) => _delete(),
-              itemBuilder: (_) => [
-                PopupMenuItem(
-                  value: 'delete',
-                  child: Text(l10n.eventDeleteAction),
+          // The organizer can cancel the event; anyone else can report it.
+          PopupMenuButton<String>(
+            tooltip: l10n.communityMoreActions,
+            onSelected: (_) => isMine
+                ? _delete()
+                : showReportDialog(
+                    context,
+                    targetType: ReportTarget.event,
+                    targetId: event.id,
+                    title: l10n.communityReportEvent,
+                  ),
+            itemBuilder: (_) => [
+              PopupMenuItem(
+                value: isMine ? 'delete' : 'report',
+                child: Text(
+                  isMine ? l10n.eventDeleteAction : l10n.communityReport,
                 ),
-              ],
-            ),
+              ),
+            ],
+          ),
         ],
       ),
       body: RefreshIndicator(

@@ -18,6 +18,8 @@ String communityErrorMessage(AppLocalizations l10n, Object error) {
         return l10n.communityTextRequired;
       case CommunityError.invalidReply:
         return l10n.communityInvalidReply;
+      case CommunityError.alreadyReported:
+        return l10n.communityReportAlreadySent;
     }
   }
   return l10n.somethingWentWrong;

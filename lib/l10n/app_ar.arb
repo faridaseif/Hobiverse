@@ -299,5 +299,21 @@
   "eventStartInPast": "اختار وقت في المستقبل.",
   "eventPublish": "انشر الفعالية",
   "eventCreated": "فعاليتك اتنشرت.",
-  "eventInvalid": "في بيانات مش صح. راجع الفورم."
+  "eventInvalid": "في بيانات مش صح. راجع الفورم.",
+  "communityReport": "إبلاغ",
+  "communityReportPost": "بلّغ عن البوست ده",
+  "communityReportComment": "بلّغ عن التعليق ده",
+  "communityReportEvent": "بلّغ عن الفعالية دي",
+  "communityReportMember": "بلّغ عن العضو ده",
+  "communityReportHelp": "المشرفين هيراجعوه، والشخص مش هيعرف مين بلّغ.",
+  "communityReportReason": "السبب",
+  "communityReportSpam": "سبام",
+  "communityReportScam": "نصب أو احتيال",
+  "communityReportInappropriate": "محتوى غير لائق",
+  "communityReportHarassment": "تحرش أو تنمر",
+  "communityReportOther": "حاجة تانية",
+  "communityReportDetails": "تفاصيل (اختياري)",
+  "communityReportSend": "ابعت البلاغ",
+  "communityReportSent": "شكراً. بلاغك وصل للمشرفين.",
+  "communityReportAlreadySent": "انت بلّغت عن ده قبل كده."
 }

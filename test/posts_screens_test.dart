@@ -43,6 +43,19 @@ Widget app(
   );
 }
 
+/// The actions menu in the app bar (the post's own menu).
+Finder get appBarMenu => find.descendant(
+      of: find.byType(AppBar),
+      matching: find.byTooltip('More actions'),
+    );
+
+/// The actions menu of the comment that shows [text].
+Finder commentMenu(String text) => find.descendant(
+      of: find.ancestor(
+          of: find.text(text), matching: find.byType(CommentTile)),
+      matching: find.byTooltip('More actions'),
+    );
+
 void main() {
   testWidgets('write a showcase post with a photo', (tester) async {
     await tester.pumpWidget(app(const CommunityScreen(hobbyId: 'hobby-lego')));
@@ -106,7 +119,13 @@ void main() {
     // post-4 is Youssef's discussion with one comment by Omar.
     await tester.pumpWidget(app(const PostDetailsScreen(postId: 'post-4')));
     await tester.pumpAndSettle();
-    expect(find.byTooltip('More actions'), findsNothing); // not my post
+    // Not my post: the menu only offers Report.
+    await tester.tap(appBarMenu);
+    await tester.pumpAndSettle();
+    expect(find.text('Report'), findsOneWidget);
+    expect(find.text('Edit'), findsNothing);
+    await tester.tapAt(Offset.zero); // close the menu
+    await tester.pumpAndSettle();
     expect(find.byType(CommentTile), findsOneWidget);
 
     await tester.tap(find.text('Reply'));
@@ -121,9 +140,8 @@ void main() {
     // A reply has no Reply button of its own.
     expect(find.text('Reply'), findsOneWidget);
 
-    // Only my own comment has a menu.
-    expect(find.byTooltip('More actions'), findsOneWidget);
-    await tester.tap(find.byTooltip('More actions'));
+    // My own comment has Edit and Delete.
+    await tester.tap(commentMenu('Me too!'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Edit'));
     await tester.pumpAndSettle();
@@ -132,7 +150,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Count me in too!'), findsOneWidget);
 
-    await tester.tap(find.byTooltip('More actions'));
+    await tester.tap(commentMenu('Count me in too!'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Delete'));
     await tester.pumpAndSettle();
@@ -176,13 +194,14 @@ void main() {
   testWidgets('others cannot pick a best answer', (tester) async {
     await tester.pumpWidget(app(const PostDetailsScreen(postId: 'post-2')));
     await tester.pumpAndSettle();
+    const mine = 'A used 50 mm f/1.8 is perfect for street.';
     await tester.scrollUntilVisible(
-      find.byTooltip('More actions'),
+      find.text(mine),
       200,
       scrollable: find.byType(Scrollable).first,
     );
-    // Farida only gets the menu on her own answer, without best-answer items.
-    await tester.tap(find.byTooltip('More actions'));
+    // Farida's own answer has Edit, but no best-answer items.
+    await tester.tap(commentMenu(mine));
     await tester.pumpAndSettle();
     expect(find.text('Mark as best answer'), findsNothing);
     expect(find.text('Edit'), findsOneWidget);
@@ -196,7 +215,7 @@ void main() {
     await tester.tap(find.byType(PostTile));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byTooltip('More actions').first);
+    await tester.tap(appBarMenu);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Edit'));
     await tester.pumpAndSettle();
@@ -207,7 +226,7 @@ void main() {
     expect(find.text('Post updated.'), findsOneWidget);
     expect(find.text('Edited text'), findsOneWidget);
 
-    await tester.tap(find.byTooltip('More actions').first);
+    await tester.tap(appBarMenu);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Delete'));
     await tester.pumpAndSettle();

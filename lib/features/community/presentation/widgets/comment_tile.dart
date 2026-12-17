@@ -21,6 +21,7 @@ class CommentTile extends StatelessWidget {
     this.onEdit,
     this.onDelete,
     this.onToggleBest,
+    this.onReport,
   });
 
   final Comment comment;
@@ -28,6 +29,7 @@ class CommentTile extends StatelessWidget {
   final VoidCallback? onEdit; // your own comments only
   final VoidCallback? onDelete; // your own comments only
   final VoidCallback? onToggleBest; // the question's author only
+  final VoidCallback? onReport; // other people's comments only
 
   /// Draws the avatar, name, time, best-answer label, text and buttons.
   @override
@@ -36,7 +38,10 @@ class CommentTile extends StatelessWidget {
     final theme = Theme.of(context);
     final name = communityUserName(comment.authorId);
     final days = DateTime.now().difference(comment.createdAt).inDays;
-    final hasMenu = onEdit != null || onDelete != null || onToggleBest != null;
+    final hasMenu = onEdit != null ||
+        onDelete != null ||
+        onToggleBest != null ||
+        onReport != null;
 
     return Padding(
       padding: EdgeInsetsDirectional.only(
@@ -111,7 +116,8 @@ class CommentTile extends StatelessWidget {
     );
   }
 
-  // Edit / Delete for your own comment, best answer for the question author.
+  // Edit / Delete for your own comment, best answer for the question
+  // author, Report for everyone else's comments.
   Widget _buildMenu(AppLocalizations l10n) {
     return PopupMenuButton<VoidCallback>(
       tooltip: l10n.communityMoreActions,
@@ -129,6 +135,8 @@ class CommentTile extends StatelessWidget {
           PopupMenuItem(value: onEdit, child: Text(l10n.edit)),
         if (onDelete != null)
           PopupMenuItem(value: onDelete, child: Text(l10n.delete)),
+        if (onReport != null)
+          PopupMenuItem(value: onReport, child: Text(l10n.communityReport)),
       ],
     );
   }

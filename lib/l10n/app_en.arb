@@ -434,5 +434,21 @@
   "eventStartInPast": "Pick a time in the future.",
   "eventPublish": "Publish event",
   "eventCreated": "Your event is published.",
-  "eventInvalid": "Some details are not valid. Check the form."
+  "eventInvalid": "Some details are not valid. Check the form.",
+  "communityReport": "Report",
+  "communityReportPost": "Report this post",
+  "communityReportComment": "Report this comment",
+  "communityReportEvent": "Report this event",
+  "communityReportMember": "Report this member",
+  "communityReportHelp": "Moderators will review it. The person won't know who reported them.",
+  "communityReportReason": "Reason",
+  "communityReportSpam": "Spam",
+  "communityReportScam": "Scam or fraud",
+  "communityReportInappropriate": "Inappropriate content",
+  "communityReportHarassment": "Harassment or bullying",
+  "communityReportOther": "Something else",
+  "communityReportDetails": "Details (optional)",
+  "communityReportSend": "Send report",
+  "communityReportSent": "Thanks. Your report was sent to the moderators.",
+  "communityReportAlreadySent": "You already reported this."
 }

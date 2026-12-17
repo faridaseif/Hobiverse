@@ -1894,6 +1894,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Some details are not valid. Check the form.'**
   String get eventInvalid;
+
+  /// No description provided for @communityReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get communityReport;
+
+  /// No description provided for @communityReportPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Report this post'**
+  String get communityReportPost;
+
+  /// No description provided for @communityReportComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Report this comment'**
+  String get communityReportComment;
+
+  /// No description provided for @communityReportEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Report this event'**
+  String get communityReportEvent;
+
+  /// No description provided for @communityReportMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Report this member'**
+  String get communityReportMember;
+
+  /// No description provided for @communityReportHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderators will review it. The person won\'t know who reported them.'**
+  String get communityReportHelp;
+
+  /// No description provided for @communityReportReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get communityReportReason;
+
+  /// No description provided for @communityReportSpam.
+  ///
+  /// In en, this message translates to:
+  /// **'Spam'**
+  String get communityReportSpam;
+
+  /// No description provided for @communityReportScam.
+  ///
+  /// In en, this message translates to:
+  /// **'Scam or fraud'**
+  String get communityReportScam;
+
+  /// No description provided for @communityReportInappropriate.
+  ///
+  /// In en, this message translates to:
+  /// **'Inappropriate content'**
+  String get communityReportInappropriate;
+
+  /// No description provided for @communityReportHarassment.
+  ///
+  /// In en, this message translates to:
+  /// **'Harassment or bullying'**
+  String get communityReportHarassment;
+
+  /// No description provided for @communityReportOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get communityReportOther;
+
+  /// No description provided for @communityReportDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details (optional)'**
+  String get communityReportDetails;
+
+  /// No description provided for @communityReportSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send report'**
+  String get communityReportSend;
+
+  /// No description provided for @communityReportSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks. Your report was sent to the moderators.'**
+  String get communityReportSent;
+
+  /// No description provided for @communityReportAlreadySent.
+  ///
+  /// In en, this message translates to:
+  /// **'You already reported this.'**
+  String get communityReportAlreadySent;
 }
 
 class _AppLocalizationsDelegate

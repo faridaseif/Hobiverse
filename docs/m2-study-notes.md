@@ -73,6 +73,13 @@ Why does the list change when you switch test user? `build()` calls `ref.watch(c
 - After RSVP, `toggleRsvp` invalidates the list, the attendees and the event, so every screen shows the new count.
 - The create form uses read-only `TextFormField`s that open `showDatePicker` and `showTimePicker`, so the validators still work on date and time.
 
+## 6e. Reporting (Phase 6)
+- A **reports** row says who reported what (`target_type` + `target_id`), why (`reason`), and optional `details`. `target_id` has no foreign key, so the report stays even if the post is deleted.
+- RLS lets you insert only your own report with status `open`. The table has no select grant, so the app cannot read reports back. Moderators use the Supabase dashboard.
+- `unique (reporter_id, target_type, target_id)`: reporting the same thing twice fails, and the app shows "You already reported this."
+- `showReportDialog` returns the message to show. The dialog pops with it, and the caller shows the SnackBar on its own `ScaffoldMessenger`.
+- A `PopupMenuButton<VoidCallback>` lets each item carry the function to run, so the menu can mix Edit, Delete and Report.
+
 ## 7. UI rules followed
 - Colors only from `AppColors`, sizes from `AppSpacing` / `AppRadius` / `AppSizes`.
 - Every string from `AppLocalizations` (`app_en.arb` + `app_ar.arb`), with Arabic plural forms (`=2`, `few`, `other`).
@@ -96,3 +103,6 @@ Why does the list change when you switch test user? `build()` calls `ref.watch(c
 13. *What stops a 13th person joining a 12-place workshop?* The `check_event_capacity` trigger in the database. The app also disables the button, but only the database is safe from two taps at the same moment.
 14. *How do the event filters work?* The notifier stores them and rebuilds with `invalidateSelf()`; `getUpcoming` gets them as optional parameters.
 15. *Why is the RSVP notification not created by the app?* A database trigger creates it, so it can't be forgotten or duplicated.
+
+16. *Can a user see the reports they sent?* No. The table only grants insert; the reporter-read policy exists, but without a select grant it is never used.
+17. *What stops someone spamming reports on one post?* The unique key on (reporter_id, target_type, target_id).

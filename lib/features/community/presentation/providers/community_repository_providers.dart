@@ -8,10 +8,13 @@ import '../../data/repositories/mock_community_repository.dart';
 import '../../data/repositories/mock_community_store.dart';
 import '../../data/repositories/mock_follows_repository.dart';
 import '../../data/repositories/mock_posts_repository.dart';
+import '../../data/repositories/mock_reports_repository.dart';
 import '../../data/repositories/posts_repository.dart';
+import '../../data/repositories/reports_repository.dart';
 import '../../data/repositories/supabase_community_repository.dart';
 import '../../data/repositories/supabase_follows_repository.dart';
 import '../../data/repositories/supabase_posts_repository.dart';
+import '../../data/repositories/supabase_reports_repository.dart';
 import 'community_session_provider.dart';
 
 /// True uses the fake data (no sign-in needed). Set to false for Supabase.
@@ -53,4 +56,13 @@ final followsRepositoryProvider = Provider<FollowsRepository>((ref) {
     );
   }
   return SupabaseFollowsRepository(ref.watch(supabaseProvider));
+});
+
+/// Reporting posts, comments, events and members. Created once, so the
+/// mock remembers what was already reported.
+final reportsRepositoryProvider = Provider<ReportsRepository>((ref) {
+  if (useMockCommunity) {
+    return MockReportsRepository(() => ref.read(communityCurrentUserProvider));
+  }
+  return SupabaseReportsRepository(ref.watch(supabaseProvider));
 });

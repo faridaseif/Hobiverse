@@ -2,6 +2,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/constants/enums.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/error_state.dart';
@@ -16,6 +17,7 @@ import '../widgets/community_messages.dart';
 import '../widgets/follow_button.dart';
 import '../widgets/person_avatar.dart';
 import '../widgets/post_tile.dart';
+import '../widgets/report_dialog.dart';
 import 'follow_list_screen.dart';
 import 'post_details_screen.dart';
 
@@ -58,10 +60,33 @@ class CommunityMemberScreen extends ConsumerWidget {
   /// Draws the header and the posts.
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
     final name = communityUserName(userId);
+    final isMe = userId == ref.watch(communityCurrentUserProvider);
 
     return Scaffold(
-      appBar: AppBar(title: Text(name)),
+      appBar: AppBar(
+        title: Text(name),
+        actions: [
+          // You can report other members, not yourself.
+          if (!isMe)
+            PopupMenuButton<String>(
+              tooltip: l10n.communityMoreActions,
+              onSelected: (_) => showReportDialog(
+                context,
+                targetType: ReportTarget.profile,
+                targetId: userId,
+                title: l10n.communityReportMember,
+              ),
+              itemBuilder: (_) => [
+                PopupMenuItem(
+                  value: 'report',
+                  child: Text(l10n.communityReport),
+                ),
+              ],
+            ),
+        ],
+      ),
       body: RefreshIndicator(
         onRefresh: () async {
           ref.invalidate(followStatsProvider(userId));

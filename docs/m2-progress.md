@@ -1,6 +1,6 @@
 # M2 progress: community + events (+ QA lead)
 
-_Last updated: 2026-12-17 (Phase 5)_
+_Last updated: 2026-12-17 (Phase 6)_
 
 ## Status by phase
 | Phase | Scope | Status |
@@ -10,8 +10,8 @@ _Last updated: 2026-12-17 (Phase 5)_
 | 2 | Communities list, search, join/leave, details (Posts / Questions / Members tabs) | Done |
 | 3 | Posts, images, showcase, likes, comments + replies, best answer, edit/delete | Done |
 | 4 | Follow/unfollow, counts, follower/following lists | Done |
-| 5 | Events: list, filters, details, create, RSVP/cancel, capacity | Done, waiting for review |
-| 6 | Reporting posts/comments (+ events/profiles if wanted) | Not started |
+| 5 | Events: list, filters, details, create, RSVP/cancel, capacity | Done |
+| 6 | Reporting posts/comments (+ events/profiles if wanted) | Done, waiting for review |
 | 7 | Supabase implementations | Not started |
 | 8 | Tests, QA docs, l10n/dark-mode/regression pass | Not started |
 
@@ -125,18 +125,28 @@ Only stubs: empty `Post`, `Comment`, `Event` models; empty `PostsRepository`, `F
 - Not done: editing an event (the contract has no update yet), map pin / lat-lng (needs M4's location picker).
 - Tests: `test/events_repository_test.dart` (9: round trip, upcoming order, filters, RSVP/cancel, full event, organizer delete, create limits, signed out, provider filters + create) and `test/events_screens_test.dart` (9: list order, filters + clear, RSVP and cancel, full event, organizer cancels, no menu for others, form validation, small dark phone in en/ar).
 
+## Phase 6: completed
+- `Report` model (all columns of `reports`) and `ReportsRepository.report({targetType, targetId, reason, details})`. Other members can use the same contract for listings and messages.
+- The app can only file reports: the database grants insert but not select, so there is no "my reports" list. Moderators work in the Supabase dashboard (approved decision). The mock follows the table: one report per person per target (`CommunityError.alreadyReported`, the unique key; error 23505 in Phase 7), details up to 1000 characters, status always `open`. The Supabase class is a Phase 7 stub.
+- `ReportDialog` (`showReportDialog`): an `AlertDialog` with a reason dropdown (spam, scam, inappropriate, harassment, other), optional details with a validator, Cancel and Send; a SnackBar says "sent" or "You already reported this."
+- Report is in the 'More actions' menu of someone else's post, comment, event and member page. It never appears on your own content; your own post or comment menu keeps Edit and Delete, and your own event keeps Cancel event.
+- 16 `communityReport*` strings in both `.arb` files.
+- Tests: `test/reports_test.dart` (9: round trip, one report per target, long details and signed out, report a post twice with validation and cancel, a comment, a member but not yourself, an event, the dialog on a small dark phone in en/ar). Post and event tests now find the right menu (app bar or a specific comment), because other people's content has a menu too.
+
 ## Testing results
 - Phase 1: `dart format` done. `flutter analyze`: 0 errors, 12 `unused_field` warnings (11 pre-existing + `supabase_community_repository.dart`, gone in Phase 7). `flutter test --no-pub`: 75/75 passed.
 - Phase 2: `dart format lib test` (0 changed). `flutter analyze --no-pub`: 0 errors, same 12 `unused_field` warnings. `flutter test --no-pub`: 85/85 passed.
 - Phase 3: `dart format lib test` (0 changed). `flutter analyze --no-pub`: 0 errors, same 12 `unused_field` warnings. `flutter test --no-pub`: 94/94 passed.
 - Phase 4: `dart format lib test` (0 changed). `flutter analyze --no-pub`: 0 errors, same 12 `unused_field` warnings. `flutter test --no-pub`: 103/103 passed.
 - Phase 5: `dart format lib test` (0 changed). `flutter analyze --no-pub`: 0 errors, same 12 `unused_field` warnings. `flutter test --no-pub`: 121/121 passed.
+- Phase 6: `dart format lib test` (0 changed). `flutter analyze --no-pub`: 0 errors, 13 `unused_field` warnings (the 12 before + the `supabase_reports_repository.dart` stub, gone in Phase 7). `flutter test --no-pub`: 130/130 passed. `flutter gen-l10n` also rewrites `pubspec.lock` with the older SDK; it was restored with `git checkout`.
 - Without `--no-pub`, the older SDK regenerates `pubspec.lock` + `app_localizations.dart`, and 6 marketplace Arabic/small-phone layout tests then fail. With the committed files they pass. Not caused by M2 code.
 
 ## Dependencies on other members
 - M4: real auth (`currentUser`), `ProfileRepository.getProfile(id)` for names/avatars, maybe membership via `user_hobbies`. M4 can show follow counts and `FollowButton` on the profile screen through `FollowsRepository` / `followStatsProvider`.
 - M3: the feed can call `EventsRepository.getUpcoming({hobbyIds, governorateId})` through `eventsRepositoryProvider`.
 - M4: a venue map pin (lat/lng) once the location picker exists.
+- M1 (optional): listings and chat messages can be reported with `ReportsRepository` and `showReportDialog` (`ReportTarget.listing`, `ReportTarget.message`).
 - M1 (optional): the seller card's "Follow" placeholder can use `FollowButton`.
 - M3: `PostCard`, `UserAvatar`, `HobbiesRepository`.
 - M1: reuse of `currentUserIdProvider`, `mockUserProvider`, `DevUserSwitcher`, `PhotoPicker`, hobby/governorate options (read-only, all through `community_session_provider.dart`).
@@ -147,4 +157,4 @@ Only stubs: empty `Post`, `Comment`, `Event` models; empty `PostsRepository`, `F
 - Editing a post cannot add or remove photos yet (the schema allows it; left out to keep the form simple).
 
 ## Next phase
-Phase 6 (reporting posts and comments, and events/profiles if wanted), after review.
+Phase 7 (Supabase implementations of the community, posts, follows, events and reports repositories), after review.

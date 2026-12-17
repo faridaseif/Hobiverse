@@ -1029,4 +1029,54 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventInvalid => 'Some details are not valid. Check the form.';
+
+  @override
+  String get communityReport => 'Report';
+
+  @override
+  String get communityReportPost => 'Report this post';
+
+  @override
+  String get communityReportComment => 'Report this comment';
+
+  @override
+  String get communityReportEvent => 'Report this event';
+
+  @override
+  String get communityReportMember => 'Report this member';
+
+  @override
+  String get communityReportHelp =>
+      'Moderators will review it. The person won\'t know who reported them.';
+
+  @override
+  String get communityReportReason => 'Reason';
+
+  @override
+  String get communityReportSpam => 'Spam';
+
+  @override
+  String get communityReportScam => 'Scam or fraud';
+
+  @override
+  String get communityReportInappropriate => 'Inappropriate content';
+
+  @override
+  String get communityReportHarassment => 'Harassment or bullying';
+
+  @override
+  String get communityReportOther => 'Something else';
+
+  @override
+  String get communityReportDetails => 'Details (optional)';
+
+  @override
+  String get communityReportSend => 'Send report';
+
+  @override
+  String get communityReportSent =>
+      'Thanks. Your report was sent to the moderators.';
+
+  @override
+  String get communityReportAlreadySent => 'You already reported this.';
 }

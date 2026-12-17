@@ -128,10 +128,13 @@ void main() {
     expect(find.text('Sketching the Pyramids'), findsNothing);
   });
 
-  testWidgets('others have no cancel menu', (tester) async {
+  testWidgets('others can report but not cancel', (tester) async {
     await tester.pumpWidget(app(const EventDetailsScreen(eventId: 'event-1')));
     await tester.pumpAndSettle();
-    expect(find.byTooltip('More actions'), findsNothing);
+    await tester.tap(find.byTooltip('More actions'));
+    await tester.pumpAndSettle();
+    expect(find.text('Report'), findsOneWidget);
+    expect(find.text('Cancel event'), findsNothing);
   });
 
   testWidgets('the create form checks required fields', (tester) async {

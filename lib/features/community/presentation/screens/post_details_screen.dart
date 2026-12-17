@@ -2,6 +2,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/constants/enums.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/error_state.dart';
@@ -18,6 +19,7 @@ import '../widgets/comment_tile.dart';
 import '../widgets/community_dialogs.dart';
 import '../widgets/community_messages.dart';
 import '../widgets/post_content.dart';
+import '../widgets/report_dialog.dart';
 import 'create_post_screen.dart';
 
 /// One post with its likes, comments, replies and best answer.
@@ -153,16 +155,29 @@ class _PostDetailsScreenState extends ConsumerState<PostDetailsScreen> {
     return Scaffold(
       appBar: AppBar(
         actions: [
-          if (isMine)
-            PopupMenuButton<String>(
-              tooltip: l10n.communityMoreActions,
-              onSelected: (action) =>
-                  action == 'edit' ? _editPost(post) : _deletePost(),
-              itemBuilder: (_) => [
-                PopupMenuItem(value: 'edit', child: Text(l10n.edit)),
-                PopupMenuItem(value: 'delete', child: Text(l10n.delete)),
-              ],
-            ),
+          // Edit and Delete for your own post, Report for anyone else's.
+          PopupMenuButton<VoidCallback>(
+            tooltip: l10n.communityMoreActions,
+            onSelected: (action) => action(),
+            itemBuilder: (_) => [
+              if (isMine) ...[
+                PopupMenuItem(
+                  value: () => _editPost(post),
+                  child: Text(l10n.edit),
+                ),
+                PopupMenuItem(value: _deletePost, child: Text(l10n.delete)),
+              ] else
+                PopupMenuItem(
+                  value: () => showReportDialog(
+                    context,
+                    targetType: ReportTarget.post,
+                    targetId: post.id,
+                    title: l10n.communityReportPost,
+                  ),
+                  child: Text(l10n.communityReport),
+                ),
+            ],
+          ),
         ],
       ),
       body: Column(
@@ -265,6 +280,14 @@ class _PostDetailsScreenState extends ConsumerState<PostDetailsScreen> {
       onToggleBest: isMyPost && post.isQuestion
           ? () => _run(() => notifier.toggleBestAnswer(comment))
           : null,
+      onReport: isMyComment
+          ? null
+          : () => showReportDialog(
+                context,
+                targetType: ReportTarget.comment,
+                targetId: comment.id,
+                title: AppLocalizations.of(context)!.communityReportComment,
+              ),
     );
   }
 }

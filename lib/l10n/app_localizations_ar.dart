@@ -1045,4 +1045,53 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get eventInvalid => 'في بيانات مش صح. راجع الفورم.';
+
+  @override
+  String get communityReport => 'إبلاغ';
+
+  @override
+  String get communityReportPost => 'بلّغ عن البوست ده';
+
+  @override
+  String get communityReportComment => 'بلّغ عن التعليق ده';
+
+  @override
+  String get communityReportEvent => 'بلّغ عن الفعالية دي';
+
+  @override
+  String get communityReportMember => 'بلّغ عن العضو ده';
+
+  @override
+  String get communityReportHelp =>
+      'المشرفين هيراجعوه، والشخص مش هيعرف مين بلّغ.';
+
+  @override
+  String get communityReportReason => 'السبب';
+
+  @override
+  String get communityReportSpam => 'سبام';
+
+  @override
+  String get communityReportScam => 'نصب أو احتيال';
+
+  @override
+  String get communityReportInappropriate => 'محتوى غير لائق';
+
+  @override
+  String get communityReportHarassment => 'تحرش أو تنمر';
+
+  @override
+  String get communityReportOther => 'حاجة تانية';
+
+  @override
+  String get communityReportDetails => 'تفاصيل (اختياري)';
+
+  @override
+  String get communityReportSend => 'ابعت البلاغ';
+
+  @override
+  String get communityReportSent => 'شكراً. بلاغك وصل للمشرفين.';
+
+  @override
+  String get communityReportAlreadySent => 'انت بلّغت عن ده قبل كده.';
 }

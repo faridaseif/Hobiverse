@@ -9,6 +9,7 @@ enum CommunityError {
   invalidReply,
   notQuestion,
   selfFollow,
+  alreadyReported,
 }
 
 /// Thrown by the community repositories when an action is not allowed.
