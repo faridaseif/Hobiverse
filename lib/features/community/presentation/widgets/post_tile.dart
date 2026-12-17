@@ -2,11 +2,12 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/widgets/hobby_image.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/models/post.dart';
 import '../providers/community_session_provider.dart';
+import 'like_button.dart';
 import 'person_avatar.dart';
+import 'post_photo.dart';
 import 'post_type_badge.dart';
 
 /// A rounded card with the author, time, type, text, photo and counts.
@@ -17,11 +18,13 @@ class PostTile extends StatelessWidget {
     required this.post,
     required this.imageUrl,
     this.onTap,
+    this.onLike,
   });
 
   final Post post;
   final String Function(String path) imageUrl;
   final VoidCallback? onTap;
+  final VoidCallback? onLike; // null shows the like count only
 
   /// Draws the post.
   @override
@@ -76,23 +79,18 @@ class PostTile extends StatelessWidget {
                   child: SizedBox(
                     height: AppSizes.bannerHeight,
                     width: double.infinity,
-                    child: HobbyImage(
-                      path: imageUrl(post.images.first.path),
-                      hobbySlug: '',
-                    ),
+                    child: PostPhoto(source: imageUrl(post.images.first.path)),
                   ),
                 ),
               ],
               const SizedBox(height: AppSpacing.sm),
               Row(
                 children: [
-                  Icon(
-                    post.likedByMe ? Icons.favorite : Icons.favorite_border,
-                    size: AppSizes.smallIcon,
+                  LikeButton(
+                    liked: post.likedByMe,
+                    count: post.likeCount,
+                    onPressed: onLike,
                   ),
-                  const SizedBox(width: AppSpacing.xs),
-                  Text(l10n.communityLikeCount(post.likeCount),
-                      style: theme.textTheme.bodySmall),
                   const SizedBox(width: AppSpacing.md),
                   const Icon(Icons.chat_bubble_outline,
                       size: AppSizes.smallIcon),

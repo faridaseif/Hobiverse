@@ -1,6 +1,9 @@
 // Owner: M2.
 /// A comment or a reply on a post (a row of the comments table).
 class Comment {
+  /// The same limit as the comments table.
+  static const maxBody = 2000;
+
   /// Creates a comment. A reply has the id of a top-level comment in [parentId].
   Comment({
     required this.id,

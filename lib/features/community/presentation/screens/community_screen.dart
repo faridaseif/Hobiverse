@@ -2,6 +2,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/constants/enums.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/error_state.dart';
@@ -12,6 +14,7 @@ import '../providers/community_details_provider.dart';
 import '../widgets/community_header.dart';
 import '../widgets/community_members_tab.dart';
 import '../widgets/community_posts_tab.dart';
+import 'create_post_screen.dart';
 
 /// One community, with Posts, Questions and Members tabs.
 class CommunityScreen extends ConsumerWidget {
@@ -85,6 +88,29 @@ class CommunityScreen extends ConsumerWidget {
                   ),
                 ),
               ],
+            ),
+          ),
+        ),
+        // Builder gives a context below the DefaultTabController,
+        // so the button knows which tab is open.
+        floatingActionButton: Builder(
+          builder: (tabContext) => SizedBox(
+            height: AppSizes.smallFabHeight,
+            child: FloatingActionButton.extended(
+              backgroundColor: AppColors.terracotta,
+              foregroundColor: AppColors.white,
+              shape: const StadiumBorder(),
+              icon: const Icon(Icons.edit_outlined, size: AppSizes.smallIcon),
+              label: Text(l10n.communityNewPost),
+              onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+                builder: (_) => CreatePostScreen(
+                  hobbyId: hobbyId,
+                  // From the Questions tab, start with a question.
+                  initialType: DefaultTabController.of(tabContext).index == 1
+                      ? PostType.question
+                      : PostType.discussion,
+                ),
+              )),
             ),
           ),
         ),

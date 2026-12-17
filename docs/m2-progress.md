@@ -1,14 +1,14 @@
 # M2 progress: community + events (+ QA lead)
 
-_Last updated: 2026-12-17 (Phase 2)_
+_Last updated: 2026-12-17 (Phase 3)_
 
 ## Status by phase
 | Phase | Scope | Status |
 |---|---|---|
 | 0 | Repo inspection, environment, baseline | Done |
 | 1 | Community models, contracts, mock data, providers | Done |
-| 2 | Communities list, search, join/leave, details (Posts / Questions / Members tabs) | Done, waiting for review |
-| 3 | Posts, images, showcase, likes, comments + replies, best answer, edit/delete | Not started |
+| 2 | Communities list, search, join/leave, details (Posts / Questions / Members tabs) | Done |
+| 3 | Posts, images, showcase, likes, comments + replies, best answer, edit/delete | Done, waiting for review |
 | 4 | Follow/unfollow, counts, follower/following lists | Not started |
 | 5 | Events: list, filters, details, create, RSVP/cancel, capacity | Not started |
 | 6 | Reporting posts/comments (+ events/profiles if wanted) | Not started |
@@ -87,21 +87,34 @@ Only stubs: empty `Post`, `Comment`, `Event` models; empty `PostsRepository`, `F
 - Strings: 26 `community*` keys (`communityLeave` is reserved for the leave confirmation later) in `app_en.arb` + `app_ar.arb` (Egyptian Arabic, Arabic plural forms). Reuses existing `postedAgo`, `you`, `clearSearch`, `somethingWentWrong`, `tryAgain`.
 - Generated l10n: the older SDK rewrites the header of `app_localizations.dart`; I put the committed header back, so the diff only adds the new strings.
 - Tests: `test/communities_screen_test.dart` (10 widget tests: list, search empty state, join + Joined filter, tabs, leave updates members, error + retry, small phone in en/ar × light/dark).
-- Not yet: tapping a post (details in Phase 3), like button (Phase 3), create-post button (Phase 3), follow from Members (Phase 4).
+- Left for later phases at the time: post details, likes and "New post" (done in Phase 3), follow from Members (Phase 4).
+
+## Phase 3: completed
+- `CreatePostScreen(hobbyId, post?, initialType)`: one form for new and edited posts. `DropdownButtonFormField` for the type (with a hint that recommendations are discussions and finished projects are showcases), optional title, required body, validators using `Post.maxTitle` / `Post.maxBody`, up to `Post.maxPhotos` (4) photos from camera or gallery, `AppButton` with a spinner. Editing changes type, title and text; photos stay as posted (noted on the form).
+- Photos: M1's `PhotoPicker` (imageQuality 70, maxWidth 1080) through the bridge, so tests use a fake. `PostPhoto` shows assets, URLs or picked files. The mock keeps file paths; Supabase will upload to `post-images/{user_id}/...` in Phase 7.
+- `PostDetailsScreen(postId)`: full post with all photos, like button, comment count; owner-only Edit/Delete menu with an `AlertDialog` confirmation; comments with one level of replies (indented from the start edge, so RTL works), "Replying to …" with cancel, owner-only Edit (dialog with validator) / Delete (confirmation, removes replies); on questions the header says Answers, the best answer is shown first with a sage border, and only the question author sees Mark / Remove best answer. Pull to refresh; loading / empty / error / deleted states.
+- Lists: `PostTile` opens the details and has a working `LikeButton`. Community page has a "New post" button; from the Questions tab it starts a question.
+- Providers: `post_providers.dart` (`postDetailsProvider`, `postCommentsProvider`, both `autoDispose.family`); `CommunityPostsNotifier` gained `toggleLike` and `createPost`. Every change refreshes the counts on the list, header and community grid.
+- Rules shared by form and mock: `Post.maxTitle/maxBody/maxPhotos`, `Comment.maxBody`. `communityErrorMessage` now maps every `CommunityError`.
+- 40 new strings in both `.arb` files (reused `edit`, `delete`, `cancel`, `saveChanges`, `addPhotos`, `removePhoto`, `photoFailed`, `camera`, `gallery`).
+- Tests: `test/posts_screens_test.dart` (9 widget tests: create showcase with photo + validation, question default from the Questions tab, like/unlike, comment + reply + edit + delete, best answer by the author, no best-answer option for others, author edits and deletes, small dark phone in en/ar).
+- Notifications for comments and likes come from the database triggers; the app does not create them.
 
 ## Testing results
 - Phase 1: `dart format` done. `flutter analyze`: 0 errors, 12 `unused_field` warnings (11 pre-existing + `supabase_community_repository.dart`, gone in Phase 7). `flutter test --no-pub`: 75/75 passed.
 - Phase 2: `dart format lib test` (0 changed). `flutter analyze --no-pub`: 0 errors, same 12 `unused_field` warnings. `flutter test --no-pub`: 85/85 passed.
+- Phase 3: `dart format lib test` (0 changed). `flutter analyze --no-pub`: 0 errors, same 12 `unused_field` warnings. `flutter test --no-pub`: 94/94 passed.
 - Without `--no-pub`, the older SDK regenerates `pubspec.lock` + `app_localizations.dart`, and 6 marketplace Arabic/small-phone layout tests then fail. With the committed files they pass. Not caused by M2 code.
 
 ## Dependencies on other members
 - M4: real auth (`currentUser`), `ProfileRepository.getProfile(id)` for names/avatars, maybe membership via `user_hobbies`.
 - M3: `PostCard`, `UserAvatar`, `HobbiesRepository`.
-- M1: reuse of `currentUserIdProvider`, `mockUserProvider`, `DevUserSwitcher`, hobby/governorate options (read-only).
+- M1: reuse of `currentUserIdProvider`, `mockUserProvider`, `DevUserSwitcher`, `PhotoPicker`, hobby/governorate options (read-only, all through `community_session_provider.dart`).
 
 ## Known issues
 - Git SSL fetch failure (local machine config).
 - SDK version mismatch with teammates: test with `flutter test --no-pub` and restore `pubspec.lock` / `app_localizations.dart` before committing, or upgrade Flutter to the team's version.
+- Editing a post cannot add or remove photos yet (the schema allows it; left out to keep the form simple).
 
 ## Next phase
-Phase 3 (create/edit/delete posts with images, post details, likes, comments + replies, best answer), after review.
+Phase 4 (follow/unfollow, follower and following counts and lists), after review.

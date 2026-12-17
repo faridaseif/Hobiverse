@@ -1252,6 +1252,240 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 comment} other{{count} comments}}'**
   String communityCommentCount(int count);
+
+  /// No description provided for @communityNewPost.
+  ///
+  /// In en, this message translates to:
+  /// **'New post'**
+  String get communityNewPost;
+
+  /// No description provided for @communityEditPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit post'**
+  String get communityEditPost;
+
+  /// No description provided for @communityPostType.
+  ///
+  /// In en, this message translates to:
+  /// **'Post type'**
+  String get communityPostType;
+
+  /// No description provided for @communityTypeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommendations go under Discussion. Share finished projects as a Showcase.'**
+  String get communityTypeHelp;
+
+  /// No description provided for @communityPostTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title (optional)'**
+  String get communityPostTitle;
+
+  /// No description provided for @communityPostBody.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you want to share?'**
+  String get communityPostBody;
+
+  /// No description provided for @communityTextRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Write something first.'**
+  String get communityTextRequired;
+
+  /// No description provided for @communityTextTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Too long: {max} characters at most.'**
+  String communityTextTooLong(int max);
+
+  /// No description provided for @communityPhotoLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You can add up to {count} photos.'**
+  String communityPhotoLimit(int count);
+
+  /// No description provided for @communityPhotosLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos can\'t be changed after posting.'**
+  String get communityPhotosLocked;
+
+  /// No description provided for @communityPublish.
+  ///
+  /// In en, this message translates to:
+  /// **'Post'**
+  String get communityPublish;
+
+  /// No description provided for @communityPosted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your post is live.'**
+  String get communityPosted;
+
+  /// No description provided for @communityPostUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Post updated.'**
+  String get communityPostUpdated;
+
+  /// No description provided for @communityPostDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Post deleted.'**
+  String get communityPostDeleted;
+
+  /// No description provided for @communityDeletePostQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this post?'**
+  String get communityDeletePostQuestion;
+
+  /// No description provided for @communityDeletePostWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Its comments and likes will be deleted too. This can\'t be undone.'**
+  String get communityDeletePostWarning;
+
+  /// No description provided for @communityPostNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This post was deleted.'**
+  String get communityPostNotFound;
+
+  /// No description provided for @communityLike.
+  ///
+  /// In en, this message translates to:
+  /// **'Like'**
+  String get communityLike;
+
+  /// No description provided for @communityUnlike.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlike'**
+  String get communityUnlike;
+
+  /// No description provided for @communityMoreActions.
+  ///
+  /// In en, this message translates to:
+  /// **'More actions'**
+  String get communityMoreActions;
+
+  /// No description provided for @communityCommentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Comments'**
+  String get communityCommentsTitle;
+
+  /// No description provided for @communityAnswersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Answers'**
+  String get communityAnswersTitle;
+
+  /// No description provided for @communityNoComments.
+  ///
+  /// In en, this message translates to:
+  /// **'No comments yet. Start the conversation!'**
+  String get communityNoComments;
+
+  /// No description provided for @communityNoAnswers.
+  ///
+  /// In en, this message translates to:
+  /// **'No answers yet. Help out!'**
+  String get communityNoAnswers;
+
+  /// No description provided for @communityWriteComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a comment…'**
+  String get communityWriteComment;
+
+  /// No description provided for @communityWriteAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Write an answer…'**
+  String get communityWriteAnswer;
+
+  /// No description provided for @communityReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get communityReply;
+
+  /// No description provided for @communityReplyingTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Replying to {name}'**
+  String communityReplyingTo(String name);
+
+  /// No description provided for @communityCancelReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel reply'**
+  String get communityCancelReply;
+
+  /// No description provided for @communitySend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get communitySend;
+
+  /// No description provided for @communityEditComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit comment'**
+  String get communityEditComment;
+
+  /// No description provided for @communityDeleteCommentQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this comment?'**
+  String get communityDeleteCommentQuestion;
+
+  /// No description provided for @communityDeleteCommentWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Its replies will be deleted too. This can\'t be undone.'**
+  String get communityDeleteCommentWarning;
+
+  /// No description provided for @communityCommentDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment deleted.'**
+  String get communityCommentDeleted;
+
+  /// No description provided for @communityBestAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Best answer'**
+  String get communityBestAnswer;
+
+  /// No description provided for @communityMarkBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as best answer'**
+  String get communityMarkBest;
+
+  /// No description provided for @communityUnmarkBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove best answer'**
+  String get communityUnmarkBest;
+
+  /// No description provided for @communityNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t do that.'**
+  String get communityNotAllowed;
+
+  /// No description provided for @communityInvalidReply.
+  ///
+  /// In en, this message translates to:
+  /// **'You can only reply to a top-level comment.'**
+  String get communityInvalidReply;
 }
 
 class _AppLocalizationsDelegate

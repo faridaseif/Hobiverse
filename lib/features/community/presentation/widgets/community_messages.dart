@@ -5,10 +5,20 @@ import '../../data/models/community_exception.dart';
 /// The message to show in a SnackBar when a community action fails.
 String communityErrorMessage(AppLocalizations l10n, Object error) {
   if (error is CommunityException) {
-    if (error.error == CommunityError.notSignedIn) {
-      return l10n.communitySignInNeeded;
+    switch (error.error) {
+      case CommunityError.notSignedIn:
+        return l10n.communitySignInNeeded;
+      case CommunityError.notFound:
+        return l10n.communityNotFound;
+      case CommunityError.notOwner:
+      case CommunityError.notQuestion:
+      case CommunityError.selfFollow:
+        return l10n.communityNotAllowed;
+      case CommunityError.invalidText:
+        return l10n.communityTextRequired;
+      case CommunityError.invalidReply:
+        return l10n.communityInvalidReply;
     }
-    if (error.error == CommunityError.notFound) return l10n.communityNotFound;
   }
   return l10n.somethingWentWrong;
 }

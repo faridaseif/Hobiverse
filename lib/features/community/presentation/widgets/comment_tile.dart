@@ -1,0 +1,129 @@
+// Owner: M2.
+import 'package:material_ui/material_ui.dart';
+
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../data/models/comment.dart';
+import '../providers/community_session_provider.dart';
+import 'community_sizes.dart';
+import 'person_avatar.dart';
+
+/// One comment or reply, with its Reply button and actions menu.
+/// Replies are pushed in from the start edge (right in Arabic).
+class CommentTile extends StatelessWidget {
+  /// Creates the tile. Leave a callback null to hide that action.
+  const CommentTile({
+    super.key,
+    required this.comment,
+    this.onReply,
+    this.onEdit,
+    this.onDelete,
+    this.onToggleBest,
+  });
+
+  final Comment comment;
+  final VoidCallback? onReply; // top-level comments only
+  final VoidCallback? onEdit; // your own comments only
+  final VoidCallback? onDelete; // your own comments only
+  final VoidCallback? onToggleBest; // the question's author only
+
+  /// Draws the avatar, name, time, best-answer label, text and buttons.
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final name = communityUserName(comment.authorId);
+    final days = DateTime.now().difference(comment.createdAt).inDays;
+    final hasMenu = onEdit != null || onDelete != null || onToggleBest != null;
+
+    return Padding(
+      padding: EdgeInsetsDirectional.only(
+        start: comment.isReply ? CommunitySizes.replyIndent : 0,
+        bottom: AppSpacing.sm,
+      ),
+      child: Container(
+        padding: const EdgeInsets.all(AppSpacing.sm),
+        decoration: BoxDecoration(
+          color: theme.colorScheme.surfaceContainerLowest,
+          borderRadius: BorderRadius.circular(AppRadius.md),
+          border: Border.all(
+            color: comment.isBestAnswer ? AppColors.sage : Colors.transparent,
+            width: AppSizes.borderWidth,
+          ),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            PersonAvatar(name: name),
+            const SizedBox(width: AppSpacing.sm),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(name, style: theme.textTheme.titleSmall),
+                  Text(
+                    l10n.postedAgo(days < 0 ? 0 : days),
+                    style: theme.textTheme.bodySmall,
+                  ),
+                  if (comment.isBestAnswer)
+                    Row(
+                      children: [
+                        const Icon(
+                          Icons.verified,
+                          color: AppColors.sage,
+                          size: AppSizes.smallIcon,
+                        ),
+                        const SizedBox(width: AppSpacing.xs),
+                        Text(
+                          l10n.communityBestAnswer,
+                          style: theme.textTheme.labelMedium!
+                              .copyWith(color: AppColors.sage),
+                        ),
+                      ],
+                    ),
+                  const SizedBox(height: AppSpacing.xs),
+                  Text(comment.body, style: theme.textTheme.bodyMedium),
+                  if (onReply != null)
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: TextButton(
+                        onPressed: onReply,
+                        style: TextButton.styleFrom(
+                          visualDensity: VisualDensity.compact,
+                        ),
+                        child: Text(l10n.communityReply),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            if (hasMenu) _buildMenu(l10n),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // Edit / Delete for your own comment, best answer for the question author.
+  Widget _buildMenu(AppLocalizations l10n) {
+    return PopupMenuButton<VoidCallback>(
+      tooltip: l10n.communityMoreActions,
+      icon: const Icon(Icons.more_vert),
+      onSelected: (action) => action(),
+      itemBuilder: (_) => [
+        if (onToggleBest != null)
+          PopupMenuItem(
+            value: onToggleBest,
+            child: Text(comment.isBestAnswer
+                ? l10n.communityUnmarkBest
+                : l10n.communityMarkBest),
+          ),
+        if (onEdit != null)
+          PopupMenuItem(value: onEdit, child: Text(l10n.edit)),
+        if (onDelete != null)
+          PopupMenuItem(value: onDelete, child: Text(l10n.delete)),
+      ],
+    );
+  }
+}

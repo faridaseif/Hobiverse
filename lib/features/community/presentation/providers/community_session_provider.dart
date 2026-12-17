@@ -12,6 +12,11 @@ import '../../../marketplace/presentation/providers/hobby_options_provider.dart'
 export '../../../marketplace/presentation/widgets/dev_user_switcher.dart'
     show DevUserSwitcher;
 
+/// Picks compressed photos (imageQuality 70, maxWidth 1080).
+/// TEMPORARY: M1's picker; tests replace it with a fake.
+export '../../../marketplace/presentation/providers/photo_picker_provider.dart'
+    show PhotoPicker, photoPickerProvider;
+
 /// The signed-in user's id ('' when nobody is signed in).
 /// TEMPORARY: comes from M1's "Test as" user until M4's AuthRepository is ready.
 final communityCurrentUserProvider = Provider<String>((ref) {

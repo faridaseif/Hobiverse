@@ -48,6 +48,15 @@ Why does the list change when you switch test user? `build()` calls `ref.watch(c
 - **CommunityScreen**: `DefaultTabController` + `TabBar` + `TabBarView` with Posts, Questions, Members. Posts and Questions share one provider and filter by `type`.
 - Navigation: `Navigator.of(context, rootNavigator: true).push(MaterialPageRoute(...))`, so the page covers the bottom bar (same as the marketplace).
 
+## 6b. Posts, comments and best answers (Phase 3)
+- **CreatePostScreen** is one `Form` for create and edit (`post == null` means new). Each `TextFormField` has a `validator`; `_formKey.currentState!.validate()` runs them all before saving.
+- **Limits live on the models** (`Post.maxBody`, `Comment.maxBody`): the form, the edit dialog and the mock repository use the same numbers as the database `check` constraints.
+- **Photos**: `image_picker` with `imageQuality: 70, maxWidth: 1080` (compressed before upload). The picker sits behind a provider, so tests replace it with a fake.
+- **PostDetailsScreen** keeps `_replyTo` in `setState`: tapping Reply remembers the parent comment, and sending passes `parentId`. Replies have no Reply button, which matches the database rule "one level of replies".
+- **Best answer**: only the question's author sees the menu item. In Supabase it calls `rpc('mark_best_answer', {target_comment_id, is_best})`, which checks the author again on the server.
+- **Keeping counts right**: after a like or comment, the notifier calls `ref.invalidate(...)` on the other providers that show the same numbers (the post, the community list).
+- **Confirm before deleting**: `showDialog<bool>` with an `AlertDialog`; it returns `true` only for Delete.
+
 ## 7. UI rules followed
 - Colors only from `AppColors`, sizes from `AppSpacing` / `AppRadius` / `AppSizes`.
 - Every string from `AppLocalizations` (`app_en.arb` + `app_ar.arb`), with Arabic plural forms (`=2`, `few`, `other`).
@@ -61,4 +70,7 @@ Why does the list change when you switch test user? `build()` calls `ref.watch(c
 4. *How do you handle errors?* `try/catch` around repository calls; show a `SnackBar`; screens show `ErrorState` with "Try again".
 5. *How is "join" stored?* Behind `CommunityRepository`. Mock for now; planned table is M4's `user_hobbies`, waiting for approval.
 6. *How are notifications created for comments/likes?* Database triggers, never the app.
-7. *How do you stop someone editing another person's post?* RLS policy `author_id = auth.uid()` in the database; the mock throws `CommunityException(notOwner)`.
+7. *How do you stop someone editing another person's post?* RLS policy `author_id = auth.uid()` in the database; the mock throws `CommunityException(notOwner)`; the UI only shows Edit/Delete to the owner.
+8. *Why can't you reply to a reply?* The database trigger `check_comment_parent` rejects it; the UI hides Reply on replies.
+9. *How does the like button update the count everywhere?* The notifier saves the like, then invalidates the providers that show the post, so they load the new count.
+10. *Why use `Builder` around the New post button?* To get a `context` under `DefaultTabController`, so `DefaultTabController.of(context).index` tells which tab is open.

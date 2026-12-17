@@ -260,5 +260,59 @@
     "placeholders": {
       "count": { "type": "int" }
     }
-  }
+  },
+  "communityNewPost": "New post",
+  "communityEditPost": "Edit post",
+  "communityPostType": "Post type",
+  "communityTypeHelp": "Recommendations go under Discussion. Share finished projects as a Showcase.",
+  "communityPostTitle": "Title (optional)",
+  "communityPostBody": "What do you want to share?",
+  "communityTextRequired": "Write something first.",
+  "communityTextTooLong": "Too long: {max} characters at most.",
+  "@communityTextTooLong": {
+    "placeholders": {
+      "max": { "type": "int" }
+    }
+  },
+  "communityPhotoLimit": "You can add up to {count} photos.",
+  "@communityPhotoLimit": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "communityPhotosLocked": "Photos can't be changed after posting.",
+  "communityPublish": "Post",
+  "communityPosted": "Your post is live.",
+  "communityPostUpdated": "Post updated.",
+  "communityPostDeleted": "Post deleted.",
+  "communityDeletePostQuestion": "Delete this post?",
+  "communityDeletePostWarning": "Its comments and likes will be deleted too. This can't be undone.",
+  "communityPostNotFound": "This post was deleted.",
+  "communityLike": "Like",
+  "communityUnlike": "Unlike",
+  "communityMoreActions": "More actions",
+  "communityCommentsTitle": "Comments",
+  "communityAnswersTitle": "Answers",
+  "communityNoComments": "No comments yet. Start the conversation!",
+  "communityNoAnswers": "No answers yet. Help out!",
+  "communityWriteComment": "Write a comment…",
+  "communityWriteAnswer": "Write an answer…",
+  "communityReply": "Reply",
+  "communityReplyingTo": "Replying to {name}",
+  "@communityReplyingTo": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "communityCancelReply": "Cancel reply",
+  "communitySend": "Send",
+  "communityEditComment": "Edit comment",
+  "communityDeleteCommentQuestion": "Delete this comment?",
+  "communityDeleteCommentWarning": "Its replies will be deleted too. This can't be undone.",
+  "communityCommentDeleted": "Comment deleted.",
+  "communityBestAnswer": "Best answer",
+  "communityMarkBest": "Mark as best answer",
+  "communityUnmarkBest": "Remove best answer",
+  "communityNotAllowed": "You can't do that.",
+  "communityInvalidReply": "You can only reply to a top-level comment."
 }

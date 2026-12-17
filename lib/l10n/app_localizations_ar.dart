@@ -677,4 +677,130 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get communityNewPost => 'منشور جديد';
+
+  @override
+  String get communityEditPost => 'تعديل المنشور';
+
+  @override
+  String get communityPostType => 'نوع المنشور';
+
+  @override
+  String get communityTypeHelp =>
+      'الترشيحات بتتحط في النقاش. شارك مشاريعك اللي خلصتها كعرض مشروع.';
+
+  @override
+  String get communityPostTitle => 'العنوان (اختياري)';
+
+  @override
+  String get communityPostBody => 'عايز تشارك إيه؟';
+
+  @override
+  String get communityTextRequired => 'اكتب حاجة الأول.';
+
+  @override
+  String communityTextTooLong(int max) {
+    return 'طويل أوي: $max حرف بالكتير.';
+  }
+
+  @override
+  String communityPhotoLimit(int count) {
+    return 'تقدر تضيف لحد $count صور.';
+  }
+
+  @override
+  String get communityPhotosLocked => 'الصور مينفعش تتغير بعد النشر.';
+
+  @override
+  String get communityPublish => 'انشر';
+
+  @override
+  String get communityPosted => 'منشورك اتنشر.';
+
+  @override
+  String get communityPostUpdated => 'المنشور اتعدّل.';
+
+  @override
+  String get communityPostDeleted => 'المنشور اتمسح.';
+
+  @override
+  String get communityDeletePostQuestion => 'تمسح المنشور ده؟';
+
+  @override
+  String get communityDeletePostWarning =>
+      'التعليقات والإعجابات بتاعته هتتمسح كمان، ومينفعش ترجعها.';
+
+  @override
+  String get communityPostNotFound => 'المنشور ده اتمسح.';
+
+  @override
+  String get communityLike => 'إعجاب';
+
+  @override
+  String get communityUnlike => 'إلغاء الإعجاب';
+
+  @override
+  String get communityMoreActions => 'اختيارات تانية';
+
+  @override
+  String get communityCommentsTitle => 'التعليقات';
+
+  @override
+  String get communityAnswersTitle => 'الإجابات';
+
+  @override
+  String get communityNoComments => 'مفيش تعليقات لسه. ابدأ الكلام!';
+
+  @override
+  String get communityNoAnswers => 'مفيش إجابات لسه. ساعد بإجابة!';
+
+  @override
+  String get communityWriteComment => 'اكتب تعليق…';
+
+  @override
+  String get communityWriteAnswer => 'اكتب إجابة…';
+
+  @override
+  String get communityReply => 'رد';
+
+  @override
+  String communityReplyingTo(String name) {
+    return 'بترد على $name';
+  }
+
+  @override
+  String get communityCancelReply => 'إلغاء الرد';
+
+  @override
+  String get communitySend => 'ابعت';
+
+  @override
+  String get communityEditComment => 'تعديل التعليق';
+
+  @override
+  String get communityDeleteCommentQuestion => 'تمسح التعليق ده؟';
+
+  @override
+  String get communityDeleteCommentWarning =>
+      'الردود عليه هتتمسح كمان، ومينفعش ترجعها.';
+
+  @override
+  String get communityCommentDeleted => 'التعليق اتمسح.';
+
+  @override
+  String get communityBestAnswer => 'أفضل إجابة';
+
+  @override
+  String get communityMarkBest => 'اختارها أفضل إجابة';
+
+  @override
+  String get communityUnmarkBest => 'شيل أفضل إجابة';
+
+  @override
+  String get communityNotAllowed => 'مينفعش تعمل كده.';
+
+  @override
+  String get communityInvalidReply => 'تقدر ترد على التعليقات الأساسية بس.';
 }

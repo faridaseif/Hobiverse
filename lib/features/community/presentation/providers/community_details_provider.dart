@@ -1,6 +1,7 @@
 // Owner: M2.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/constants/enums.dart';
 import '../../data/models/community.dart';
 import '../../data/models/post.dart';
 import 'communities_provider.dart';
@@ -69,6 +70,39 @@ class CommunityPostsNotifier extends AsyncNotifier<List<Post>> {
     return ref
         .watch(postsRepositoryProvider)
         .getPosts(hobbyIds: [hobbyId], limit: 100);
+  }
+
+  /// Likes a post in the list, or removes the like. Errors are rethrown.
+  Future<void> toggleLike(Post post) async {
+    final repository = ref.read(postsRepositoryProvider);
+    if (post.likedByMe) {
+      await repository.unlikePost(post.id);
+    } else {
+      await repository.likePost(post.id);
+    }
+    ref.invalidateSelf();
+    await future;
+  }
+
+  /// Publishes a post in this community. Errors are rethrown.
+  Future<void> createPost({
+    required PostType type,
+    String? title,
+    required String body,
+    List<String> imagePaths = const [],
+  }) async {
+    await ref.read(postsRepositoryProvider).createPost(
+          hobbyId: hobbyId,
+          type: type,
+          title: title,
+          body: body,
+          imagePaths: imagePaths,
+        );
+    // The post count on the header and the list changes too.
+    ref.invalidate(communityDetailsProvider(hobbyId));
+    ref.invalidate(communitiesProvider);
+    ref.invalidateSelf();
+    await future;
   }
 }
 

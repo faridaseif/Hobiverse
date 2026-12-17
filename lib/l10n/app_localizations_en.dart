@@ -664,4 +664,131 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get communityNewPost => 'New post';
+
+  @override
+  String get communityEditPost => 'Edit post';
+
+  @override
+  String get communityPostType => 'Post type';
+
+  @override
+  String get communityTypeHelp =>
+      'Recommendations go under Discussion. Share finished projects as a Showcase.';
+
+  @override
+  String get communityPostTitle => 'Title (optional)';
+
+  @override
+  String get communityPostBody => 'What do you want to share?';
+
+  @override
+  String get communityTextRequired => 'Write something first.';
+
+  @override
+  String communityTextTooLong(int max) {
+    return 'Too long: $max characters at most.';
+  }
+
+  @override
+  String communityPhotoLimit(int count) {
+    return 'You can add up to $count photos.';
+  }
+
+  @override
+  String get communityPhotosLocked => 'Photos can\'t be changed after posting.';
+
+  @override
+  String get communityPublish => 'Post';
+
+  @override
+  String get communityPosted => 'Your post is live.';
+
+  @override
+  String get communityPostUpdated => 'Post updated.';
+
+  @override
+  String get communityPostDeleted => 'Post deleted.';
+
+  @override
+  String get communityDeletePostQuestion => 'Delete this post?';
+
+  @override
+  String get communityDeletePostWarning =>
+      'Its comments and likes will be deleted too. This can\'t be undone.';
+
+  @override
+  String get communityPostNotFound => 'This post was deleted.';
+
+  @override
+  String get communityLike => 'Like';
+
+  @override
+  String get communityUnlike => 'Unlike';
+
+  @override
+  String get communityMoreActions => 'More actions';
+
+  @override
+  String get communityCommentsTitle => 'Comments';
+
+  @override
+  String get communityAnswersTitle => 'Answers';
+
+  @override
+  String get communityNoComments => 'No comments yet. Start the conversation!';
+
+  @override
+  String get communityNoAnswers => 'No answers yet. Help out!';
+
+  @override
+  String get communityWriteComment => 'Write a comment…';
+
+  @override
+  String get communityWriteAnswer => 'Write an answer…';
+
+  @override
+  String get communityReply => 'Reply';
+
+  @override
+  String communityReplyingTo(String name) {
+    return 'Replying to $name';
+  }
+
+  @override
+  String get communityCancelReply => 'Cancel reply';
+
+  @override
+  String get communitySend => 'Send';
+
+  @override
+  String get communityEditComment => 'Edit comment';
+
+  @override
+  String get communityDeleteCommentQuestion => 'Delete this comment?';
+
+  @override
+  String get communityDeleteCommentWarning =>
+      'Its replies will be deleted too. This can\'t be undone.';
+
+  @override
+  String get communityCommentDeleted => 'Comment deleted.';
+
+  @override
+  String get communityBestAnswer => 'Best answer';
+
+  @override
+  String get communityMarkBest => 'Mark as best answer';
+
+  @override
+  String get communityUnmarkBest => 'Remove best answer';
+
+  @override
+  String get communityNotAllowed => 'You can\'t do that.';
+
+  @override
+  String get communityInvalidReply =>
+      'You can only reply to a top-level comment.';
 }

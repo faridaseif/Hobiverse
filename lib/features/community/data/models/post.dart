@@ -5,6 +5,11 @@ import 'post_image.dart';
 /// A community post (a row of the posts table) with its photos and counts.
 /// Recommendations are discussion posts; finished projects are showcase posts.
 class Post {
+  /// The same limits as the posts table, and the most photos per post.
+  static const maxTitle = 200;
+  static const maxBody = 5000;
+  static const maxPhotos = 4;
+
   /// Creates a post.
   Post({
     required this.id,

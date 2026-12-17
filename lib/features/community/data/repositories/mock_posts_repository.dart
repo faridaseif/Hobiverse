@@ -250,10 +250,10 @@ class MockPostsRepository implements PostsRepository {
   // The same limits as the posts table.
   void _checkPostText(String? title, String body) {
     final cleanBody = body.trim();
-    if (cleanBody.isEmpty || cleanBody.length > 5000) {
+    if (cleanBody.isEmpty || cleanBody.length > Post.maxBody) {
       throw CommunityException(CommunityError.invalidText);
     }
-    if ((_clean(title) ?? '').length > 200) {
+    if ((_clean(title) ?? '').length > Post.maxTitle) {
       throw CommunityException(CommunityError.invalidText);
     }
   }
@@ -261,7 +261,7 @@ class MockPostsRepository implements PostsRepository {
   // The same limits as the comments table.
   void _checkCommentText(String body) {
     final clean = body.trim();
-    if (clean.isEmpty || clean.length > 2000) {
+    if (clean.isEmpty || clean.length > Comment.maxBody) {
       throw CommunityException(CommunityError.invalidText);
     }
   }
