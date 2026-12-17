@@ -71,8 +71,9 @@ class Event {
       venue: map['venue'] as String,
       lat: (map['lat'] as num?)?.toDouble(),
       lng: (map['lng'] as num?)?.toDouble(),
-      startsAt: DateTime.parse(map['starts_at'] as String),
-      endsAt: endsAt == null ? null : DateTime.parse(endsAt),
+      // Supabase sends UTC times; the screens show local time.
+      startsAt: DateTime.parse(map['starts_at'] as String).toLocal(),
+      endsAt: endsAt == null ? null : DateTime.parse(endsAt).toLocal(),
       capacity: map['capacity'] as int?,
       price: (map['price'] as num? ?? 0).toDouble(),
       createdAt: DateTime.parse(map['created_at'] as String),

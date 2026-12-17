@@ -1,6 +1,6 @@
 # M2 progress: community + events (+ QA lead)
 
-_Last updated: 2026-12-17 (Phase 6)_
+_Last updated: 2026-12-17 (Phase 7)_
 
 ## Status by phase
 | Phase | Scope | Status |
@@ -11,8 +11,8 @@ _Last updated: 2026-12-17 (Phase 6)_
 | 3 | Posts, images, showcase, likes, comments + replies, best answer, edit/delete | Done |
 | 4 | Follow/unfollow, counts, follower/following lists | Done |
 | 5 | Events: list, filters, details, create, RSVP/cancel, capacity | Done |
-| 6 | Reporting posts/comments (+ events/profiles if wanted) | Done, waiting for review |
-| 7 | Supabase implementations | Not started |
+| 6 | Reporting posts/comments (+ events/profiles if wanted) | Done |
+| 7 | Supabase implementations | Done, waiting for review |
 | 8 | Tests, QA docs, l10n/dark-mode/regression pass | Not started |
 
 ## Phase 0 findings
@@ -133,6 +133,17 @@ Only stubs: empty `Post`, `Comment`, `Event` models; empty `PostsRepository`, `F
 - 16 `communityReport*` strings in both `.arb` files.
 - Tests: `test/reports_test.dart` (9: round trip, one report per target, long details and signed out, report a post twice with validation and cancel, a comment, a member but not yourself, an event, the dialog on a small dark phone in en/ar). Post and event tests now find the right menu (app bar or a specific comment), because other people's content has a menu too.
 
+## Phase 7: completed
+- Real Supabase versions of all five M2 repositories: posts (with photos, likes, comments, replies, best answer through the `mark_best_answer` RPC), community, follows, events (with RSVPs) and reports. Each one gets the client from `supabaseProvider` and relies on row level security and the triggers; it never uses the service_role key.
+- Counts come from PostgREST embedded counts (`post_likes(count)`, `comments(count)`, `event_rsvps(count)`), plus one query for "liked by me" / "I'm going". No new columns, views or migrations.
+- Writes check the result: an update or delete that changes no row (row level security) becomes `notOwner`. Comments only update `body` (the column grant). Reports are inserted without asking for the row back (no read grant).
+- Database errors are mapped to the same `CommunityException` / `EventException` as the mock (`supabase_community_helpers.dart`, `SupabaseEventsRepository.eventError`): 42501 not owner, 23514 invalid text, 23503 not found, 23505 duplicate (ignored for likes, follows and RSVPs; "already reported" for reports), and the trigger messages for replies, best answers and "This event is full".
+- Photos go to the `post-images` bucket under `{user_id}/{post_id}/` (posts) and `{user_id}/events/` (events). A failed photo upload removes the half-made post; deleting a post or event also removes its files.
+- Event times are sent as UTC and shown in local time (`Event.fromMap` uses `toLocal()`).
+- Communities: the shared `hobbies` table (reference data, as M1 also reads it) and counts from `posts`. **Membership is not saved yet** (approved decision): joins are kept in memory for the session, and a community's members are the people who posted in it plus you if you joined. Saving it needs M4's approval to use `user_hobbies`.
+- `useMockCommunity` and `useMockEvents` are still `true`. Switching them to `false` also needs M4's real sign-in (`communityCurrentUserProvider` still follows M1's mock user) and `ProfileRepository` for names (`communityUserName` uses mock names).
+- Not tested against a live Supabase project (the local `.env` is a placeholder). `test/supabase_mapping_test.dart` (7 tests) checks row mapping, embedded counts, local event times, error mapping and search cleanup without a network.
+
 ## Testing results
 - Phase 1: `dart format` done. `flutter analyze`: 0 errors, 12 `unused_field` warnings (11 pre-existing + `supabase_community_repository.dart`, gone in Phase 7). `flutter test --no-pub`: 75/75 passed.
 - Phase 2: `dart format lib test` (0 changed). `flutter analyze --no-pub`: 0 errors, same 12 `unused_field` warnings. `flutter test --no-pub`: 85/85 passed.
@@ -140,9 +151,11 @@ Only stubs: empty `Post`, `Comment`, `Event` models; empty `PostsRepository`, `F
 - Phase 4: `dart format lib test` (0 changed). `flutter analyze --no-pub`: 0 errors, same 12 `unused_field` warnings. `flutter test --no-pub`: 103/103 passed.
 - Phase 5: `dart format lib test` (0 changed). `flutter analyze --no-pub`: 0 errors, same 12 `unused_field` warnings. `flutter test --no-pub`: 121/121 passed.
 - Phase 6: `dart format lib test` (0 changed). `flutter analyze --no-pub`: 0 errors, 13 `unused_field` warnings (the 12 before + the `supabase_reports_repository.dart` stub, gone in Phase 7). `flutter test --no-pub`: 130/130 passed. `flutter gen-l10n` also rewrites `pubspec.lock` with the older SDK; it was restored with `git checkout`.
+- Phase 7: `dart format lib test` (0 changed). `flutter analyze --no-pub`: 0 errors, 8 `unused_field` warnings, all in other members' stub repositories (M2 has none now). `flutter test --no-pub`: 137/137 passed.
 - Without `--no-pub`, the older SDK regenerates `pubspec.lock` + `app_localizations.dart`, and 6 marketplace Arabic/small-phone layout tests then fail. With the committed files they pass. Not caused by M2 code.
 
 ## Dependencies on other members
+- M4: approval to save community membership in `user_hobbies`, real sign-in for `communityCurrentUserProvider`, and names from `ProfileRepository`, before `useMockCommunity` / `useMockEvents` can be switched off.
 - M4: real auth (`currentUser`), `ProfileRepository.getProfile(id)` for names/avatars, maybe membership via `user_hobbies`. M4 can show follow counts and `FollowButton` on the profile screen through `FollowsRepository` / `followStatsProvider`.
 - M3: the feed can call `EventsRepository.getUpcoming({hobbyIds, governorateId})` through `eventsRepositoryProvider`.
 - M4: a venue map pin (lat/lng) once the location picker exists.
@@ -157,4 +170,4 @@ Only stubs: empty `Post`, `Comment`, `Event` models; empty `PostsRepository`, `F
 - Editing a post cannot add or remove photos yet (the schema allows it; left out to keep the form simple).
 
 ## Next phase
-Phase 7 (Supabase implementations of the community, posts, follows, events and reports repositories), after review.
+Phase 8 (tests, QA docs, l10n, dark mode and regression pass), after review. Before then, ideally: a check against a real Supabase project with two test accounts.

@@ -80,6 +80,14 @@ Why does the list change when you switch test user? `build()` calls `ref.watch(c
 - `showReportDialog` returns the message to show. The dialog pops with it, and the caller shows the SnackBar on its own `ScaffoldMessenger`.
 - A `PopupMenuButton<VoidCallback>` lets each item carry the function to run, so the menu can mix Edit, Delete and Report.
 
+## 6f. Supabase repositories (Phase 7)
+- Each Supabase repository implements the same contract as the mock, so screens and providers did not change. Switching is one flag (`useMockCommunity`, `useMockEvents`).
+- **Embedded counts**: `select('*, post_likes(count)')` returns `post_likes: [{count: 3}]`; `embeddedCount` reads the number.
+- **Row level security does not throw on update/delete**: it just changes 0 rows. So we add `.select()` and treat an empty result as "not yours".
+- **Error codes**: 42501 permission, 23514 check constraint, 23503 foreign key, 23505 unique key, P0001 a message from our own trigger (e.g. "This event is full").
+- **Times**: `timestamptz` comes back in UTC; `toLocal()` shows Cairo time. We send `toUtc().toIso8601String()`.
+- **Search**: characters like `,` and `(` have a meaning in a PostgREST `or` filter, so `cleanSearch` removes them first.
+
 ## 7. UI rules followed
 - Colors only from `AppColors`, sizes from `AppSpacing` / `AppRadius` / `AppSizes`.
 - Every string from `AppLocalizations` (`app_en.arb` + `app_ar.arb`), with Arabic plural forms (`=2`, `few`, `other`).
@@ -106,3 +114,7 @@ Why does the list change when you switch test user? `build()` calls `ref.watch(c
 
 16. *Can a user see the reports they sent?* No. The table only grants insert; the reporter-read policy exists, but without a select grant it is never used.
 17. *What stops someone spamming reports on one post?* The unique key on (reporter_id, target_type, target_id).
+
+18. *How does the app know you can't edit someone else's post with Supabase?* The update returns no rows (row level security), and the repository turns that into `notOwner`.
+19. *Why one extra query for "liked by me"?* The counts come with the posts, but whether *you* liked each one needs your user id; one `inFilter` query covers the whole list.
+20. *Why is membership not in the database yet?* It belongs in M4's `user_hobbies` table, and a feature never writes another feature's table without agreement.
