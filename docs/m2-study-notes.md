@@ -88,6 +88,13 @@ Why does the list change when you switch test user? `build()` calls `ref.watch(c
 - **Times**: `timestamptz` comes back in UTC; `toLocal()` shows Cairo time. We send `toUtc().toIso8601String()`.
 - **Search**: characters like `,` and `(` have a meaning in a PostgREST `or` filter, so `cleanSearch` removes them first.
 
+## 6g. QA and accessibility (Phase 8)
+- **Contrast ratio**: (lighter luminance + 0.05) / (darker luminance + 0.05). Text needs at least 4.5:1, icons and borders 3:1. Flutter gives the luminance with `Color.computeLuminance()`.
+- The same accent can pass in light mode and fail in dark mode, so `CommunityColors` checks `Theme.of(context).brightness`.
+- The regression test pumps every screen in 4 combinations (en/ar × light/dark) on a 320 px phone and checks `tester.takeException()` is null, which catches overflows.
+- Error states are tested with a fake repository that throws (a subclass of the mock that overrides one method).
+- `ProviderScope` cannot change its overrides between two `pumpWidget` calls, so each fake repository gets its own test.
+
 ## 7. UI rules followed
 - Colors only from `AppColors`, sizes from `AppSpacing` / `AppRadius` / `AppSizes`.
 - Every string from `AppLocalizations` (`app_en.arb` + `app_ar.arb`), with Arabic plural forms (`=2`, `few`, `other`).
@@ -118,3 +125,7 @@ Why does the list change when you switch test user? `build()` calls `ref.watch(c
 18. *How does the app know you can't edit someone else's post with Supabase?* The update returns no rows (row level security), and the repository turns that into `notOwner`.
 19. *Why one extra query for "liked by me"?* The counts come with the posts, but whether *you* liked each one needs your user id; one `inFilter` query covers the whole list.
 20. *Why is membership not in the database yet?* It belongs in M4's `user_hobbies` table, and a feature never writes another feature's table without agreement.
+
+21. *How do you know a screen works in Arabic?* A test pumps it with `locale: Locale('ar')` on a small phone and fails on any overflow; the manual plan checks that things mirror.
+22. *Why did "Best answer" change color in dark mode?* Sage on the dark card was 1.9:1, unreadable; sand is 5.3:1.
+23. *What is in the QA test plan?* How to test, which test file covers what, manual cases with expected results, a Supabase check for row level security with two accounts, and a bug log.

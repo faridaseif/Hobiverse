@@ -254,7 +254,7 @@
   "eventsAllEgypt": "كل مصر",
   "eventsNone": "مفيش فعاليات جاية بالفلاتر دي.",
   "eventsCreate": "اعمل فعالية",
-  "eventGoingCount": "{count} رايحين",
+  "eventGoingCount": "{count, plural, =1{واحد رايح} other{{count} رايحين}}",
   "eventSpotsLeft": "{count, plural, =1{فاضل مكان واحد} =2{فاضل مكانين} few{فاضل {count} أماكن} other{فاضل {count} مكان}}",
   "eventFull": "كامل العدد",
   "eventYouAreGoing": "انت رايح",

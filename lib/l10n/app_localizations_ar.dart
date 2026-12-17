@@ -891,7 +891,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String eventGoingCount(int count) {
-    return '$count رايحين';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count رايحين',
+      one: 'واحد رايح',
+    );
+    return '$_temp0';
   }
 
   @override

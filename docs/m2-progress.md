@@ -1,6 +1,6 @@
 # M2 progress: community + events (+ QA lead)
 
-_Last updated: 2026-12-17 (Phase 7)_
+_Last updated: 2026-12-17 (Phase 8)_
 
 ## Status by phase
 | Phase | Scope | Status |
@@ -12,8 +12,8 @@ _Last updated: 2026-12-17 (Phase 7)_
 | 4 | Follow/unfollow, counts, follower/following lists | Done |
 | 5 | Events: list, filters, details, create, RSVP/cancel, capacity | Done |
 | 6 | Reporting posts/comments (+ events/profiles if wanted) | Done |
-| 7 | Supabase implementations | Done, waiting for review |
-| 8 | Tests, QA docs, l10n/dark-mode/regression pass | Not started |
+| 7 | Supabase implementations | Done |
+| 8 | Tests, QA docs, l10n/dark-mode/regression pass | Done, waiting for review |
 
 ## Phase 0 findings
 
@@ -144,6 +144,14 @@ Only stubs: empty `Post`, `Comment`, `Event` models; empty `PostsRepository`, `F
 - `useMockCommunity` and `useMockEvents` are still `true`. Switching them to `false` also needs M4's real sign-in (`communityCurrentUserProvider` still follows M1's mock user) and `ProfileRepository` for names (`communityUserName` uses mock names).
 - Not tested against a live Supabase project (the local `.env` is a placeholder). `test/supabase_mapping_test.dart` (7 tests) checks row mapping, embedded counts, local event times, error mapping and search cleanup without a network.
 
+## Phase 8: completed
+- Audit of all M2 code: no hard-coded UI strings, colors or sizes, no left/right-only layout (only the dev mock data has literal sample text). English and Arabic have the same keys and placeholders.
+- Dark-mode contrast fixes (measured with the WCAG formula): sage text on dark cards was 1.9:1, red "Full" 1.3:1, the liked heart 2.7:1. New `CommunityColors` (positive, liked) picks sand in dark mode; "Full" uses the theme's error color; M2's "New post" and "Create event" buttons use terracottaDark (4.6:1).
+- Arabic: "1 going" now has a singular form ("واحد رايح").
+- `test/m2_regression_test.dart`: all 10 M2 screens in English and Arabic, light and dark, at 320 px wide; loading, deleted ("This post was deleted.", "This event was cancelled.") and error states with Try again; accent colors at least 4.5:1 on cards in both themes; en/ar strings and placeholders match.
+- `docs/m2-qa-test-plan.md`: how to test, the automated test map, 36 manual test cases, 8 Supabase checks for two accounts, the bug log, known issues for other members, and a "before you share" checklist.
+- Not done: the live Supabase check (section 4 of the QA plan), which needs a real project and M4's sign-in.
+
 ## Testing results
 - Phase 1: `dart format` done. `flutter analyze`: 0 errors, 12 `unused_field` warnings (11 pre-existing + `supabase_community_repository.dart`, gone in Phase 7). `flutter test --no-pub`: 75/75 passed.
 - Phase 2: `dart format lib test` (0 changed). `flutter analyze --no-pub`: 0 errors, same 12 `unused_field` warnings. `flutter test --no-pub`: 85/85 passed.
@@ -152,6 +160,7 @@ Only stubs: empty `Post`, `Comment`, `Event` models; empty `PostsRepository`, `F
 - Phase 5: `dart format lib test` (0 changed). `flutter analyze --no-pub`: 0 errors, same 12 `unused_field` warnings. `flutter test --no-pub`: 121/121 passed.
 - Phase 6: `dart format lib test` (0 changed). `flutter analyze --no-pub`: 0 errors, 13 `unused_field` warnings (the 12 before + the `supabase_reports_repository.dart` stub, gone in Phase 7). `flutter test --no-pub`: 130/130 passed. `flutter gen-l10n` also rewrites `pubspec.lock` with the older SDK; it was restored with `git checkout`.
 - Phase 7: `dart format lib test` (0 changed). `flutter analyze --no-pub`: 0 errors, 8 `unused_field` warnings, all in other members' stub repositories (M2 has none now). `flutter test --no-pub`: 137/137 passed.
+- Phase 8: `dart format lib test` (0 changed). `flutter analyze --no-pub`: 0 errors, the same 8 `unused_field` warnings in other members' stubs. `flutter test --no-pub`: 147/147 passed.
 - Without `--no-pub`, the older SDK regenerates `pubspec.lock` + `app_localizations.dart`, and 6 marketplace Arabic/small-phone layout tests then fail. With the committed files they pass. Not caused by M2 code.
 
 ## Dependencies on other members
@@ -165,9 +174,10 @@ Only stubs: empty `Post`, `Comment`, `Event` models; empty `PostsRepository`, `F
 - M1: reuse of `currentUserIdProvider`, `mockUserProvider`, `DevUserSwitcher`, `PhotoPicker`, hobby/governorate options (read-only, all through `community_session_provider.dart`).
 
 ## Known issues
+- M1 / M3: the Marketplace floating button uses white on terracotta (3.3:1); sage text on the cream page is 4.3:1. Reported in the QA plan, not changed (not M2's files).
 - Git SSL fetch failure (local machine config).
 - SDK version mismatch with teammates: test with `flutter test --no-pub` and restore `pubspec.lock` / `app_localizations.dart` before committing, or upgrade Flutter to the team's version.
 - Editing a post cannot add or remove photos yet (the schema allows it; left out to keep the form simple).
 
 ## Next phase
-Phase 8 (tests, QA docs, l10n, dark mode and regression pass), after review. Before then, ideally: a check against a real Supabase project with two test accounts.
+All M2 phases are done. Left: the live Supabase check with two test accounts (QA plan section 4) once M4's sign-in is ready, and M4's decision on `user_hobbies` for saving community membership.

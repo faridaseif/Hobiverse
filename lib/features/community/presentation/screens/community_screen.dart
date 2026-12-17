@@ -115,7 +115,7 @@ class CommunityScreen extends ConsumerWidget {
           builder: (tabContext) => SizedBox(
             height: AppSizes.smallFabHeight,
             child: FloatingActionButton.extended(
-              backgroundColor: AppColors.terracotta,
+              backgroundColor: AppColors.terracottaDark,
               foregroundColor: AppColors.white,
               shape: const StadiumBorder(),
               icon: const Icon(Icons.edit_outlined, size: AppSizes.smallIcon),

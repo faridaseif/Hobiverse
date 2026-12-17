@@ -1,12 +1,12 @@
 // Owner: M2.
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/models/comment.dart';
 import '../providers/community_session_provider.dart';
 import '../screens/community_member_screen.dart';
+import 'community_colors.dart';
 import 'community_sizes.dart';
 import 'person_avatar.dart';
 
@@ -54,7 +54,9 @@ class CommentTile extends StatelessWidget {
           color: theme.colorScheme.surfaceContainerLowest,
           borderRadius: BorderRadius.circular(AppRadius.md),
           border: Border.all(
-            color: comment.isBestAnswer ? AppColors.sage : Colors.transparent,
+            color: comment.isBestAnswer
+                ? CommunityColors.positive(context)
+                : Colors.transparent,
             width: AppSizes.borderWidth,
           ),
         ),
@@ -80,16 +82,16 @@ class CommentTile extends StatelessWidget {
                   if (comment.isBestAnswer)
                     Row(
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.verified,
-                          color: AppColors.sage,
+                          color: CommunityColors.positive(context),
                           size: AppSizes.smallIcon,
                         ),
                         const SizedBox(width: AppSpacing.xs),
                         Text(
                           l10n.communityBestAnswer,
-                          style: theme.textTheme.labelMedium!
-                              .copyWith(color: AppColors.sage),
+                          style: theme.textTheme.labelMedium!.copyWith(
+                              color: CommunityColors.positive(context)),
                         ),
                       ],
                     ),

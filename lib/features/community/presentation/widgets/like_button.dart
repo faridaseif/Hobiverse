@@ -1,11 +1,11 @@
 // Owner: M2.
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
+import 'community_colors.dart';
 
-/// A heart with the like count. Terracotta and filled when you liked it.
+/// A heart with the like count. Filled, in the accent color, when you liked it.
 class LikeButton extends StatelessWidget {
   /// Creates the button. [onPressed] null shows the count only.
   const LikeButton({
@@ -29,7 +29,7 @@ class LikeButton extends StatelessWidget {
         onPressed: onPressed,
         style: TextButton.styleFrom(
           foregroundColor: liked
-              ? AppColors.terracotta
+              ? CommunityColors.liked(context)
               : Theme.of(context).colorScheme.onSurface,
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
           visualDensity: VisualDensity.compact,

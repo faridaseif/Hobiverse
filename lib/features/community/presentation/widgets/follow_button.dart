@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
+import 'community_colors.dart';
 import '../providers/community_session_provider.dart';
 import '../providers/follow_providers.dart';
 import 'community_messages.dart';
@@ -70,8 +71,8 @@ class _FollowButtonState extends ConsumerState<FollowButton> {
       return OutlinedButton.icon(
         onPressed: onTap,
         style: OutlinedButton.styleFrom(
-          foregroundColor: AppColors.sage,
-          side: const BorderSide(color: AppColors.sage),
+          foregroundColor: CommunityColors.positive(context),
+          side: BorderSide(color: CommunityColors.positive(context)),
           shape: const StadiumBorder(),
         ),
         icon:

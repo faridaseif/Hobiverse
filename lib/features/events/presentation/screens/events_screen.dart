@@ -108,7 +108,7 @@ class EventsScreen extends ConsumerWidget {
       floatingActionButton: SizedBox(
         height: AppSizes.smallFabHeight,
         child: FloatingActionButton.extended(
-          backgroundColor: AppColors.terracotta,
+          backgroundColor: AppColors.terracottaDark,
           foregroundColor: AppColors.white,
           shape: const StadiumBorder(),
           icon: const Icon(Icons.add, size: AppSizes.smallIcon),
