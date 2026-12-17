@@ -747,4 +747,209 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get logIn => 'Log in';
+
+  @override
+  String get signUp => 'Create account';
+
+  @override
+  String get logOut => 'Log out';
+
+  @override
+  String get welcomeBack => 'Welcome back';
+
+  @override
+  String get joinHobiverse => 'Join Hobiverse';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get confirmPassword => 'Confirm password';
+
+  @override
+  String get fullName => 'Full name';
+
+  @override
+  String get username => 'Username';
+
+  @override
+  String get noAccountYet => 'New here? Create an account';
+
+  @override
+  String get haveAccount => 'Already have an account? Log in';
+
+  @override
+  String get enterValidEmail => 'Enter a valid email';
+
+  @override
+  String get passwordTooShort => 'Use at least 6 characters';
+
+  @override
+  String get passwordsDontMatch => 'The passwords don\'t match';
+
+  @override
+  String get enterYourName => 'Enter your name';
+
+  @override
+  String get usernameRule => '3–20 letters, numbers or _';
+
+  @override
+  String get confirmEmailSent =>
+      'Check your email to confirm your account, then log in.';
+
+  @override
+  String get testAccountsHint =>
+      'Test mode: log in as farida, salma, omar or youssef @hobiverse.test with password123';
+
+  @override
+  String get logOutQuestion => 'Log out of Hobiverse?';
+
+  @override
+  String get showPassword => 'Show password';
+
+  @override
+  String get hidePassword => 'Hide password';
+
+  @override
+  String get profileTitle => 'Profile';
+
+  @override
+  String get editProfile => 'Edit profile';
+
+  @override
+  String get bio => 'About you';
+
+  @override
+  String get bioTooLong => 'Keep it under 160 characters';
+
+  @override
+  String get changePhoto => 'Change photo';
+
+  @override
+  String get profileSaved => 'Profile saved';
+
+  @override
+  String get profileNotFound => 'We couldn\'t find your profile.';
+
+  @override
+  String get notSet => 'Not set';
+
+  @override
+  String get statListings => 'Listings';
+
+  @override
+  String get statRating => 'Rating';
+
+  @override
+  String statReviews(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reviews',
+      one: '1 review',
+      zero: 'No reviews yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get memberSince => 'Member since';
+
+  @override
+  String get useMyLocation => 'Use my location';
+
+  @override
+  String get locationOff => 'Turn on location on your phone, then try again.';
+
+  @override
+  String get locationDenied =>
+      'Allow Hobiverse to use your location in your phone settings.';
+
+  @override
+  String locationFound(String place) {
+    return 'Found you in $place';
+  }
+
+  @override
+  String get messagesTitle => 'Messages';
+
+  @override
+  String get noChatsYet =>
+      'No chats yet. Tap Message on a listing to start one.';
+
+  @override
+  String get sayHello => 'No messages yet. Say hello!';
+
+  @override
+  String get typeMessage => 'Write a message…';
+
+  @override
+  String get sendMessage => 'Send';
+
+  @override
+  String aboutListing(String title) {
+    return 'About: $title';
+  }
+
+  @override
+  String get hobiverseUser => 'Hobiverse user';
+
+  @override
+  String get noMessagesInChat => 'New chat';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get markAllRead => 'Mark all read';
+
+  @override
+  String get noNotifications => 'No notifications yet.';
+
+  @override
+  String get notificationDeleted => 'Notification deleted';
+
+  @override
+  String get openSoon => 'This opens once that part of the app is ready.';
+
+  @override
+  String notifMessage(String name) {
+    return '$name sent you a message';
+  }
+
+  @override
+  String notifOffer(String name) {
+    return 'Offer update from $name';
+  }
+
+  @override
+  String notifComment(String name) {
+    return '$name commented on your post';
+  }
+
+  @override
+  String notifLike(String name) {
+    return '$name liked your post';
+  }
+
+  @override
+  String notifFollow(String name) {
+    return '$name started following you';
+  }
+
+  @override
+  String notifRsvp(String name) {
+    return '$name is going to your event';
+  }
+
+  @override
+  String notifReview(String name) {
+    return '$name left you a review';
+  }
 }

@@ -10,9 +10,8 @@
 //     onTap: () => openMyListings(context),
 //   ),
 //
-// Do the same with openSavedListings (l10n.savedTitle), openMyOffers
-// (l10n.myOffers) and openMyPurchases (l10n.myPurchases). Then delete the three-dots menu marked
-// "DEV ONLY: move to profile" in marketplace_top_bar.dart.
+// Do the same with openSavedListings, openMyOffers and openMyPurchases.
+// (Done: M4 placed them in profile_screen.dart.)
 import 'package:material_ui/material_ui.dart';
 
 import 'my_listings_screen.dart';

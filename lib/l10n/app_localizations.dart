@@ -1432,6 +1432,354 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0{Full} =1{1 spot left} other{{count} spots left}}'**
   String eventSpotsLeft(int count);
+
+  /// No description provided for @logIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in'**
+  String get logIn;
+
+  /// No description provided for @signUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get signUp;
+
+  /// No description provided for @logOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out'**
+  String get logOut;
+
+  /// No description provided for @welcomeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get welcomeBack;
+
+  /// No description provided for @joinHobiverse.
+  ///
+  /// In en, this message translates to:
+  /// **'Join Hobiverse'**
+  String get joinHobiverse;
+
+  /// No description provided for @email.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get email;
+
+  /// No description provided for @password.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get password;
+
+  /// No description provided for @confirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get confirmPassword;
+
+  /// No description provided for @fullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get fullName;
+
+  /// No description provided for @username.
+  ///
+  /// In en, this message translates to:
+  /// **'Username'**
+  String get username;
+
+  /// No description provided for @noAccountYet.
+  ///
+  /// In en, this message translates to:
+  /// **'New here? Create an account'**
+  String get noAccountYet;
+
+  /// No description provided for @haveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? Log in'**
+  String get haveAccount;
+
+  /// No description provided for @enterValidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email'**
+  String get enterValidEmail;
+
+  /// No description provided for @passwordTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 6 characters'**
+  String get passwordTooShort;
+
+  /// No description provided for @passwordsDontMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The passwords don\'t match'**
+  String get passwordsDontMatch;
+
+  /// No description provided for @enterYourName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your name'**
+  String get enterYourName;
+
+  /// No description provided for @usernameRule.
+  ///
+  /// In en, this message translates to:
+  /// **'3–20 letters, numbers or _'**
+  String get usernameRule;
+
+  /// No description provided for @confirmEmailSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email to confirm your account, then log in.'**
+  String get confirmEmailSent;
+
+  /// No description provided for @testAccountsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Test mode: log in as farida, salma, omar or youssef @hobiverse.test with password123'**
+  String get testAccountsHint;
+
+  /// No description provided for @logOutQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out of Hobiverse?'**
+  String get logOutQuestion;
+
+  /// No description provided for @showPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get showPassword;
+
+  /// No description provided for @hidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get hidePassword;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profileTitle;
+
+  /// No description provided for @editProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get editProfile;
+
+  /// No description provided for @bio.
+  ///
+  /// In en, this message translates to:
+  /// **'About you'**
+  String get bio;
+
+  /// No description provided for @bioTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it under 160 characters'**
+  String get bioTooLong;
+
+  /// No description provided for @changePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Change photo'**
+  String get changePhoto;
+
+  /// No description provided for @profileSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile saved'**
+  String get profileSaved;
+
+  /// No description provided for @profileNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find your profile.'**
+  String get profileNotFound;
+
+  /// No description provided for @notSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get notSet;
+
+  /// No description provided for @statListings.
+  ///
+  /// In en, this message translates to:
+  /// **'Listings'**
+  String get statListings;
+
+  /// No description provided for @statRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get statRating;
+
+  /// No description provided for @statReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No reviews yet} =1{1 review} other{{count} reviews}}'**
+  String statReviews(int count);
+
+  /// No description provided for @memberSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Member since'**
+  String get memberSince;
+
+  /// No description provided for @useMyLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my location'**
+  String get useMyLocation;
+
+  /// No description provided for @locationOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on location on your phone, then try again.'**
+  String get locationOff;
+
+  /// No description provided for @locationDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow Hobiverse to use your location in your phone settings.'**
+  String get locationDenied;
+
+  /// No description provided for @locationFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Found you in {place}'**
+  String locationFound(String place);
+
+  /// No description provided for @messagesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get messagesTitle;
+
+  /// No description provided for @noChatsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No chats yet. Tap Message on a listing to start one.'**
+  String get noChatsYet;
+
+  /// No description provided for @sayHello.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet. Say hello!'**
+  String get sayHello;
+
+  /// No description provided for @typeMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a message…'**
+  String get typeMessage;
+
+  /// No description provided for @sendMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get sendMessage;
+
+  /// No description provided for @aboutListing.
+  ///
+  /// In en, this message translates to:
+  /// **'About: {title}'**
+  String aboutListing(String title);
+
+  /// No description provided for @hobiverseUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Hobiverse user'**
+  String get hobiverseUser;
+
+  /// No description provided for @noMessagesInChat.
+  ///
+  /// In en, this message translates to:
+  /// **'New chat'**
+  String get noMessagesInChat;
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationsTitle;
+
+  /// No description provided for @markAllRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all read'**
+  String get markAllRead;
+
+  /// No description provided for @noNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications yet.'**
+  String get noNotifications;
+
+  /// No description provided for @notificationDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification deleted'**
+  String get notificationDeleted;
+
+  /// No description provided for @openSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'This opens once that part of the app is ready.'**
+  String get openSoon;
+
+  /// No description provided for @notifMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} sent you a message'**
+  String notifMessage(String name);
+
+  /// No description provided for @notifOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer update from {name}'**
+  String notifOffer(String name);
+
+  /// No description provided for @notifComment.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} commented on your post'**
+  String notifComment(String name);
+
+  /// No description provided for @notifLike.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} liked your post'**
+  String notifLike(String name);
+
+  /// No description provided for @notifFollow.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} started following you'**
+  String notifFollow(String name);
+
+  /// No description provided for @notifRsvp.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is going to your event'**
+  String notifRsvp(String name);
+
+  /// No description provided for @notifReview.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} left you a review'**
+  String notifReview(String name);
 }
 
 class _AppLocalizationsDelegate

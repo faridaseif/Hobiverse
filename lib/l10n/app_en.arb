@@ -266,5 +266,113 @@
   "eventWorkshop": "Workshop",
   "eventMeetup": "Meetup",
   "eventSpotsLeft": "{count, plural, =0{Full} =1{1 spot left} other{{count} spots left}}",
-  "@eventSpotsLeft": {"placeholders": {"count": {"type": "int"}}}
+  "@eventSpotsLeft": {"placeholders": {"count": {"type": "int"}}},
+  "logIn": "Log in",
+  "signUp": "Create account",
+  "logOut": "Log out",
+  "welcomeBack": "Welcome back",
+  "joinHobiverse": "Join Hobiverse",
+  "email": "Email",
+  "password": "Password",
+  "confirmPassword": "Confirm password",
+  "fullName": "Full name",
+  "username": "Username",
+  "noAccountYet": "New here? Create an account",
+  "haveAccount": "Already have an account? Log in",
+  "enterValidEmail": "Enter a valid email",
+  "passwordTooShort": "Use at least 6 characters",
+  "passwordsDontMatch": "The passwords don't match",
+  "enterYourName": "Enter your name",
+  "usernameRule": "3–20 letters, numbers or _",
+  "confirmEmailSent": "Check your email to confirm your account, then log in.",
+  "testAccountsHint": "Test mode: log in as farida, salma, omar or youssef @hobiverse.test with password123",
+  "logOutQuestion": "Log out of Hobiverse?",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "profileTitle": "Profile",
+  "editProfile": "Edit profile",
+  "bio": "About you",
+  "bioTooLong": "Keep it under 160 characters",
+  "changePhoto": "Change photo",
+  "profileSaved": "Profile saved",
+  "profileNotFound": "We couldn't find your profile.",
+  "notSet": "Not set",
+  "statListings": "Listings",
+  "statRating": "Rating",
+  "statReviews": "{count, plural, =0{No reviews yet} =1{1 review} other{{count} reviews}}",
+  "@statReviews": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "memberSince": "Member since",
+  "useMyLocation": "Use my location",
+  "locationOff": "Turn on location on your phone, then try again.",
+  "locationDenied": "Allow Hobiverse to use your location in your phone settings.",
+  "locationFound": "Found you in {place}",
+  "@locationFound": {
+    "placeholders": {
+      "place": { "type": "String" }
+    }
+  },
+  "messagesTitle": "Messages",
+  "noChatsYet": "No chats yet. Tap Message on a listing to start one.",
+  "sayHello": "No messages yet. Say hello!",
+  "typeMessage": "Write a message…",
+  "sendMessage": "Send",
+  "aboutListing": "About: {title}",
+  "@aboutListing": {
+    "placeholders": {
+      "title": { "type": "String" }
+    }
+  },
+  "hobiverseUser": "Hobiverse user",
+  "noMessagesInChat": "New chat",
+  "notificationsTitle": "Notifications",
+  "markAllRead": "Mark all read",
+  "noNotifications": "No notifications yet.",
+  "notificationDeleted": "Notification deleted",
+  "openSoon": "This opens once that part of the app is ready.",
+  "notifMessage": "{name} sent you a message",
+  "@notifMessage": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "notifOffer": "Offer update from {name}",
+  "@notifOffer": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "notifComment": "{name} commented on your post",
+  "@notifComment": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "notifLike": "{name} liked your post",
+  "@notifLike": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "notifFollow": "{name} started following you",
+  "@notifFollow": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "notifRsvp": "{name} is going to your event",
+  "@notifRsvp": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "notifReview": "{name} left you a review",
+  "@notifReview": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  }
 }

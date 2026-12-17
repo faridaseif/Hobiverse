@@ -12,7 +12,6 @@ import '../providers/governorate_options_provider.dart';
 import '../providers/listings_provider.dart';
 import '../providers/marketplace_repository_provider.dart';
 import '../providers/nearby_listings_provider.dart';
-import '../screens/marketplace_profile_entry.dart';
 import 'dev_user_switcher.dart';
 import 'filter_sheet.dart';
 import 'governorate_sheet.dart';
@@ -37,21 +36,6 @@ class MarketplaceTopBar extends ConsumerWidget {
     } catch (_) {
       // The listings area shows the error.
     }
-  }
-
-  // DEV ONLY: move to profile
-  Widget _buildProfileMenu(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return PopupMenuButton<void Function(BuildContext)>(
-      icon: const Icon(Icons.more_vert),
-      onSelected: (open) => open(context),
-      itemBuilder: (_) => [
-        PopupMenuItem(value: openMyListings, child: Text(l10n.myListings)),
-        PopupMenuItem(value: openSavedListings, child: Text(l10n.savedTitle)),
-        PopupMenuItem(value: openMyOffers, child: Text(l10n.myOffers)),
-        PopupMenuItem(value: openMyPurchases, child: Text(l10n.myPurchases)),
-      ],
-    );
   }
 
   /// Draws the three rows.
@@ -96,7 +80,6 @@ class MarketplaceTopBar extends ConsumerWidget {
             ),
             // DEV ONLY: remove when login is ready
             if (useMockMarketplace) const DevUserSwitcher(),
-            _buildProfileMenu(context), // DEV ONLY: move to profile
           ],
         ),
         const SizedBox(height: AppSpacing.sm),

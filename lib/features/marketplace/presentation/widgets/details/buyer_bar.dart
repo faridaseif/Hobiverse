@@ -6,6 +6,7 @@ import '../../../../../core/constants/enums.dart';
 import '../../../../../core/theme/app_spacing.dart';
 import '../../../../../core/widgets/app_button.dart';
 import '../../../../../l10n/app_localizations.dart';
+import '../../../../chat/presentation/screens/chat_entry.dart';
 import '../../../data/models/listing.dart';
 import '../../providers/current_user_provider.dart';
 import '../../providers/offers_provider.dart';
@@ -22,12 +23,13 @@ class BuyerBar extends ConsumerWidget {
 
   final Listing listing;
 
-  // For arranging the meetup. M4's ChatRepository has no methods yet.
-  void _openChat(BuildContext context) {
-    // TODO(M1): call ChatRepository.openConversation(sellerId, listing.id).
-    showMessage(
-      ScaffoldMessenger.of(context),
-      AppLocalizations.of(context)!.chatSoon,
+  // For arranging the meetup: opens the chat with the seller about this item.
+  void _openChat(BuildContext context, WidgetRef ref) {
+    openChatWith(
+      context,
+      ref,
+      otherUserId: listing.sellerId,
+      listingId: listing.id,
     );
   }
 
@@ -83,7 +85,7 @@ class BuyerBar extends ConsumerWidget {
           flex: 2,
           child: OutlinedButton(
             style: outlinedPillStyle(),
-            onPressed: () => _openChat(context),
+            onPressed: () => _openChat(context, ref),
             child: Text(l10n.messageSeller),
           ),
         ),

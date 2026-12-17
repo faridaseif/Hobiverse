@@ -758,4 +758,212 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get logIn => 'سجّل دخول';
+
+  @override
+  String get signUp => 'اعمل حساب';
+
+  @override
+  String get logOut => 'سجّل خروج';
+
+  @override
+  String get welcomeBack => 'أهلاً بيك تاني';
+
+  @override
+  String get joinHobiverse => 'انضم لهوبيفيرس';
+
+  @override
+  String get email => 'الإيميل';
+
+  @override
+  String get password => 'كلمة السر';
+
+  @override
+  String get confirmPassword => 'أكّد كلمة السر';
+
+  @override
+  String get fullName => 'الاسم بالكامل';
+
+  @override
+  String get username => 'اسم المستخدم';
+
+  @override
+  String get noAccountYet => 'جديد هنا؟ اعمل حساب';
+
+  @override
+  String get haveAccount => 'عندك حساب؟ سجّل دخول';
+
+  @override
+  String get enterValidEmail => 'اكتب إيميل صحيح';
+
+  @override
+  String get passwordTooShort => 'استخدم 6 حروف على الأقل';
+
+  @override
+  String get passwordsDontMatch => 'كلمتين السر مش زي بعض';
+
+  @override
+  String get enterYourName => 'اكتب اسمك';
+
+  @override
+  String get usernameRule => 'من 3 لـ 20 حرف إنجليزي أو رقم أو _';
+
+  @override
+  String get confirmEmailSent =>
+      'شوف إيميلك عشان تأكد حسابك، وبعدين سجّل دخول.';
+
+  @override
+  String get testAccountsHint =>
+      'وضع التجربة: سجّل دخول بـ farida أو salma أو omar أو youssef ‎@hobiverse.test وكلمة السر password123';
+
+  @override
+  String get logOutQuestion => 'عايز تسجّل خروج من هوبيفيرس؟';
+
+  @override
+  String get showPassword => 'اظهر كلمة السر';
+
+  @override
+  String get hidePassword => 'اخفي كلمة السر';
+
+  @override
+  String get profileTitle => 'البروفايل';
+
+  @override
+  String get editProfile => 'عدّل البروفايل';
+
+  @override
+  String get bio => 'عنك';
+
+  @override
+  String get bioTooLong => 'خليها أقل من 160 حرف';
+
+  @override
+  String get changePhoto => 'غيّر الصورة';
+
+  @override
+  String get profileSaved => 'البروفايل اتحفظ';
+
+  @override
+  String get profileNotFound => 'مش لاقيين البروفايل بتاعك.';
+
+  @override
+  String get notSet => 'مش محدد';
+
+  @override
+  String get statListings => 'الإعلانات';
+
+  @override
+  String get statRating => 'التقييم';
+
+  @override
+  String statReviews(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تقييم',
+      many: '$count تقييم',
+      few: '$count تقييمات',
+      two: 'تقييمين',
+      one: 'تقييم واحد',
+      zero: 'لسه مفيش تقييمات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get memberSince => 'عضو من';
+
+  @override
+  String get useMyLocation => 'استخدم موقعي';
+
+  @override
+  String get locationOff => 'شغّل الموقع على موبايلك وجرّب تاني.';
+
+  @override
+  String get locationDenied =>
+      'اسمح لهوبيفيرس باستخدام موقعك من إعدادات الموبايل.';
+
+  @override
+  String locationFound(String place) {
+    return 'لقيناك في $place';
+  }
+
+  @override
+  String get messagesTitle => 'الرسايل';
+
+  @override
+  String get noChatsYet =>
+      'مفيش محادثات لسه. دوس على رسالة في أي إعلان عشان تبدأ.';
+
+  @override
+  String get sayHello => 'مفيش رسايل لسه. قول أهلاً!';
+
+  @override
+  String get typeMessage => 'اكتب رسالة…';
+
+  @override
+  String get sendMessage => 'ابعت';
+
+  @override
+  String aboutListing(String title) {
+    return 'بخصوص: $title';
+  }
+
+  @override
+  String get hobiverseUser => 'مستخدم هوبيفيرس';
+
+  @override
+  String get noMessagesInChat => 'محادثة جديدة';
+
+  @override
+  String get notificationsTitle => 'الإشعارات';
+
+  @override
+  String get markAllRead => 'علّم الكل كمقروء';
+
+  @override
+  String get noNotifications => 'مفيش إشعارات لسه.';
+
+  @override
+  String get notificationDeleted => 'الإشعار اتمسح';
+
+  @override
+  String get openSoon => 'الجزء ده هيفتح أول ما يخلص.';
+
+  @override
+  String notifMessage(String name) {
+    return '$name بعتلك رسالة';
+  }
+
+  @override
+  String notifOffer(String name) {
+    return 'تحديث على عرض من $name';
+  }
+
+  @override
+  String notifComment(String name) {
+    return '$name علّق على البوست بتاعك';
+  }
+
+  @override
+  String notifLike(String name) {
+    return '$name عمل لايك على البوست بتاعك';
+  }
+
+  @override
+  String notifFollow(String name) {
+    return '$name بدأ يتابعك';
+  }
+
+  @override
+  String notifRsvp(String name) {
+    return '$name هيحضر الإيفنت بتاعك';
+  }
+
+  @override
+  String notifReview(String name) {
+    return '$name كتبلك تقييم';
+  }
 }
