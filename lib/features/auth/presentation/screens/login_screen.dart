@@ -2,7 +2,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/config/app_mode.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/theme_toggle_button.dart';
@@ -104,15 +103,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       ),
                       child: Text(l10n.noAccountYet),
                     ),
-                    if (useMockData) ...[
-                      const SizedBox(height: AppSpacing.md),
-                      Card(
-                        child: Padding(
-                          padding: const EdgeInsets.all(AppSpacing.md),
-                          child: Text(l10n.testAccountsHint),
-                        ),
-                      ),
-                    ],
                   ],
                 ),
               ),

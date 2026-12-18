@@ -623,18 +623,6 @@ abstract class AppLocalizations {
   /// **'Your reviews'**
   String get yourReviews;
 
-  /// No description provided for @testAs.
-  ///
-  /// In en, this message translates to:
-  /// **'Test as'**
-  String get testAs;
-
-  /// No description provided for @nowTestingAs.
-  ///
-  /// In en, this message translates to:
-  /// **'Now testing as {name}'**
-  String nowTestingAs(String name);
-
   /// No description provided for @darkMode.
   ///
   /// In en, this message translates to:
@@ -1540,12 +1528,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check your email to confirm your account, then log in.'**
   String get confirmEmailSent;
-
-  /// No description provided for @testAccountsHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Test mode: log in as farida, salma, omar or youssef @hobiverse.test with password123'**
-  String get testAccountsHint;
 
   /// No description provided for @logOutQuestion.
   ///

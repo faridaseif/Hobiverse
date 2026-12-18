@@ -30,14 +30,15 @@ void main() {
   group('MockAuthRepository', () {
     test('logs in a test user with the right password', () async {
       final auth = MockAuthRepository(signedInAs: null);
-      await auth.signIn(email: 'Omar@hobiverse.test', password: 'password123');
-      expect(auth.currentUserId, 'user-omar');
+      await auth.signIn(
+          email: 'Farida@hobiverse.test', password: 'password123');
+      expect(auth.currentUserId, 'user-farida');
     });
 
     test('rejects a wrong password', () async {
       final auth = MockAuthRepository(signedInAs: null);
       expect(
-        () => auth.signIn(email: 'omar@hobiverse.test', password: 'nope123'),
+        () => auth.signIn(email: 'farida@hobiverse.test', password: 'nope123'),
         throwsException,
       );
       expect(auth.currentUserId, isNull);
@@ -75,7 +76,7 @@ void main() {
   testWidgets('a wrong password shows a message', (tester) async {
     await _openSignedOut(tester);
     await tester.enterText(
-        find.byType(TextFormField).at(0), 'omar@hobiverse.test');
+        find.byType(TextFormField).at(0), 'farida@hobiverse.test');
     await tester.enterText(find.byType(TextFormField).at(1), 'wrong12');
     await tester.tap(find.widgetWithText(ElevatedButton, 'Log in'));
     await tester.pumpAndSettle();
@@ -87,11 +88,11 @@ void main() {
       (tester) async {
     final container = await _openSignedOut(tester);
     await tester.enterText(
-        find.byType(TextFormField).at(0), 'omar@hobiverse.test');
+        find.byType(TextFormField).at(0), 'farida@hobiverse.test');
     await tester.enterText(find.byType(TextFormField).at(1), 'password123');
     await tester.tap(find.widgetWithText(ElevatedButton, 'Log in'));
     await tester.pumpAndSettle();
-    expect(container.read(authProvider), 'user-omar');
+    expect(container.read(authProvider), 'user-farida');
     expect(find.byType(NavigationBar), findsOneWidget);
 
     await tester.tap(find.text('Profile').last);

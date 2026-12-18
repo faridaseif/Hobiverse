@@ -3,8 +3,8 @@ import 'dart:async';
 
 import 'auth_repository.dart';
 
-/// Fake sign-in for mock mode. The four test users can log in with
-/// "name@hobiverse.test" (farida, salma, omar or youssef) and "password123".
+/// Fake sign-in for mock mode. The one sample account is
+/// "farida@hobiverse.test" with the password "password123"; new sign-ups work too.
 class MockAuthRepository implements AuthRepository {
   /// Starts signed in as Farida, so the app opens like before.
   MockAuthRepository({String? signedInAs = 'user-farida'})
@@ -13,12 +13,9 @@ class MockAuthRepository implements AuthRepository {
   // Email -> user id. The ids match the marketplace's sample data.
   final Map<String, String> _accounts = {
     'farida@hobiverse.test': 'user-farida',
-    'salma@hobiverse.test': 'user-salma',
-    'omar@hobiverse.test': 'user-omar',
-    'youssef@hobiverse.test': 'user-youssef',
   };
 
-  /// Every test account uses this password.
+  /// The sample account's password.
   static const testPassword = 'password123';
 
   String? _currentId;
@@ -64,6 +61,6 @@ class MockAuthRepository implements AuthRepository {
   @override
   Future<void> signOut() async => _setUser(null);
 
-  /// DEV ONLY: acts as another test user (the "Test as" switcher).
+  /// FOR TESTS ONLY: acts as another sample user.
   void testAs(String userId) => _setUser(userId);
 }

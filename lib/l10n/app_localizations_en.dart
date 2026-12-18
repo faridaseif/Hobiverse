@@ -299,14 +299,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get yourReviews => 'Your reviews';
 
   @override
-  String get testAs => 'Test as';
-
-  @override
-  String nowTestingAs(String name) {
-    return 'Now testing as $name';
-  }
-
-  @override
   String get darkMode => 'Dark mode';
 
   @override
@@ -802,10 +794,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get confirmEmailSent =>
       'Check your email to confirm your account, then log in.';
-
-  @override
-  String get testAccountsHint =>
-      'Test mode: log in as farida, salma, omar or youssef @hobiverse.test with password123';
 
   @override
   String get logOutQuestion => 'Log out of Hobiverse?';

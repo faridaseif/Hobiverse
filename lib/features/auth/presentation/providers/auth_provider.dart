@@ -60,7 +60,8 @@ class AuthNotifier extends Notifier<String?> {
     state = null;
   }
 
-  /// DEV ONLY: acts as another test user. Does nothing outside mock mode.
+  /// FOR TESTS ONLY: acts as another sample user. Does nothing outside mock
+  /// mode and has no button in the app.
   void testAs(String userId) {
     final repository = ref.read(authRepositoryProvider);
     if (repository is MockAuthRepository) {

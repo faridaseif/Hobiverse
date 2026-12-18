@@ -6,7 +6,7 @@ import 'marketplace_repository_provider.dart';
 
 /// The signed-in user's id, or '' when nobody is signed in.
 final currentUserIdProvider = Provider<String>((ref) {
-  ref.watch(authProvider); // update when someone signs in, out or "Test as"
+  ref.watch(authProvider); // update when someone signs in or out
   try {
     return ref.watch(marketplaceRepositoryProvider).currentUserId;
   } catch (_) {
