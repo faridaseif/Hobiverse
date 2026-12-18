@@ -10,9 +10,7 @@ import '../../../../core/widgets/theme_toggle_button.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../providers/governorate_options_provider.dart';
 import '../providers/listings_provider.dart';
-import '../providers/marketplace_repository_provider.dart';
 import '../providers/nearby_listings_provider.dart';
-import 'dev_user_switcher.dart';
 import 'filter_sheet.dart';
 import 'governorate_sheet.dart';
 
@@ -79,7 +77,6 @@ class MarketplaceTopBar extends ConsumerWidget {
               onPressed: () => showFilterSheet(context),
             ),
             // DEV ONLY: remove when login is ready
-            if (useMockMarketplace) const DevUserSwitcher(),
           ],
         ),
         const SizedBox(height: AppSpacing.sm),

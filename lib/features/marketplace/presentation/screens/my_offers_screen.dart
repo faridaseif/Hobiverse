@@ -9,9 +9,7 @@ import '../../../../core/widgets/loading_state.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/models/offer.dart';
 import '../providers/current_user_provider.dart';
-import '../providers/marketplace_repository_provider.dart';
 import '../providers/offers_provider.dart';
-import '../widgets/dev_user_switcher.dart';
 import '../widgets/offers/offer_card.dart';
 
 /// Your buy, swap and free offers, in Received and Sent tabs.
@@ -30,7 +28,6 @@ class MyOffersScreen extends ConsumerWidget {
         appBar: AppBar(
           title: Text(l10n.myOffers),
           // DEV ONLY: remove when login is ready
-          actions: const [if (useMockMarketplace) DevUserSwitcher()],
           bottom: TabBar(
             tabs: [Tab(text: l10n.received), Tab(text: l10n.sent)],
           ),

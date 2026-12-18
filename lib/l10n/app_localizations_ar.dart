@@ -302,14 +302,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get yourReviews => 'تقييماتك';
 
   @override
-  String get testAs => 'جرّب كـ';
-
-  @override
-  String nowTestingAs(String name) {
-    return 'بتجرّب دلوقتي كـ $name';
-  }
-
-  @override
   String get darkMode => 'الوضع الغامق';
 
   @override
@@ -813,10 +805,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get confirmEmailSent =>
       'شوف إيميلك عشان تأكد حسابك، وبعدين سجّل دخول.';
-
-  @override
-  String get testAccountsHint =>
-      'وضع التجربة: سجّل دخول بـ farida أو salma أو omar أو youssef ‎@hobiverse.test وكلمة السر password123';
 
   @override
   String get logOutQuestion => 'عايز تسجّل خروج من هوبيفيرس؟';
