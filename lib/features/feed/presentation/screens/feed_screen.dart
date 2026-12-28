@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/router/routes.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../community/presentation/screens/community_screen.dart';
@@ -16,11 +15,13 @@ import '../../../onboarding/presentation/providers/my_hobbies_provider.dart';
 import '../../../onboarding/presentation/screens/onboarding_screen.dart';
 import '../providers/feed_providers.dart';
 import '../widgets/community_row.dart';
-import '../widgets/community_sections.dart';
 import '../widgets/discover_shortcuts.dart';
+import '../widgets/events_section.dart';
 import '../widgets/feed_top_bar.dart';
 import '../widgets/listing_row.dart';
 import '../widgets/pick_hobbies_card.dart';
+import '../widgets/posts_section.dart';
+import '../widgets/section_state.dart';
 
 /// The home feed: things picked for your hobbies. Everything scrolls together.
 class FeedScreen extends ConsumerWidget {
@@ -49,12 +50,12 @@ class FeedScreen extends ConsumerWidget {
     );
   }
 
-  // Your hobbies, in the order of the full list.
-  List<Hobby> _myHobbies(WidgetRef ref) {
+  // The hobbies you picked, or with [picked] false the ones you didn't.
+  List<Hobby> _hobbies(WidgetRef ref, {required bool picked}) {
     final mine = ref.watch(myHobbiesProvider).value ?? [];
     return [
       for (final hobby in ref.watch(hobbiesProvider).value ?? <Hobby>[])
-        if (mine.contains(hobby.id)) hobby,
+        if (mine.contains(hobby.id) == picked) hobby,
     ];
   }
 
@@ -73,7 +74,10 @@ class FeedScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final myHobbies = ref.watch(myHobbiesProvider);
     final hasNoHobbies = myHobbies.hasValue && myHobbies.value!.isEmpty;
-    final communities = _myHobbies(ref);
+    final communities = _hobbies(ref, picked: true);
+    final discover = DiscoverShortcuts(
+      suggestions: _hobbies(ref, picked: false),
+    );
     const gap = SizedBox(height: AppSpacing.lg);
 
     return Scaffold(
@@ -92,13 +96,29 @@ class FeedScreen extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    FeedTopBar(onEditHobbies: () => _editHobbies(context)),
-                    const SizedBox(height: AppSpacing.md),
+                    const FeedTopBar(),
+                    gap,
                     if (hasNoHobbies) ...[
                       PickHobbiesCard(onPick: () => _editHobbies(context)),
-                      const SizedBox(height: AppSpacing.md),
+                      gap,
+                      discover,
+                      gap,
                     ],
-                    const DiscoverShortcuts(),
+                    if (communities.isNotEmpty) ...[
+                      CommunityRow(
+                        title: l10n.feedCommunities,
+                        hobbies: communities,
+                        onEdit: () => _editHobbies(context),
+                        onOpen: (hobby) => openAboveTabs(
+                          context,
+                          CommunityScreen(hobbyId: hobby.id),
+                        ),
+                      ),
+                      gap,
+                    ],
+                    const EventsSection(),
+                    gap,
+                    const PostsSection.first(2),
                     gap,
                     ListingRow(
                       title: l10n.feedForYou,
@@ -106,36 +126,20 @@ class FeedScreen extends ConsumerWidget {
                       emptyMessage: l10n.feedNoListings,
                       heroGroup: 'feed-for-you',
                       trailing: TextButton(
-                        style: TextButton.styleFrom(
-                          foregroundColor: AppColors.terracotta,
-                        ),
                         onPressed: () => context.go(Routes.marketplace),
                         child: Text(l10n.seeAll),
                       ),
                     ),
-                    if (communities.isNotEmpty) ...[
-                      gap,
-                      CommunityRow(
-                        hobbies: communities,
-                        onOpen: (hobby) =>
-                            Navigator.of(context, rootNavigator: true).push(
-                          MaterialPageRoute(
-                            builder: (_) => CommunityScreen(hobbyId: hobby.id),
-                          ),
-                        ),
-                      ),
-                    ],
                     gap,
-                    const EventsSection(),
+                    const PostsSection.rest(2),
                     gap,
+                    if (!hasNoHobbies) ...[discover, gap],
                     ListingRow(
                       title: l10n.nearbyIn(_placeName(context, ref)),
                       listings: ref.watch(nearbyFeedListingsProvider),
                       emptyMessage: l10n.nothingNearby,
                       heroGroup: 'feed-nearby',
                     ),
-                    gap,
-                    const PostsSection(),
                   ],
                 ),
               ),

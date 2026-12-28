@@ -1,7 +1,8 @@
 import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// App typography. Cairo supports both English and Arabic.
+/// App typography: chunky Baloo Bhaijaan 2 for headings, Cairo for the rest.
+/// Both support English and Arabic.
 abstract class AppTextStyles {
   /// Returns the text theme with bold headings, all drawn in [textColor].
   static TextTheme textTheme(Color textColor) {
@@ -22,8 +23,18 @@ abstract class AppTextStyles {
     );
 
     // Switch every style to Cairo and set the text color.
-    return GoogleFonts.cairoTextTheme(
-      headings,
-    ).apply(bodyColor: textColor, displayColor: textColor);
+    final cairo = GoogleFonts.cairoTextTheme(headings);
+    final baloo = GoogleFonts.balooBhaijaan2TextTheme(headings);
+    return cairo
+        .copyWith(
+          displayLarge: baloo.displayLarge,
+          displayMedium: baloo.displayMedium,
+          displaySmall: baloo.displaySmall!.copyWith(height: 1.1),
+          headlineLarge: baloo.headlineLarge!.copyWith(height: 1.1),
+          headlineMedium: baloo.headlineMedium!.copyWith(height: 1.15),
+          headlineSmall: baloo.headlineSmall!.copyWith(height: 1.2),
+          titleLarge: baloo.titleLarge!.copyWith(height: 1.2),
+        )
+        .apply(bodyColor: textColor, displayColor: textColor);
   }
 }

@@ -443,5 +443,15 @@
   "navMarketplace": "السوق",
   "navCommunities": "المجتمعات",
   "navMessages": "الرسايل",
-  "navProfile": "البروفايل"
+  "navProfile": "البروفايل",
+  "feedMorning": "صباح الخير يا {name}",
+  "feedAfternoon": "مساء الخير يا {name}",
+  "feedEvening": "مساء النور يا {name}",
+  "feedClubs": "{count, plural, =1{مجتمع واحد} =2{مجتمعين} few{{count} مجتمعات} other{{count} مجتمع}}",
+  "feedEventsSoon": "{count, plural, =0{مفيش فعاليات الأسبوع ده} =1{فعالية واحدة الأسبوع ده} =2{فعاليتين الأسبوع ده} few{{count} فعاليات الأسبوع ده} other{{count} فعالية الأسبوع ده}}",
+  "feedAnswers": "{count, plural, =0{كن أول واحد يجاوب} =1{إجابة واحدة} =2{إجابتين} few{{count} إجابات} other{{count} إجابة}}",
+  "feedTryNew": "جرّب حاجة جديدة",
+  "feedNextUp": "الجاي قريب",
+  "like": "إعجاب",
+  "unlike": "إلغاء الإعجاب"
 }

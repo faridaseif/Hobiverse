@@ -752,5 +752,57 @@
   "navMarketplace": "Marketplace",
   "navCommunities": "Communities",
   "navMessages": "Messages",
-  "navProfile": "Profile"
+  "navProfile": "Profile",
+  "feedMorning": "Good morning, {name}",
+  "@feedMorning": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "feedAfternoon": "Good afternoon, {name}",
+  "@feedAfternoon": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "feedEvening": "Good evening, {name}",
+  "@feedEvening": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "feedClubs": "{count, plural, =1{1 community} other{{count} communities}}",
+  "@feedClubs": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "feedEventsSoon": "{count, plural, =0{no events this week} =1{1 event this week} other{{count} events this week}}",
+  "@feedEventsSoon": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "feedAnswers": "{count, plural, =0{Be the first to answer} =1{1 answer} other{{count} answers}}",
+  "@feedAnswers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "feedTryNew": "Try something new",
+  "feedNextUp": "Next up",
+  "like": "Like",
+  "unlike": "Unlike"
 }

@@ -1516,4 +1516,66 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get navProfile => 'Profile';
+
+  @override
+  String feedMorning(String name) {
+    return 'Good morning, $name';
+  }
+
+  @override
+  String feedAfternoon(String name) {
+    return 'Good afternoon, $name';
+  }
+
+  @override
+  String feedEvening(String name) {
+    return 'Good evening, $name';
+  }
+
+  @override
+  String feedClubs(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count communities',
+      one: '1 community',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String feedEventsSoon(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count events this week',
+      one: '1 event this week',
+      zero: 'no events this week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String feedAnswers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count answers',
+      one: '1 answer',
+      zero: 'Be the first to answer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get feedTryNew => 'Try something new';
+
+  @override
+  String get feedNextUp => 'Next up';
+
+  @override
+  String get like => 'Like';
+
+  @override
+  String get unlike => 'Unlike';
 }

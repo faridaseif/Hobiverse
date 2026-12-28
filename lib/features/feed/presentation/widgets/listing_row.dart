@@ -41,9 +41,10 @@ class ListingRow extends StatelessWidget {
       height: AppSizes.listingCardHeight,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
+        clipBehavior: Clip.none,
         itemCount: items.length,
         itemBuilder: (context, index) => Padding(
-          padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
+          padding: const EdgeInsetsDirectional.only(end: AppSpacing.md),
           child: SizedBox(
             width: AppSizes.listingCardWidth,
             child: MarketplaceCard(
@@ -65,7 +66,7 @@ class ListingRow extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SectionHeader(title: title, trailing: trailing),
-        const SizedBox(height: AppSpacing.sm),
+        const SizedBox(height: AppSpacing.md),
         _buildContent(l10n),
       ],
     );

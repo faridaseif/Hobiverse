@@ -1542,4 +1542,72 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get navProfile => 'البروفايل';
+
+  @override
+  String feedMorning(String name) {
+    return 'صباح الخير يا $name';
+  }
+
+  @override
+  String feedAfternoon(String name) {
+    return 'مساء الخير يا $name';
+  }
+
+  @override
+  String feedEvening(String name) {
+    return 'مساء النور يا $name';
+  }
+
+  @override
+  String feedClubs(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مجتمع',
+      few: '$count مجتمعات',
+      two: 'مجتمعين',
+      one: 'مجتمع واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String feedEventsSoon(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count فعالية الأسبوع ده',
+      few: '$count فعاليات الأسبوع ده',
+      two: 'فعاليتين الأسبوع ده',
+      one: 'فعالية واحدة الأسبوع ده',
+      zero: 'مفيش فعاليات الأسبوع ده',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String feedAnswers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count إجابة',
+      few: '$count إجابات',
+      two: 'إجابتين',
+      one: 'إجابة واحدة',
+      zero: 'كن أول واحد يجاوب',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get feedTryNew => 'جرّب حاجة جديدة';
+
+  @override
+  String get feedNextUp => 'الجاي قريب';
+
+  @override
+  String get like => 'إعجاب';
+
+  @override
+  String get unlike => 'إلغاء الإعجاب';
 }

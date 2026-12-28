@@ -2761,6 +2761,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Profile'**
   String get navProfile;
+
+  /// No description provided for @feedMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning, {name}'**
+  String feedMorning(String name);
+
+  /// No description provided for @feedAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon, {name}'**
+  String feedAfternoon(String name);
+
+  /// No description provided for @feedEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening, {name}'**
+  String feedEvening(String name);
+
+  /// No description provided for @feedClubs.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 community} other{{count} communities}}'**
+  String feedClubs(int count);
+
+  /// No description provided for @feedEventsSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no events this week} =1{1 event this week} other{{count} events this week}}'**
+  String feedEventsSoon(int count);
+
+  /// No description provided for @feedAnswers.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Be the first to answer} =1{1 answer} other{{count} answers}}'**
+  String feedAnswers(int count);
+
+  /// No description provided for @feedTryNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Try something new'**
+  String get feedTryNew;
+
+  /// No description provided for @feedNextUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Next up'**
+  String get feedNextUp;
+
+  /// No description provided for @like.
+  ///
+  /// In en, this message translates to:
+  /// **'Like'**
+  String get like;
+
+  /// No description provided for @unlike.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlike'**
+  String get unlike;
 }
 
 class _AppLocalizationsDelegate

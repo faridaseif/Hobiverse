@@ -15,8 +15,20 @@ abstract class AppColors {
   static const darkBrown = Color(0xFF443B33); // light text, dark background
   static const white = Color(0xFFFFFFFF); // light cards
 
-  // Not in the Figma palette: a lighter brown so cards stand out in dark mode.
-  static const lightBrown = Color(0xFF54493F);
+  // Not in the Figma palette: deeper browns, so photos and the club colors
+  // glow in dark mode.
+  static const night = Color(0xFF29231F); // dark background
+  static const lightBrown = Color(0xFF3B332C); // dark cards
+
+  // Club colors, one per hobby, all mixed to sit beside the three accents.
+  // Text on them is white or dark brown (see hobby_look.dart), 4.5:1 or more.
+  static const mustard = Color(0xFFDDA63A); // crochet
+  static const plum = Color(0xFF6E4657); // gaming
+  static const brick = Color(0xFFB0432B); // LEGO
+  static const teal = Color(0xFF3F6C6E); // music
+  static const denim = Color(0xFF4E5F73); // photography
+  static const olive = Color(0xFF6F6B3A); // crafts
+  static const apricot = Color(0xFFEDA067); // sports
 
   // Not in the Figma palette: red for error messages and borders.
   static const error = Color(0xFFB3261E);

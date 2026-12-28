@@ -35,7 +35,7 @@ abstract class AppTheme {
           onSecondary: AppColors.white,
           tertiary: AppColors.sand,
           onTertiary: AppColors.darkBrown,
-          surface: AppColors.darkBrown,
+          surface: AppColors.night,
           onSurface: AppColors.cream,
           onSurfaceVariant: AppColors.cream,
           surfaceContainerLowest: AppColors.lightBrown, // cards and fields
@@ -128,15 +128,15 @@ abstract class AppTheme {
         focusedErrorBorder: fieldBorder(colors.error),
       ),
 
-      // Bottom bar: the selected icon and label are terracotta.
+      // Bottom bar: the selected icon is white on a terracotta pill.
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: cardColor,
         elevation: 0,
-        indicatorColor: colors.primary.withValues(alpha: 0.15),
+        indicatorColor: AppColors.terracottaDark,
         iconTheme: WidgetStateProperty.resolveWith(
           (states) => IconThemeData(
             color: states.contains(WidgetState.selected)
-                ? colors.primary
+                ? AppColors.white
                 : colors.onSurface,
           ),
         ),

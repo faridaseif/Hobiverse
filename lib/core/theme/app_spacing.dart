@@ -48,4 +48,18 @@ abstract class AppSizes {
   static const fabClearance = 88.0; // space under the last card
   static const cardElevation = 2.0;
   static const borderWidth = 2.0;
+
+  // The hobby club shapes.
+  static const patch = 72.0; // a club patch in a row
+  static const patchSmall = 44.0; // a patch stuck on a photo
+  static const patchTile = 84.0; // the patch with its name
+  static const patchRowHeight = 104.0;
+  static const notch = 9.0; // the bites in a ticket
+  static const ticketStub = 76.0; // the date end of a ticket
+  static const ticketWidth = 292.0; // in a horizontal row
+  static const ticketHeight = 128.0;
+  static const ticketPhoto = 168.0; // on the big ticket
+  static const likePillHeight = 36.0;
+  static const spine = 14.0; // the stitched edge of a note
+  static const showcaseRatio = 1.15; // photo width divided by height
 }

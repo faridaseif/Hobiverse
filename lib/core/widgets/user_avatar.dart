@@ -4,7 +4,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import 'hobby_image.dart';
 
-/// A round profile photo, or the first letter of the name on sand.
+/// A round profile photo, or the first letter of the name on a club color.
 class UserAvatar extends StatelessWidget {
   /// Creates the avatar. [imageUrl] is a URL or asset path, or null.
   const UserAvatar({
@@ -18,6 +18,23 @@ class UserAvatar extends StatelessWidget {
   final String? imageUrl;
   final double radius;
 
+  // The same person always gets the same color.
+  Color _color() {
+    const colors = [
+      AppColors.sand,
+      AppColors.mustard,
+      AppColors.apricot,
+      AppColors.sage,
+      AppColors.teal,
+      AppColors.plum,
+    ];
+    var sum = 0;
+    for (final unit in name.codeUnits) {
+      sum += unit;
+    }
+    return colors[sum % colors.length];
+  }
+
   /// Draws the photo, or the initial when there is none.
   @override
   Widget build(BuildContext context) {
@@ -30,16 +47,20 @@ class UserAvatar extends StatelessWidget {
         ),
       );
     }
+    final color = _color();
+    final isDark =
+        ThemeData.estimateBrightnessForColor(color) == Brightness.dark;
+    final ink = isDark ? AppColors.white : AppColors.darkBrown;
     return CircleAvatar(
       radius: radius,
-      backgroundColor: AppColors.sand,
-      foregroundColor: AppColors.darkBrown,
+      backgroundColor: color,
+      foregroundColor: ink,
       child: Text(
         name.isEmpty ? '' : name.substring(0, 1).toUpperCase(),
-        style: Theme.of(context)
-            .textTheme
-            .titleSmall!
-            .copyWith(color: AppColors.darkBrown),
+        style: (radius > AppSizes.avatarRadius
+                ? Theme.of(context).textTheme.titleSmall!
+                : Theme.of(context).textTheme.labelSmall!)
+            .copyWith(color: ink),
       ),
     );
   }
