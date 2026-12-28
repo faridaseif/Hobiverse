@@ -805,5 +805,13 @@
   "feedNextUp": "Next up",
   "eventPreviewTitle": "Your event",
   "eventPreviewVenue": "Somewhere nice",
-  "dealDone": "Deal done"
+  "dealDone": "Deal done",
+  "showMore": "Show more",
+  "loadingMore": "Loading…",
+  "chatPhoto": "Photo",
+  "sendPhoto": "Send a photo",
+  "eventEdit": "Edit event",
+  "eventSaved": "Your changes are saved.",
+  "eventCapacityTooLow": "{count, plural, =1{1 person is already going} other{{count} people are already going}}",
+  "@eventCapacityTooLow": {"placeholders":{"count":{"type":"int"}}}
 }

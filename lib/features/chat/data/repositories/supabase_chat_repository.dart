@@ -3,6 +3,8 @@ import 'dart:async';
 
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../../core/constants/storage_buckets.dart';
+import '../../../../core/utils/photo_upload.dart';
 import '../models/conversation.dart';
 import '../models/message.dart';
 import 'chat_repository.dart';
@@ -53,7 +55,7 @@ class SupabaseChatRepository implements ChatRepository {
       // The latest message, for the preview line.
       final latest = await _client
           .from('messages')
-          .select('body, sender_id, created_at')
+          .select('body, image_path, sender_id, created_at')
           .eq('conversation_id', chat['id'] as String)
           .order('created_at', ascending: false)
           .limit(1)
@@ -70,6 +72,7 @@ class SupabaseChatRepository implements ChatRepository {
         myId: me,
         lastMessage: latest?['body'] as String?,
         isUnread: unread,
+        lastIsPhoto: latest != null && latest['body'] == null,
       ));
     }
     result.sort((a, b) {
@@ -106,6 +109,41 @@ class SupabaseChatRepository implements ChatRepository {
     } on PostgrestException catch (e) {
       throw Exception(e.message);
     }
+  }
+
+  @override
+  Future<Message> sendPhoto(String conversationId, String filePath) async {
+    final bucket = _client.storage.from(StorageBuckets.chatImages);
+    // The storage rules need {user}/{conversation}/ so both people can see it.
+    final name = DateTime.now().microsecondsSinceEpoch;
+    final path = await uploadPhoto(_client, StorageBuckets.chatImages,
+        '$_me/$conversationId/$name', filePath);
+    try {
+      final row = await _client
+          .from('messages')
+          .insert({
+            'conversation_id': conversationId,
+            'sender_id': _me,
+            'image_path': path,
+          })
+          .select()
+          .single();
+      return Message.fromMap(row);
+    } catch (_) {
+      // No message, so the photo must not stay behind.
+      try {
+        await bucket.remove([path]);
+      } catch (_) {}
+      rethrow;
+    }
+  }
+
+  @override
+  Future<String> getPhotoLink(String path) {
+    const oneDay = 24 * 60 * 60;
+    return _client.storage
+        .from(StorageBuckets.chatImages)
+        .createSignedUrl(path, oneDay);
   }
 
   @override

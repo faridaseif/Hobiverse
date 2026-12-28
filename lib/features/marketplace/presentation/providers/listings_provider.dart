@@ -29,22 +29,66 @@ class ListingsNotifier extends AsyncNotifier<List<Listing>> {
   int? governorateId;
   String searchText = '';
 
+  static const _pageSize = 20;
+  int _loaded = 0; // rows read so far, your own included
+  bool _hasMore = false;
+  int _search = 0; // goes up when the list starts again
+
+  /// True when the database may have older listings to show.
+  bool get hasMore => _hasMore;
+
   /// Loads the listings that match the current filters, except your own.
   @override
   Future<List<Listing>> build() async {
-    final me = ref.watch(currentUserIdProvider);
+    ref.watch(currentUserIdProvider);
+    ref.watch(marketplaceRepositoryProvider);
+    _loaded = 0;
+    _search++;
+    return _nextPage([]);
+  }
+
+  /// Adds the next page of older listings. Errors are thrown.
+  Future<void> loadMore() async {
+    final shown = state.value;
+    if (shown == null || !_hasMore || state.isLoading) return;
+    final longer = await _nextPage(shown);
+    // The filters may have changed while the page was loading.
+    if (ref.mounted && identical(state.value, shown)) {
+      state = AsyncData(longer);
+    }
+  }
+
+  // Reads pages after [shown] until one has something new to show.
+  Future<List<Listing>> _nextPage(List<Listing> shown) async {
+    final me = ref.read(currentUserIdProvider);
     final selectedHobby = hobbyId;
-    final all = await ref.watch(marketplaceRepositoryProvider).getListings(
-          hobbyIds: selectedHobby == null ? null : [selectedHobby],
-          maxPrice: maxPrice,
-          type: type,
-          governorateId: governorateId,
-          searchText: searchText,
-        );
-    return [
-      for (final item in all)
-        if (item.sellerId != me) item,
-    ];
+    final search = _search;
+    var loaded = _loaded;
+    var hasMore = false;
+    final result = [...shown];
+    do {
+      final page = await ref.read(marketplaceRepositoryProvider).getListings(
+            hobbyIds: selectedHobby == null ? null : [selectedHobby],
+            maxPrice: maxPrice,
+            type: type,
+            governorateId: governorateId,
+            searchText: searchText,
+            limit: _pageSize,
+            offset: loaded,
+          );
+      loaded += page.length;
+      hasMore = page.length == _pageSize;
+      for (final item in page) {
+        final isNew = result.every((other) => other.id != item.id);
+        if (item.sellerId != me && isNew) result.add(item);
+      }
+    } while (hasMore && result.length == shown.length);
+    // An older search that finishes late must not count.
+    if (search == _search) {
+      _loaded = loaded;
+      _hasMore = hasMore;
+    }
+    return result;
   }
 
   /// Replaces all filters. Anything left out is cleared.

@@ -18,6 +18,7 @@ import '../../data/models/event.dart';
 import '../providers/event_details_provider.dart';
 import '../widgets/event_details_ticket.dart';
 import '../widgets/event_text.dart';
+import 'create_event_screen.dart';
 
 /// One event: when, where, price, places, who is going, and the RSVP button.
 class EventDetailsScreen extends ConsumerStatefulWidget {
@@ -55,6 +56,25 @@ class _EventDetailsScreenState extends ConsumerState<EventDetailsScreen> {
       );
     } finally {
       if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  // Runs the picked menu action.
+  void _onMenu(String action, Event event) {
+    if (action == 'edit') {
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => CreateEventScreen(event: event)),
+      );
+    } else if (action == 'delete') {
+      _delete();
+    } else {
+      showReportDialog(
+        context,
+        targetType: ReportTarget.event,
+        targetId: event.id,
+        title: AppLocalizations.of(context)!.communityReportEvent,
+      );
     }
   }
 
@@ -121,18 +141,13 @@ class _EventDetailsScreenState extends ConsumerState<EventDetailsScreen> {
     return Scaffold(
       appBar: AppBar(
         actions: [
-          // The organizer can cancel the event; anyone else can report it.
+          // The organizer can change or cancel the event; others can report it.
           PopupMenuButton<String>(
             tooltip: l10n.communityMoreActions,
-            onSelected: (_) => isMine
-                ? _delete()
-                : showReportDialog(
-                    context,
-                    targetType: ReportTarget.event,
-                    targetId: event.id,
-                    title: l10n.communityReportEvent,
-                  ),
+            onSelected: (action) => _onMenu(action, event),
             itemBuilder: (_) => [
+              if (isMine)
+                PopupMenuItem(value: 'edit', child: Text(l10n.eventEdit)),
               PopupMenuItem(
                 value: isMine ? 'delete' : 'report',
                 child: Text(

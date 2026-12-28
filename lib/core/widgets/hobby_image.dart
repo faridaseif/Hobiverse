@@ -12,10 +12,17 @@ import 'pattern_box.dart';
 class HobbyImage extends StatelessWidget {
   /// Creates the image. [path] is an asset path, a URL, a file
   /// path or null.
-  const HobbyImage({super.key, required this.path, required this.hobbySlug});
+  /// [fit] is cover (fill the parent) unless the whole photo must show.
+  const HobbyImage({
+    super.key,
+    required this.path,
+    required this.hobbySlug,
+    this.fit = BoxFit.cover,
+  });
 
   final String? path;
   final String hobbySlug;
+  final BoxFit fit;
 
   /// Picks the right image widget, or the placeholder.
   @override
@@ -26,14 +33,14 @@ class HobbyImage extends StatelessWidget {
     if (source.startsWith('assets/')) {
       return Image.asset(
         source,
-        fit: BoxFit.cover,
+        fit: fit,
         errorBuilder: (context, error, stack) => placeholder,
       );
     }
     if (source.startsWith('http')) {
       return CachedNetworkImage(
         imageUrl: source,
-        fit: BoxFit.cover,
+        fit: fit,
         placeholder: (context, url) => placeholder,
         errorWidget: (context, url, error) => placeholder,
       );
@@ -44,7 +51,7 @@ class HobbyImage extends StatelessWidget {
     if (!kIsWeb) image = FileImage(File(source));
     return Image(
       image: image,
-      fit: BoxFit.cover,
+      fit: fit,
       errorBuilder: (context, error, stack) => placeholder,
     );
   }

@@ -7,6 +7,8 @@ import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_mode_provider.dart';
 import 'core/widgets/phone_frame.dart';
+import 'core/widgets/session_scope.dart';
+import 'features/auth/presentation/providers/auth_provider.dart';
 
 /// The root widget: themes, languages and the router.
 class HobiverseApp extends ConsumerWidget {
@@ -14,6 +16,10 @@ class HobiverseApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Signing out, or an expired session, clears everything on screen.
+    ref.listen(authProvider, (before, now) {
+      if (before != null && before != now) SessionScope.restart(context);
+    });
     final router = ref.watch(routerProvider);
     return MaterialApp.router(
       title: 'Hobiverse',

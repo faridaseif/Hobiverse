@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart' show DateFormat;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app.dart';
 import 'core/config/app_preferences.dart';
+import 'core/widgets/session_scope.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -19,7 +19,7 @@ Future<void> main() async {
   DateFormat.useNativeDigitsByDefaultFor('ar', false);
   final preferences = await SharedPreferences.getInstance();
   runApp(
-    ProviderScope(
+    SessionScope(
       overrides: [preferencesProvider.overrideWithValue(preferences)],
       child: const HobiverseApp(),
     ),

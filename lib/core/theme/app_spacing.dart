@@ -43,6 +43,7 @@ abstract class AppSizes {
   static const avatarRadius = 10.0;
   static const replyAvatar = 16.0;
   static const profileAvatarRadius = 44.0; // the big photo on the profile
+  static const chatPhoto = 200.0; // a photo in a chat bubble
   static const chatAvatarRadius = 24.0; // in the Messages list
   static const bannerHeight = 176.0;
   static const placePillWidth = 132.0; // beside the marketplace search

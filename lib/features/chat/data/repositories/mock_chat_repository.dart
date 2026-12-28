@@ -84,6 +84,7 @@ class MockChatRepository implements ChatRepository {
         listingId: _listings[id],
         lastMessage: last?.body,
         lastMessageAt: last?.createdAt,
+        lastIsPhoto: last?.imagePath != null && last!.body.isEmpty,
         isUnread: last != null &&
             last.senderId != me &&
             (read == null || read.isBefore(last.createdAt)),
@@ -105,11 +106,26 @@ class MockChatRepository implements ChatRepository {
 
   @override
   Future<Message> sendMessage(String conversationId, String body) async {
+    return _send(conversationId, body.trim(), null);
+  }
+
+  @override
+  Future<Message> sendPhoto(String conversationId, String filePath) async {
+    return _send(conversationId, '', filePath);
+  }
+
+  // The mock keeps local file paths, so there is nothing to convert.
+  @override
+  Future<String> getPhotoLink(String path) async => path;
+
+  // Saves a message and tells the open chats.
+  Message _send(String conversationId, String body, String? imagePath) {
     final message = Message(
       id: 'msg-${_counter++}',
       conversationId: conversationId,
       senderId: currentUser(),
-      body: body.trim(),
+      body: body,
+      imagePath: imagePath,
       createdAt: DateTime.now(),
     );
     _messages[conversationId]!.add(message);

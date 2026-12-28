@@ -31,6 +31,7 @@ class MarketplaceScreen extends ConsumerStatefulWidget {
 
 class _MarketplaceScreenState extends ConsumerState<MarketplaceScreen> {
   bool _asList = false;
+  bool _loadingMore = false;
 
   // Loads everything again.
   Future<void> _refresh() async {
@@ -41,6 +42,20 @@ class _MarketplaceScreenState extends ConsumerState<MarketplaceScreen> {
       await ref.read(listingsProvider.notifier).reload();
     } catch (_) {
       // The error state is shown instead.
+    }
+  }
+
+  // Adds the next page under the list, or says what went wrong.
+  Future<void> _loadMore() async {
+    final messenger = ScaffoldMessenger.of(context);
+    final l10n = AppLocalizations.of(context)!;
+    setState(() => _loadingMore = true);
+    try {
+      await ref.read(listingsProvider.notifier).loadMore();
+    } catch (_) {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.somethingWentWrong)));
+    } finally {
+      if (mounted) setState(() => _loadingMore = false);
     }
   }
 
@@ -85,6 +100,12 @@ class _MarketplaceScreenState extends ConsumerState<MarketplaceScreen> {
       ),
       const SizedBox(height: AppSpacing.xs),
       ListingGrid(items: items, asList: _asList),
+      if (ref.read(listingsProvider.notifier).hasMore)
+        OutlinedButton.icon(
+          onPressed: _loadingMore ? null : _loadMore,
+          icon: const Icon(Icons.expand_more),
+          label: Text(_loadingMore ? l10n.loadingMore : l10n.showMore),
+        ),
     ];
   }
 

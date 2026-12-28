@@ -8,10 +8,15 @@ import '../../../../l10n/app_localizations.dart';
 /// The text box and send button at the bottom of a chat.
 class MessageInput extends StatefulWidget {
   /// Creates the input. [onSend] gets the text; it should throw on failure
-  /// so the text stays in the box.
-  const MessageInput({super.key, required this.onSend});
+  /// so the text stays in the box. [onPhoto] picks and sends a photo.
+  const MessageInput({
+    super.key,
+    required this.onSend,
+    required this.onPhoto,
+  });
 
   final Future<void> Function(String text) onSend;
+  final Future<void> Function() onPhoto;
 
   @override
   State<MessageInput> createState() => _MessageInputState();
@@ -42,7 +47,17 @@ class _MessageInputState extends State<MessageInput> {
     }
   }
 
-  /// Draws the box and the round send button.
+  // Sends a photo; both buttons wait until it is uploaded.
+  Future<void> _photo() async {
+    setState(() => _isSending = true);
+    try {
+      await widget.onPhoto();
+    } finally {
+      if (mounted) setState(() => _isSending = false);
+    }
+  }
+
+  /// Draws the photo button, the box and the round send button.
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -52,6 +67,11 @@ class _MessageInputState extends State<MessageInput> {
         padding: const EdgeInsets.all(AppSpacing.sm),
         child: Row(
           children: [
+            IconButton(
+              tooltip: l10n.sendPhoto,
+              onPressed: _isSending ? null : _photo,
+              icon: const Icon(Icons.add_a_photo_outlined),
+            ),
             Expanded(
               child: TextField(
                 controller: _controller,

@@ -454,5 +454,12 @@
   "feedNextUp": "الجاي قريب",
   "eventPreviewTitle": "الفعالية بتاعتك",
   "eventPreviewVenue": "مكان حلو",
-  "dealDone": "تمت الصفقة"
+  "dealDone": "تمت الصفقة",
+  "showMore": "عرض المزيد",
+  "loadingMore": "جارٍ التحميل…",
+  "chatPhoto": "صورة",
+  "sendPhoto": "إرسال صورة",
+  "eventEdit": "تعديل الفعالية",
+  "eventSaved": "تم حفظ التغييرات.",
+  "eventCapacityTooLow": "{count, plural, =1{شخص واحد سيحضر بالفعل} two{شخصان سيحضران بالفعل} few{{count} أشخاص سيحضرون بالفعل} other{{count} شخصًا سيحضرون بالفعل}}"
 }

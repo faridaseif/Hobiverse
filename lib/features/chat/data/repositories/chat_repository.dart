@@ -18,6 +18,13 @@ abstract class ChatRepository {
   /// Sends a text message from you.
   Future<Message> sendMessage(String conversationId, String body);
 
+  /// Sends a photo from you. [filePath] is the picked file.
+  Future<Message> sendPhoto(String conversationId, String filePath);
+
+  /// A temporary web address for a photo, from [Message.imagePath].
+  /// Only the two people in the chat can get one.
+  Future<String> getPhotoLink(String path);
+
   /// Sends every new message in the chat as it arrives (Supabase Realtime).
   Stream<Message> watchNewMessages(String conversationId);
 

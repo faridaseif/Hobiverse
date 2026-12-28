@@ -8,12 +8,14 @@ class Message {
     required this.senderId,
     required this.body,
     required this.createdAt,
+    this.imagePath,
   });
 
   final String id;
   final String conversationId;
   final String senderId;
-  final String body;
+  final String body; // empty when the message is only a photo
+  final String? imagePath; // object path in the chat-images bucket
   final DateTime createdAt;
 
   /// Builds a message from a database row.
@@ -23,6 +25,7 @@ class Message {
       conversationId: map['conversation_id'] as String,
       senderId: map['sender_id'] as String,
       body: map['body'] as String? ?? '',
+      imagePath: map['image_path'] as String?,
       createdAt: DateTime.parse(map['created_at'] as String).toLocal(),
     );
   }
@@ -32,7 +35,8 @@ class Message {
     return {
       'conversation_id': conversationId,
       'sender_id': senderId,
-      'body': body,
+      'body': body.isEmpty ? null : body,
+      'image_path': imagePath,
     };
   }
 }

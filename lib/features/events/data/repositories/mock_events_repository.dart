@@ -68,18 +68,10 @@ class MockEventsRepository implements EventsRepository {
     String? imagePath,
   }) async {
     final me = _signedInUser();
-    // The same checks as the events table.
     final cleanTitle = title.trim();
     final cleanVenue = venue.trim();
-    final badText = cleanTitle.isEmpty ||
-        cleanTitle.length > Event.maxTitle ||
-        cleanVenue.isEmpty ||
-        cleanVenue.length > Event.maxVenue ||
-        description.trim().length > Event.maxDescription;
-    final badNumbers = (capacity != null && capacity <= 0) ||
-        price < 0 ||
-        (endsAt != null && !endsAt.isAfter(startsAt));
-    if (badText || badNumbers) throw EventException(EventError.invalid);
+    _check(
+        cleanTitle, cleanVenue, description, startsAt, endsAt, capacity, price);
 
     _nextId++;
     final event = Event(
@@ -102,6 +94,63 @@ class MockEventsRepository implements EventsRepository {
     );
     _events.add(event);
     return _withCounts(event);
+  }
+
+  // The same checks as the events table.
+  void _check(String title, String venue, String description, DateTime startsAt,
+      DateTime? endsAt, int? capacity, double price) {
+    final badText = title.isEmpty ||
+        title.length > Event.maxTitle ||
+        venue.isEmpty ||
+        venue.length > Event.maxVenue ||
+        description.trim().length > Event.maxDescription;
+    final badNumbers = (capacity != null && capacity <= 0) ||
+        price < 0 ||
+        (endsAt != null && !endsAt.isAfter(startsAt));
+    if (badText || badNumbers) throw EventException(EventError.invalid);
+  }
+
+  @override
+  Future<Event> updateEvent(
+    String eventId, {
+    required String hobbyId,
+    required EventType type,
+    required String title,
+    String description = '',
+    required int governorateId,
+    required String venue,
+    required DateTime startsAt,
+    DateTime? endsAt,
+    int? capacity,
+    double price = 0,
+    String? newImagePath,
+    bool removeImage = false,
+  }) async {
+    final me = _signedInUser();
+    final index = _index(eventId);
+    final old = _events[index];
+    if (old.organizerId != me) throw EventException(EventError.notOwner);
+    _check(title.trim(), venue.trim(), description, startsAt, endsAt, capacity,
+        price);
+    _events[index] = Event(
+      id: old.id,
+      organizerId: old.organizerId,
+      hobbyId: hobbyId,
+      type: type,
+      title: title.trim(),
+      description: description.trim(),
+      imagePath: removeImage ? null : newImagePath ?? old.imagePath,
+      governorateId: governorateId,
+      venue: venue.trim(),
+      lat: old.lat,
+      lng: old.lng,
+      startsAt: startsAt,
+      endsAt: endsAt,
+      capacity: capacity,
+      price: price,
+      createdAt: old.createdAt,
+    );
+    return _withCounts(_events[index]);
   }
 
   @override

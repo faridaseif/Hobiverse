@@ -11,13 +11,18 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../community/presentation/providers/community_session_provider.dart';
 import '../../../community/presentation/widgets/post_photos_field.dart';
 import '../../data/models/event.dart';
+import '../providers/event_details_provider.dart';
 import '../providers/events_provider.dart';
+import '../providers/events_repository_provider.dart';
 import '../widgets/event_text.dart';
 
-/// The form to publish a workshop or meetup (local groups are meetups).
+/// The form to publish a workshop or meetup (local groups are meetups), or to
+/// change one you organize.
 class CreateEventScreen extends ConsumerStatefulWidget {
-  /// Creates the form.
-  const CreateEventScreen({super.key});
+  /// Creates the form, filled in when there is an [event] to change.
+  const CreateEventScreen({super.key, this.event});
+
+  final Event? event;
 
   /// Creates the state that holds the form.
   @override
@@ -45,6 +50,47 @@ class _CreateEventScreenState extends ConsumerState<CreateEventScreen> {
   List<String> _photo = [];
   bool _saving = false;
 
+  String? _oldPhoto; // the address of the photo the event already has
+  bool _filled = false;
+
+  /// Fills in the event to change, once the language is known.
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final event = widget.event;
+    if (event == null || _filled) return;
+    _filled = true;
+    _title.text = event.title;
+    _description.text = event.description;
+    _venue.text = event.venue;
+    _capacity.text = event.capacity?.toString() ?? '';
+    _price.text = event.price == event.price.roundToDouble()
+        ? event.price.toStringAsFixed(0)
+        : event.price.toString();
+    _type = event.type;
+    _hobbyId = event.hobbyId;
+    _governorateId = event.governorateId;
+    _date = event.startsAt;
+    _start = TimeOfDay.fromDateTime(event.startsAt);
+    _dateText.text = _dateLabel(event.startsAt);
+    _startText.text = _start!.format(context);
+    if (event.endsAt != null) {
+      _end = TimeOfDay.fromDateTime(event.endsAt!);
+      _endText.text = _end!.format(context);
+    }
+    if (event.imagePath != null) {
+      _oldPhoto =
+          ref.read(eventsRepositoryProvider).getImageUrl(event.imagePath!);
+      _photo = [_oldPhoto!];
+    }
+  }
+
+  // A date such as "Thu, Dec 31, 2026".
+  String _dateLabel(DateTime date) {
+    final locale = AppLocalizations.of(context)!.localeName;
+    return intl.DateFormat.yMMMEd(locale).format(date);
+  }
+
   @override
   void dispose() {
     for (final controller in [
@@ -71,18 +117,20 @@ class _CreateEventScreenState extends ConsumerState<CreateEventScreen> {
 
   // Opens the calendar.
   Future<void> _pickDate() async {
-    final l10n = AppLocalizations.of(context)!;
     final today = DateTime.now();
+    // An event being changed may already have started.
+    final past = _date != null && _date!.isBefore(today);
+    final first = past ? _date! : today;
     final picked = await showDatePicker(
       context: context,
       initialDate: _date ?? today,
-      firstDate: DateTime(today.year, today.month, today.day),
+      firstDate: DateTime(first.year, first.month, first.day),
       lastDate: DateTime(today.year + 1, today.month, today.day),
     );
-    if (picked == null) return;
+    if (picked == null || !mounted) return;
     setState(() {
       _date = picked;
-      _dateText.text = intl.DateFormat.yMMMEd(l10n.localeName).format(picked);
+      _dateText.text = _dateLabel(picked);
     });
   }
 
@@ -120,6 +168,8 @@ class _CreateEventScreenState extends ConsumerState<CreateEventScreen> {
     final l10n = AppLocalizations.of(context)!;
     final start = _at(_start);
     if (start == null) return l10n.eventRequired;
+    // Fixing the text of a started event is fine if its time stays the same.
+    if (start == widget.event?.startsAt) return null;
     if (start.isBefore(DateTime.now())) return l10n.eventStartInPast;
     return null;
   }
@@ -135,13 +185,17 @@ class _CreateEventScreenState extends ConsumerState<CreateEventScreen> {
     return null;
   }
 
-  // Empty, or a whole number above 0.
+  // Empty, or a whole number that fits everyone already going.
   String? _checkCapacity(String? value) {
     final text = (value ?? '').trim();
     if (text.isEmpty) return null;
     final number = int.tryParse(text);
     if (number == null || number <= 0) {
       return AppLocalizations.of(context)!.eventWholeNumber;
+    }
+    final going = widget.event?.goingCount ?? 0;
+    if (number < going) {
+      return AppLocalizations.of(context)!.eventCapacityTooLow(going);
     }
     return null;
   }
@@ -155,7 +209,7 @@ class _CreateEventScreenState extends ConsumerState<CreateEventScreen> {
     return null;
   }
 
-  // Publishes the event, says so and closes the form.
+  // Publishes the event or saves the changes, says so and closes the form.
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
     final l10n = AppLocalizations.of(context)!;
@@ -163,21 +217,44 @@ class _CreateEventScreenState extends ConsumerState<CreateEventScreen> {
     final navigator = Navigator.of(context);
     setState(() => _saving = true);
     try {
-      final capacity = _capacity.text.trim();
-      await ref.read(eventsProvider.notifier).createEvent(
-            hobbyId: _hobbyId!,
-            type: _type,
-            title: _title.text,
-            description: _description.text,
-            governorateId: _governorateId!,
-            venue: _venue.text,
-            startsAt: _at(_start)!,
-            endsAt: _at(_end),
-            capacity: capacity.isEmpty ? null : int.parse(capacity),
-            price: double.parse(_price.text.trim()),
-            imagePath: _photo.isEmpty ? null : _photo.first,
-          );
-      messenger.showSnackBar(SnackBar(content: Text(l10n.eventCreated)));
+      final places = _capacity.text.trim();
+      final capacity = places.isEmpty ? null : int.parse(places);
+      final price = double.parse(_price.text.trim());
+      final photo = _photo.isEmpty ? null : _photo.first;
+      final event = widget.event;
+      if (event == null) {
+        await ref.read(eventsProvider.notifier).createEvent(
+              hobbyId: _hobbyId!,
+              type: _type,
+              title: _title.text,
+              description: _description.text,
+              governorateId: _governorateId!,
+              venue: _venue.text,
+              startsAt: _at(_start)!,
+              endsAt: _at(_end),
+              capacity: capacity,
+              price: price,
+              imagePath: photo,
+            );
+      } else {
+        await ref.read(eventDetailsProvider(event.id).notifier).updateEvent(
+              hobbyId: _hobbyId!,
+              type: _type,
+              title: _title.text,
+              description: _description.text,
+              governorateId: _governorateId!,
+              venue: _venue.text,
+              startsAt: _at(_start)!,
+              endsAt: _at(_end),
+              capacity: capacity,
+              price: price,
+              newImagePath: photo == _oldPhoto ? null : photo,
+              removeImage: photo == null && _oldPhoto != null,
+            );
+      }
+      messenger.showSnackBar(SnackBar(
+        content: Text(event == null ? l10n.eventCreated : l10n.eventSaved),
+      ));
       navigator.pop();
     } catch (error) {
       messenger.showSnackBar(
@@ -227,7 +304,9 @@ class _CreateEventScreenState extends ConsumerState<CreateEventScreen> {
     const gap = SizedBox(height: AppSpacing.md);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.eventsCreate)),
+      appBar: AppBar(
+          title:
+              Text(widget.event == null ? l10n.eventsCreate : l10n.eventEdit)),
       body: SafeArea(
         child: Form(
           key: _formKey,
@@ -379,7 +458,8 @@ class _CreateEventScreenState extends ConsumerState<CreateEventScreen> {
               ),
               const SizedBox(height: AppSpacing.lg),
               AppButton(
-                label: l10n.eventPublish,
+                label:
+                    widget.event == null ? l10n.eventPublish : l10n.saveChanges,
                 icon: Icons.event_available_outlined,
                 isLoading: _saving,
                 onPressed: _submit,

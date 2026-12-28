@@ -40,6 +40,7 @@ class SupabaseMarketplaceRepository implements MarketplaceRepository {
     String? searchText,
     String? sellerId,
     int limit = 20,
+    int offset = 0,
   }) async {
     try {
       var query =
@@ -70,8 +71,11 @@ class SupabaseMarketplaceRepository implements MarketplaceRepository {
         }
         query = query.or(filter);
       }
-      final rows =
-          await query.order('created_at', ascending: false).limit(limit);
+      // The id decides between equal dates, so pages never overlap.
+      final rows = await query
+          .order('created_at', ascending: false)
+          .order('id')
+          .range(offset, offset + limit - 1);
       return rows.map(Listing.fromMap).toList();
     } catch (e) {
       throw _error(e, 'Could not load listings');

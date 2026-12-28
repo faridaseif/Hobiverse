@@ -2827,6 +2827,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Deal done'**
   String get dealDone;
+
+  /// No description provided for @showMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get showMore;
+
+  /// No description provided for @loadingMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading…'**
+  String get loadingMore;
+
+  /// No description provided for @chatPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get chatPhoto;
+
+  /// No description provided for @sendPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a photo'**
+  String get sendPhoto;
+
+  /// No description provided for @eventEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit event'**
+  String get eventEdit;
+
+  /// No description provided for @eventSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your changes are saved.'**
+  String get eventSaved;
+
+  /// No description provided for @eventCapacityTooLow.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 person is already going} other{{count} people are already going}}'**
+  String eventCapacityTooLow(int count);
 }
 
 class _AppLocalizationsDelegate

@@ -1581,4 +1581,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dealDone => 'Deal done';
+
+  @override
+  String get showMore => 'Show more';
+
+  @override
+  String get loadingMore => 'Loading…';
+
+  @override
+  String get chatPhoto => 'Photo';
+
+  @override
+  String get sendPhoto => 'Send a photo';
+
+  @override
+  String get eventEdit => 'Edit event';
+
+  @override
+  String get eventSaved => 'Your changes are saved.';
+
+  @override
+  String eventCapacityTooLow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people are already going',
+      one: '1 person is already going',
+    );
+    return '$_temp0';
+  }
 }

@@ -57,7 +57,7 @@ class AuthNotifier extends Notifier<String?> {
   /// Signs out. The router then shows the login screen.
   Future<void> signOut() async {
     await ref.read(authRepositoryProvider).signOut();
-    state = null;
+    if (ref.mounted) state = null;
   }
 
   /// FOR TESTS ONLY: acts as another sample user. Does nothing outside mock

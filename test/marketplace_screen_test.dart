@@ -25,6 +25,7 @@ class FailingRepository extends MockMarketplaceRepository {
     String? searchText,
     String? sellerId,
     int limit = 20,
+    int offset = 0,
   }) {
     if (fail) throw Exception('offline');
     return super.getListings(searchText: searchText);

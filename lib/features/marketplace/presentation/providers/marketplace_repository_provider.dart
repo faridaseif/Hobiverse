@@ -11,7 +11,7 @@ import '../../data/repositories/supabase_marketplace_repository.dart';
 
 /// True uses the fake data (no sign-in needed). Follows the app-wide switch
 /// in lib/core/config/app_mode.dart.
-const useMockMarketplace = useMockData;
+bool get useMockMarketplace => useMockData;
 
 /// The marketplace repository.
 final marketplaceRepositoryProvider = Provider<MarketplaceRepository>((ref) {

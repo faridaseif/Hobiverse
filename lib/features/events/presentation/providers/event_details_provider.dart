@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../community/presentation/providers/community_changes_provider.dart';
 import '../../../community/presentation/providers/community_session_provider.dart';
+import '../../../../core/constants/enums.dart';
 import '../../data/models/event.dart';
 import 'events_provider.dart';
 import 'events_repository_provider.dart';
@@ -40,6 +41,40 @@ class EventDetailsNotifier extends AsyncNotifier<Event?> {
     } else {
       await repository.rsvp(eventId);
     }
+    await _reloadAll();
+  }
+
+  /// Saves changes to your own event. The photo stays unless there is a
+  /// [newImagePath] or [removeImage] is true.
+  Future<void> updateEvent({
+    required String hobbyId,
+    required EventType type,
+    required String title,
+    required String description,
+    required int governorateId,
+    required String venue,
+    required DateTime startsAt,
+    DateTime? endsAt,
+    int? capacity,
+    required double price,
+    String? newImagePath,
+    bool removeImage = false,
+  }) async {
+    await ref.read(eventsRepositoryProvider).updateEvent(
+          eventId,
+          hobbyId: hobbyId,
+          type: type,
+          title: title,
+          description: description,
+          governorateId: governorateId,
+          venue: venue,
+          startsAt: startsAt,
+          endsAt: endsAt,
+          capacity: capacity,
+          price: price,
+          newImagePath: newImagePath,
+          removeImage: removeImage,
+        );
     await _reloadAll();
   }
 

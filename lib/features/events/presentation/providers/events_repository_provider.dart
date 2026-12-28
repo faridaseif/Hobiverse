@@ -9,7 +9,7 @@ import '../../data/repositories/mock_events_repository.dart';
 import '../../data/repositories/supabase_events_repository.dart';
 
 /// Follows M4's one switch for the whole app.
-const useMockEvents = useMockData;
+bool get useMockEvents => useMockData;
 
 /// Events and RSVPs. Created once, so mock changes survive navigation
 /// and switching test users. The signed-in user comes from M2's

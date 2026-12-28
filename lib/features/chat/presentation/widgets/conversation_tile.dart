@@ -89,7 +89,9 @@ class ConversationTile extends ConsumerWidget {
           style: TextStyle(fontWeight: bold),
         ),
         subtitle: Text(
-          conversation.lastMessage ?? l10n.noMessagesInChat,
+          conversation.lastIsPhoto
+              ? l10n.chatPhoto
+              : conversation.lastMessage ?? l10n.noMessagesInChat,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(fontWeight: bold),

@@ -5,6 +5,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/models/message.dart';
+import 'chat_photo.dart';
 import 'chat_time.dart';
 
 /// One message: terracotta on the end side if it's yours, a white card on
@@ -16,7 +17,7 @@ class MessageBubble extends StatelessWidget {
   final Message message;
   final bool isMine;
 
-  /// Draws the text with the time under it.
+  /// Draws the photo or text with the time under it.
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
@@ -54,8 +55,11 @@ class MessageBubble extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              Text(message.body,
-                  style: text.bodyLarge?.copyWith(color: foreground)),
+              if (message.imagePath != null)
+                ChatPhoto(path: message.imagePath!),
+              if (message.body.isNotEmpty)
+                Text(message.body,
+                    style: text.bodyLarge?.copyWith(color: foreground)),
               const SizedBox(height: AppSpacing.xs),
               Text(
                 chatTime(message.createdAt, l10n.localeName),

@@ -156,6 +156,63 @@ class SupabaseEventsRepository implements EventsRepository {
   }
 
   @override
+  Future<Event> updateEvent(
+    String eventId, {
+    required String hobbyId,
+    required EventType type,
+    required String title,
+    String description = '',
+    required int governorateId,
+    required String venue,
+    required DateTime startsAt,
+    DateTime? endsAt,
+    int? capacity,
+    double price = 0,
+    String? newImagePath,
+    bool removeImage = false,
+  }) async {
+    final me = _me();
+    final old = await getEventById(eventId);
+    if (old == null) throw EventException(EventError.notFound);
+    String? uploaded;
+    final List<Map<String, dynamic>> rows;
+    try {
+      if (newImagePath != null) {
+        uploaded = await uploadPostImage(_client, me, 'events', newImagePath);
+      }
+      rows = await _client
+          .from('events')
+          .update({
+            'hobby_id': hobbyId,
+            'type': type.name,
+            'title': title.trim(),
+            'description': description.trim(),
+            'governorate_id': governorateId,
+            'venue': venue.trim(),
+            'starts_at': startsAt.toUtc().toIso8601String(),
+            'ends_at': endsAt?.toUtc().toIso8601String(),
+            'capacity': capacity,
+            'price': price,
+            if (removeImage || uploaded != null) 'image_path': uploaded,
+          })
+          .eq('id', eventId)
+          .select(columns);
+    } catch (e) {
+      if (uploaded != null) await removePostImages(_client, [uploaded]);
+      throw eventError(e);
+    }
+    // Row level security changes nothing on someone else's event.
+    if (rows.isEmpty) {
+      if (uploaded != null) await removePostImages(_client, [uploaded]);
+      throw EventException(EventError.notOwner);
+    }
+    if ((removeImage || uploaded != null) && old.imagePath != null) {
+      await removePostImages(_client, [old.imagePath!]);
+    }
+    return (await _toEvents(rows)).single;
+  }
+
+  @override
   Future<void> deleteEvent(String eventId) async {
     _me();
     final event = await getEventById(eventId);

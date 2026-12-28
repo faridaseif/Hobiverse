@@ -20,7 +20,7 @@ import '../../data/repositories/supabase_reports_repository.dart';
 import 'community_session_provider.dart';
 
 /// Follows M4's one switch for the whole app.
-const useMockCommunity = useMockData;
+bool get useMockCommunity => useMockData;
 
 /// DEV ONLY: the fake data, created once so changes survive navigation
 /// and switching test users.

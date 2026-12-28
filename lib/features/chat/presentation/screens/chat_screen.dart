@@ -6,9 +6,11 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/error_state.dart';
 import '../../../../core/widgets/loading_state.dart';
+import '../../../../core/widgets/photo_source_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../auth/presentation/providers/auth_provider.dart';
 import '../../../community/presentation/screens/community_member_screen.dart';
+import '../../../marketplace/presentation/providers/photo_picker_provider.dart';
 import '../../../profile/presentation/providers/profile_providers.dart';
 import '../../../profile/presentation/widgets/profile_avatar.dart';
 import '../providers/chat_providers.dart';
@@ -63,6 +65,23 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     } catch (e) {
       messenger.showSnackBar(SnackBar(content: Text(l10n.somethingWentWrong)));
       rethrow; // keeps the text in the box
+    }
+  }
+
+  // Picks a photo and sends it, showing a SnackBar if it fails.
+  Future<void> _sendPhoto() async {
+    final messenger = ScaffoldMessenger.of(context);
+    final l10n = AppLocalizations.of(context)!;
+    final source = await askPhotoSource(context);
+    if (source == null || !mounted) return;
+    try {
+      final picked = await ref.read(photoPickerProvider).pick(source, 1);
+      if (picked.isEmpty || !mounted) return;
+      await ref
+          .read(chatMessagesProvider(widget.conversationId).notifier)
+          .sendPhoto(picked.first);
+    } catch (_) {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.photoFailed)));
     }
   }
 
@@ -134,7 +153,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
               if (widget.listingId != null)
                 ListingStrip(listingId: widget.listingId!),
               Expanded(child: body),
-              MessageInput(onSend: _send),
+              MessageInput(onSend: _send, onPhoto: _sendPhoto),
             ],
           ),
         ),

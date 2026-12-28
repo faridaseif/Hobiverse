@@ -6,6 +6,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/config/app_mode.dart';
 import '../../../../core/supabase/supabase_provider.dart';
 import '../../../auth/presentation/providers/auth_provider.dart';
+import '../../../notifications/data/models/app_notification.dart';
+import '../../../notifications/presentation/providers/notifications_providers.dart';
+import '../../../../core/constants/enums.dart';
 import '../../data/models/conversation.dart';
 import '../../data/models/message.dart';
 import '../../data/repositories/chat_repository.dart';
@@ -33,7 +36,23 @@ class ConversationsNotifier extends AsyncNotifier<List<Conversation>> {
   @override
   Future<List<Conversation>> build() {
     ref.watch(authProvider);
+    // Every new message creates a notification, which arrives live.
+    ref.listen(notificationsProvider, (before, now) {
+      final old = before?.value;
+      if (old != null && _messageCount(now.value) > _messageCount(old)) {
+        ref.invalidateSelf();
+      }
+    });
     return ref.watch(chatRepositoryProvider).getConversations();
+  }
+
+  // How many message notifications there are.
+  int _messageCount(List<AppNotification>? list) {
+    var count = 0;
+    for (final n in list ?? <AppNotification>[]) {
+      if (n.type == NotificationType.message) count++;
+    }
+    return count;
   }
 }
 
@@ -56,9 +75,21 @@ class ChatMessagesNotifier extends AsyncNotifier<List<Message>> {
   Future<List<Message>> build() async {
     final repository = ref.watch(chatRepositoryProvider);
     final subscription =
-        repository.watchNewMessages(conversationId).listen(_add);
+        repository.watchNewMessages(conversationId).listen(_receive);
     ref.onDispose(subscription.cancel);
     return repository.getMessages(conversationId);
+  }
+
+  // Adds a message from Realtime. You are looking at the chat, so a message
+  // from the other person is read at once.
+  Future<void> _receive(Message message) async {
+    _add(message);
+    if (message.senderId == ref.read(authProvider)) return;
+    try {
+      await markRead();
+    } catch (_) {
+      // It stays unread in the inbox until the chat is opened again.
+    }
   }
 
   // Adds a message unless it is already there (your own message comes
@@ -78,9 +109,39 @@ class ChatMessagesNotifier extends AsyncNotifier<List<Message>> {
     ref.invalidate(conversationsProvider); // new preview line in the inbox
   }
 
+  /// Uploads and sends a photo. Throws when it fails.
+  Future<void> sendPhoto(String filePath) async {
+    final message = await ref
+        .read(chatRepositoryProvider)
+        .sendPhoto(conversationId, filePath);
+    _add(message);
+    ref.invalidate(conversationsProvider);
+  }
+
   /// Marks the chat as read, so the inbox drops the unread dot.
   Future<void> markRead() async {
     await ref.read(chatRepositoryProvider).markRead(conversationId);
-    ref.invalidate(conversationsProvider);
+    if (ref.mounted) ref.invalidate(conversationsProvider);
+  }
+}
+
+/// The temporary link of one chat photo, by its storage path.
+final chatPhotoLinkProvider = AsyncNotifierProvider.autoDispose
+    .family<ChatPhotoLinkNotifier, String, String>(
+  ChatPhotoLinkNotifier.new,
+  retry: (count, error) => null,
+);
+
+/// Asks for the link once, while the photo is on screen.
+class ChatPhotoLinkNotifier extends AsyncNotifier<String> {
+  /// Remembers which photo to load.
+  ChatPhotoLinkNotifier(this.path);
+
+  final String path;
+
+  /// Loads the link.
+  @override
+  Future<String> build() {
+    return ref.watch(chatRepositoryProvider).getPhotoLink(path);
   }
 }

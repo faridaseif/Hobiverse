@@ -27,7 +27,10 @@ class MemberListingsNotifier extends AsyncNotifier<List<Listing>> {
   @override
   Future<List<Listing>> build() {
     ref.watch(listingsProvider); // new, sold or edited items
-    return ref.watch(listingsRepositoryProvider).getListings(sellerId: userId);
+    return ref.watch(listingsRepositoryProvider).getListings(
+          sellerId: userId,
+          limit: 100,
+        );
   }
 }
 

@@ -38,6 +38,7 @@ class MockMarketplaceRepository implements MarketplaceRepository {
     String? searchText,
     String? sellerId,
     int limit = 20,
+    int offset = 0,
   }) async {
     final search = (searchText ?? '').trim().toLowerCase();
     final result = _listings.where((l) {
@@ -59,7 +60,7 @@ class MockMarketplaceRepository implements MarketplaceRepository {
       return text.toLowerCase().contains(search);
     }).toList();
     result.sort((a, b) => b.createdAt.compareTo(a.createdAt));
-    return result.take(limit).toList();
+    return result.skip(offset).take(limit).toList();
   }
 
   // The mock keeps local file paths, so there is nothing to convert.

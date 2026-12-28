@@ -11,12 +11,14 @@ class Conversation {
     required this.lastMessage,
     required this.lastMessageAt,
     required this.isUnread,
+    this.lastIsPhoto = false,
   });
 
   final String id;
   final String otherUserId;
   final String? listingId; // null for a chat that isn't about a listing
   final String? lastMessage; // null before anyone writes
+  final bool lastIsPhoto; // the latest message is a photo without text
   final DateTime? lastMessageAt;
   final bool isUnread; // the other person wrote after you last opened it
 
@@ -27,6 +29,7 @@ class Conversation {
     required String myId,
     String? lastMessage,
     bool isUnread = false,
+    bool lastIsPhoto = false,
   }) {
     var otherId = '';
     for (final member in map['conversation_members'] as List) {
@@ -40,6 +43,7 @@ class Conversation {
       lastMessage: lastMessage,
       lastMessageAt: last == null ? null : DateTime.parse(last).toLocal(),
       isUnread: isUnread,
+      lastIsPhoto: lastIsPhoto,
     );
   }
 

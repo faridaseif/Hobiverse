@@ -33,6 +33,24 @@ abstract class EventsRepository {
     String? imagePath,
   });
 
+  /// Changes the signed-in user's own event. The photo stays unless
+  /// [newImagePath] (a local file) replaces it or [removeImage] is true.
+  Future<Event> updateEvent(
+    String eventId, {
+    required String hobbyId,
+    required EventType type,
+    required String title,
+    String description = '',
+    required int governorateId,
+    required String venue,
+    required DateTime startsAt,
+    DateTime? endsAt,
+    int? capacity,
+    double price = 0,
+    String? newImagePath,
+    bool removeImage = false,
+  });
+
   /// Deletes the signed-in user's own event (and its RSVPs).
   Future<void> deleteEvent(String eventId);
 

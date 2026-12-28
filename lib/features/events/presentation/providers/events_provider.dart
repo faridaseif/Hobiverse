@@ -28,6 +28,7 @@ class EventsNotifier extends AsyncNotifier<List<Event>> {
           hobbyIds: hobbyId == null ? null : [hobbyId!],
           governorateId: governorateId,
           type: type,
+          limit: 200,
         );
   }
 

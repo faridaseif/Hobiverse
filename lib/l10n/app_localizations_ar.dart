@@ -1613,4 +1613,35 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dealDone => 'تمت الصفقة';
+
+  @override
+  String get showMore => 'عرض المزيد';
+
+  @override
+  String get loadingMore => 'جارٍ التحميل…';
+
+  @override
+  String get chatPhoto => 'صورة';
+
+  @override
+  String get sendPhoto => 'إرسال صورة';
+
+  @override
+  String get eventEdit => 'تعديل الفعالية';
+
+  @override
+  String get eventSaved => 'تم حفظ التغييرات.';
+
+  @override
+  String eventCapacityTooLow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count شخصًا سيحضرون بالفعل',
+      few: '$count أشخاص سيحضرون بالفعل',
+      two: 'شخصان سيحضران بالفعل',
+      one: 'شخص واحد سيحضر بالفعل',
+    );
+    return '$_temp0';
+  }
 }
