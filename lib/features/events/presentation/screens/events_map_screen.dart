@@ -9,6 +9,7 @@ import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/error_state.dart';
 import '../../../../core/widgets/loading_state.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../location/data/models/geo_point.dart';
 import '../../../location/presentation/widgets/app_map.dart';
 import '../../data/models/event.dart';
 import '../providers/events_map_provider.dart';
@@ -53,6 +54,18 @@ class _EventsMapScreenState extends ConsumerState<EventsMapScreen> {
 
   // Shows the events at one pin, or none.
   void _select(String? place) => setState(() => _place = place);
+
+  // Shows the events at a tapped pin, with the pin in view above their card.
+  void _selectPin(String place, GeoPoint point) {
+    _select(place);
+    if (!_mapReady) return;
+    final camera = _map.camera;
+    _map.move(
+      toLatLng(point),
+      camera.zoom,
+      offset: Offset(0, -camera.nonRotatedSize.height / 4),
+    );
+  }
 
   // One card with its distance. It opens the event.
   Widget _buildCard(Event event, MapArea area) {
@@ -126,7 +139,7 @@ class _EventsMapScreenState extends ConsumerState<EventsMapScreen> {
                 label: place.value.map((event) => event.title).join(', '),
                 count: place.value.length,
                 selected: place.key == _place,
-                onTap: () => _select(place.key),
+                onTap: () => _selectPin(place.key, place.value.first.point!),
               ),
           ],
         ),

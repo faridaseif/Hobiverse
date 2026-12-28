@@ -165,6 +165,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(EventCard), findsOneWidget);
     expect(find.textContaining('km away'), findsOneWidget);
+    // The card doesn't cover the pin.
+    expect(
+      tester.getBottomLeft(find.byTooltip('Sketching the Pyramids')).dy,
+      lessThan(tester.getTopLeft(find.textContaining('km away')).dy),
+    );
     await tester.tap(find.byType(EventCard));
     await tester.pumpAndSettle();
     expect(find.byType(EventDetailsScreen), findsOneWidget);
