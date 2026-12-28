@@ -32,6 +32,13 @@ const CORS = {
 type Row = Record<string, unknown>;
 type Kind = keyof typeof USER_LIMITS;
 
+/** The server's database key. Supabase provides it: the new kind, or the older one. */
+function serverKey(): string {
+  const keys = Deno.env.get("SUPABASE_SECRET_KEYS");
+  const key = keys ? JSON.parse(keys).default : null;
+  return key ?? Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+}
+
 /** What a request needs: who is asking and two ways into the database. */
 interface Caller {
   userId: string;
@@ -60,7 +67,7 @@ async function identify(req: Request): Promise<Caller> {
   });
   const { data } = await asUser.auth.getUser(token.replace(/^Bearer /i, ""));
   if (!data.user) throw new AiError("signed_out", 401);
-  const asServer = createClient(url, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, options);
+  const asServer = createClient(url, serverKey(), options);
   return { userId: data.user.id, asUser, asServer };
 }
 

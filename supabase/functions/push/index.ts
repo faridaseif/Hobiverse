@@ -11,6 +11,13 @@ type Account = { project_id: string; client_email: string; private_key: string }
 const encoder = new TextEncoder();
 let saved = { token: "", until: 0 }; // Google's access token, for an hour
 
+/** The server's database key. Supabase provides it: the new kind, or the older one. */
+function serverKey(): string {
+  const keys = Deno.env.get("SUPABASE_SECRET_KEYS");
+  const key = keys ? JSON.parse(keys).default : null;
+  return key ?? Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+}
+
 /** Compares two secrets without showing how much of them matched. */
 async function sameSecret(given: string, expected: string): Promise<boolean> {
   if (!expected) return false;
@@ -76,7 +83,7 @@ Deno.serve(async (req) => {
     const { notification_id: id } = await req.json();
     const db = createClient(
       Deno.env.get("SUPABASE_URL")!,
-      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+      serverKey(),
       { auth: { persistSession: false, autoRefreshToken: false } },
     );
     const { data: row, error } = await db.from("notifications")
