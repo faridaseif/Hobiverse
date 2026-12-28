@@ -7,8 +7,12 @@ const DATA_ONLY =
 
 const ARABIC =
   "Write in Egyptian Arabic, the everyday dialect people in Egypt use online, not formal " +
-  "Modern Standard Arabic. Use Arabic letters. Say عايز, إزاي, مش, دلوقتي, ده, دي and علشان, never " +
-  "يريد, كيف, ليس, الآن, هذا, هذه or لأن.";
+  "Modern Standard Arabic. Use Arabic letters. Where the meaning calls for them, prefer عايز, إزاي, " +
+  "مش, دلوقتي, ده, دي and علشان to يريد, كيف, ليس, الآن, هذا, هذه and لأن, but never add a word " +
+  "just to sound Egyptian. Keep sentences short and natural, as a friend would say them.";
+
+const ONE_READER =
+  "In Arabic, speak to one person in the masculine singular all the way through (إنت, جرب, اختار).";
 
 const languageRule = (language: string) =>
   language === "ar" ? ARABIC : "Write in clear, friendly English.";
@@ -27,7 +31,7 @@ export const discoverPrompt = (language: string) =>
 "hobbies" are the only hobbies in the app. Pick the three that fit "person" best, best first.
 Weigh their interests, experience, budget in EGP to start, free hours a week and preferences.
 For each: "why" is one or two sentences that refer to what they said, and "first_step" is one
-small thing to do this week. ${languageRule(language)}
+small thing to do this week. ${languageRule(language)} ${ONE_READER}
 Don't name shops, places, people, events, products for sale or exact prices.`;
 
 /** Plans a starter kit. */
@@ -35,11 +39,14 @@ export const planPrompt = (language: string) =>
   `You plan starter kits for hobbies in Egypt. ${DATA_ONLY}
 Make a kit for "hobby" that suits the person's level, budget in EGP and preferences.
 List 4 to 10 tools and materials, the most important first. "essential" is true only for what
-they can't start without. The estimated prices of the essential items together should fit the
+they can't start without, usually 1 to 4 items. The estimated prices of the essential items together should fit the
 budget; if that isn't realistic, choose cheaper versions and say so in "advice".
-"est_price" is your estimate in EGP of a typical price in Egypt; "guide_items" shows typical prices.
+"est_price" is your estimate in EGP of what the item typically costs new in Egypt, never 0;
+"guide_items" shows typical prices.
 "listing_ids": ids from "listings" that really are that item and suit it, best first; otherwise an
-empty list. Most items will have none. Never make up an id.
-"name_en" is the item in English and "name_ar" in Egyptian Arabic, both generic, without a shop.
+empty list. Most items will have none. Never make up an id. The app shows the listings itself, so
+never mention a listing, its id or its product in any text: write as if you had not seen them.
+"name_en" is the kind of item in English and "name_ar" the word people in Egypt use for it. Both are
+generic, like "Beginner camera" or "Cotton yarn", without a brand, model or shop.
 "note" is one short sentence on what to look for. "advice" is one or two sentences for this person.
-For "note" and "advice": ${languageRule(language)}`;
+For "note" and "advice": ${languageRule(language)} ${ONE_READER}`;

@@ -160,6 +160,12 @@ const unusable = () => new AiError("unavailable", 502);
 const cut = (value: unknown, max: number) =>
   typeof value === "string" ? value.trim().slice(0, max) : "";
 
+/** Text without our own listing ids ("L1"), which mean nothing to people. */
+const withoutIds = (value: unknown, max: number) =>
+  cut(value, max + 100)
+    .replace(/\s*\(?(?:(?:from|in|listing|من|في|رقم)\s+)*\bL\d{1,2}\b\)?/gi, "")
+    .trim().slice(0, max);
+
 /** The translation, or an error when a text went missing. */
 export function checkTranslation(answer: Row, original: { title: string; body: string }) {
   const title = cut(answer.title, 1000);
@@ -207,7 +213,7 @@ export function checkPlan(answer: Row, listingIds: string[]) {
     items.push({
       name_en: nameEn,
       name_ar: nameAr,
-      note: cut(item.note, 300),
+      note: withoutIds(item.note, 300),
       essential: item.essential === true,
       est_price: Math.round(price),
       listing_ids: ids.slice(0, 3),
@@ -215,5 +221,5 @@ export function checkPlan(answer: Row, listingIds: string[]) {
     if (items.length === 12) break;
   }
   if (!items.some((item) => item.essential)) throw unusable();
-  return { advice: cut(answer.advice, 600), items };
+  return { advice: withoutIds(answer.advice, 600), items };
 }

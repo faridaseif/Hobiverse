@@ -79,3 +79,12 @@ test("every field is required, as strict mode needs", () => {
   };
   [rules.translationSchema, rules.planSchema, rules.discoverSchema(["art"])].forEach(check);
 });
+
+test("our own listing ids never reach the reader", () => {
+  const kit = rules.checkPlan({
+    advice: "خليك مع الخيط المجاني ده من L1 واختار إبرة 4 mm.",
+    items: [{ ...item, note: "Take the yarn (listing L12), size XL2 is fine" }],
+  }, []);
+  assert.equal(kit.advice, "خليك مع الخيط المجاني ده واختار إبرة 4 mm.");
+  assert.equal(kit.items[0].note, "Take the yarn, size XL2 is fine");
+});

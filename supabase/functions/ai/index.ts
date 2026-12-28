@@ -167,7 +167,7 @@ async function plan(caller: Caller, body: Row) {
   const [hobby, guides, listings] = await Promise.all([
     caller.asUser.from("hobbies").select("name_en").eq("id", hobbyId).maybeSingle(),
     caller.asUser.from("hobby_guides").select("starter_items").eq("hobby_id", hobbyId),
-    caller.asUser.from("listings").select("id, title, description, type, price, condition")
+    caller.asUser.from("listings").select("id, title, description, condition")
       .match({ hobby_id: hobbyId, status: "active" })
       .in("type", ["sell", "giveaway"])
       .neq("seller_id", caller.userId)
@@ -177,6 +177,7 @@ async function plan(caller: Caller, body: Row) {
   if (hobby.error || listings.error) throw hobby.error ?? listings.error;
   if (!hobby.data) throw new AiError("not_found", 404);
 
+  // No prices: the AI would repeat them as its estimates. The app shows the real ones.
   // Short ids ("L1") cost far less than the real ones and are harder to garble.
   const realIds = new Map(listings.data.map((row, i) => [`L${i + 1}`, row.id as string]));
 

@@ -188,6 +188,10 @@ void main() {
             '${line.listing?.title ?? '-'} ${line.listing?.price ?? ''}');
         expect(arabic.hasMatch(item.nameAr), isTrue);
         expect(arabic.hasMatch(item.nameEn), isFalse);
+        expect(item.nameEn,
+            isNot(matches(RegExp('canon|nikon|sony', caseSensitive: false))));
+        expect(item.estPrice, greaterThan(0));
+        expect('${item.note} ${kit.advice}', isNot(matches(RegExp(r'\bL\d'))));
         if (line.listing == null) continue;
         final real = active.firstWhere((row) => row['id'] == line.listing!.id);
         expect(line.listing!.price, (real['price'] as num).toDouble());
