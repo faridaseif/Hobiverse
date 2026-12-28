@@ -12,4 +12,6 @@ build/
 *.freezed.dart
 # Secrets
 .env
+.env.seed
+supabase-inspection.json
 supabase/.temp/
