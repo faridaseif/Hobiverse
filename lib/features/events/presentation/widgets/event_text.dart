@@ -3,6 +3,7 @@ import 'package:intl/intl.dart' as intl;
 
 import '../../../../l10n/app_localizations.dart';
 import '../../../community/presentation/providers/community_session_provider.dart';
+import '../../data/models/event.dart';
 import '../../data/models/event_exception.dart';
 
 /// "Free" or "EGP 350", with the digits of the app's language.
@@ -10,6 +11,16 @@ String eventPriceText(AppLocalizations l10n, double price) {
   if (price == 0) return l10n.priceFree;
   final number = intl.NumberFormat.decimalPattern(l10n.localeName);
   return l10n.priceEgp(number.format(price));
+}
+
+/// "You're going", "Full", "3 spots left" or "5 going".
+String eventStatusText(AppLocalizations l10n, Event event) {
+  if (event.isGoing) return l10n.eventYouAreGoing;
+  if (event.isFull) return l10n.eventFull;
+  final left = event.spotsLeft;
+  return left == null
+      ? l10n.eventGoingCount(event.goingCount)
+      : l10n.eventSpotsLeft(left);
 }
 
 /// The day and time, for example "Sat, Dec 19 6:00 PM – 8:00 PM".

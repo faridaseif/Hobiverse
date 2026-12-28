@@ -1,9 +1,10 @@
-// Owner: M2. Feature-local until the shared UserAvatar (M3) is ready.
+// Owner: M2.
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/widgets/user_avatar.dart';
 
-/// A sand circle with the first letter of the person's name.
+/// The first letter of a person's name on their own color.
 class PersonAvatar extends StatelessWidget {
   /// Creates the avatar for [name].
   const PersonAvatar({super.key, required this.name, this.radius});
@@ -11,14 +12,9 @@ class PersonAvatar extends StatelessWidget {
   final String name;
   final double? radius;
 
-  /// Draws the circle and the letter.
+  /// Draws the shared avatar.
   @override
   Widget build(BuildContext context) {
-    return CircleAvatar(
-      radius: radius,
-      backgroundColor: AppColors.sand,
-      foregroundColor: AppColors.darkBrown,
-      child: Text(name.isEmpty ? '?' : name.substring(0, 1).toUpperCase()),
-    );
+    return UserAvatar(name: name, radius: radius ?? AppSizes.avatarRadius * 2);
   }
 }

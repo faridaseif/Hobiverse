@@ -1606,8 +1606,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get feedNextUp => 'الجاي قريب';
 
   @override
-  String get like => 'إعجاب';
+  String get eventPreviewTitle => 'الفعالية بتاعتك';
 
   @override
-  String get unlike => 'إلغاء الإعجاب';
+  String get eventPreviewVenue => 'مكان حلو';
+
+  @override
+  String get dealDone => 'تمت الصفقة';
 }

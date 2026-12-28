@@ -47,74 +47,94 @@ class CommentTile extends ConsumerWidget {
     return Padding(
       padding: EdgeInsetsDirectional.only(
         start: comment.isReply ? CommunitySizes.replyIndent : 0,
-        bottom: AppSpacing.sm,
+        bottom: AppSpacing.md,
       ),
-      child: Container(
-        padding: const EdgeInsets.all(AppSpacing.sm),
-        decoration: BoxDecoration(
-          color: theme.colorScheme.surfaceContainerLowest,
-          borderRadius: BorderRadius.circular(AppRadius.md),
-          border: Border.all(
-            color: comment.isBestAnswer
-                ? CommunityColors.positive(context)
-                : Colors.transparent,
-            width: AppSizes.borderWidth,
-          ),
-        ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Tapping the avatar opens the author's community page.
-            InkWell(
-              customBorder: const CircleBorder(),
-              onTap: () => openMemberPage(context, comment.authorId),
-              child: PersonAvatar(name: name),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Tapping the avatar opens the author's community page.
+          InkWell(
+            customBorder: const CircleBorder(),
+            onTap: () => openMemberPage(context, comment.authorId),
+            child: PersonAvatar(
+              name: name,
+              radius: comment.isReply ? AppSizes.replyAvatar : null,
             ),
-            const SizedBox(width: AppSpacing.sm),
-            Expanded(
-              child: Column(
+          ),
+          const SizedBox(width: AppSpacing.sm),
+          Expanded(
+            child: Container(
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                AppSpacing.md,
+                AppSpacing.sm,
+                AppSpacing.xs,
+                AppSpacing.sm,
+              ),
+              decoration: BoxDecoration(
+                color: theme.colorScheme.surfaceContainerLowest,
+                // A speech bubble: the corner by the avatar is sharp.
+                borderRadius: const BorderRadiusDirectional.only(
+                  topStart: Radius.circular(AppSpacing.xs),
+                  topEnd: Radius.circular(AppRadius.lg),
+                  bottomStart: Radius.circular(AppRadius.lg),
+                  bottomEnd: Radius.circular(AppRadius.lg),
+                ),
+                border: Border.all(
+                  color: comment.isBestAnswer
+                      ? CommunityColors.positive(context)
+                      : Colors.transparent,
+                  width: AppSizes.borderWidth,
+                ),
+              ),
+              child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(name, style: theme.textTheme.titleSmall),
-                  Text(
-                    l10n.postedAgo(days < 0 ? 0 : days),
-                    style: theme.textTheme.bodySmall,
-                  ),
-                  if (comment.isBestAnswer)
-                    Row(
-                      children: [
-                        Icon(
-                          Icons.verified,
-                          color: CommunityColors.positive(context),
-                          size: AppSizes.smallIcon,
-                        ),
-                        const SizedBox(width: AppSpacing.xs),
-                        Text(
-                          l10n.communityBestAnswer,
-                          style: theme.textTheme.labelMedium!.copyWith(
-                              color: CommunityColors.positive(context)),
-                        ),
-                      ],
-                    ),
-                  const SizedBox(height: AppSpacing.xs),
-                  Text(comment.body, style: theme.textTheme.bodyMedium),
-                  if (onReply != null)
-                    Align(
-                      alignment: AlignmentDirectional.centerStart,
-                      child: TextButton(
-                        onPressed: onReply,
-                        style: TextButton.styleFrom(
-                          visualDensity: VisualDensity.compact,
-                        ),
-                        child: Text(l10n.communityReply),
+                  Expanded(
+                      child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(name, style: theme.textTheme.titleSmall),
+                      Text(
+                        l10n.postedAgo(days < 0 ? 0 : days),
+                        style: theme.textTheme.bodySmall,
                       ),
-                    ),
+                      if (comment.isBestAnswer)
+                        Row(
+                          children: [
+                            Icon(
+                              Icons.verified,
+                              color: CommunityColors.positive(context),
+                              size: AppSizes.smallIcon,
+                            ),
+                            const SizedBox(width: AppSpacing.xs),
+                            Text(
+                              l10n.communityBestAnswer,
+                              style: theme.textTheme.labelMedium!.copyWith(
+                                  color: CommunityColors.positive(context)),
+                            ),
+                          ],
+                        ),
+                      const SizedBox(height: AppSpacing.xs),
+                      Text(comment.body, style: theme.textTheme.bodyMedium),
+                      if (onReply != null)
+                        Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: TextButton(
+                            onPressed: onReply,
+                            style: TextButton.styleFrom(
+                              visualDensity: VisualDensity.compact,
+                            ),
+                            child: Text(l10n.communityReply),
+                          ),
+                        ),
+                    ],
+                  )),
+                  if (hasMenu) _buildMenu(l10n),
                 ],
               ),
             ),
-            if (hasMenu) _buildMenu(l10n),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

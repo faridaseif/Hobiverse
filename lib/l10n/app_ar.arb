@@ -452,6 +452,7 @@
   "feedAnswers": "{count, plural, =0{كن أول واحد يجاوب} =1{إجابة واحدة} =2{إجابتين} few{{count} إجابات} other{{count} إجابة}}",
   "feedTryNew": "جرّب حاجة جديدة",
   "feedNextUp": "الجاي قريب",
-  "like": "إعجاب",
-  "unlike": "إلغاء الإعجاب"
+  "eventPreviewTitle": "الفعالية بتاعتك",
+  "eventPreviewVenue": "مكان حلو",
+  "dealDone": "تمت الصفقة"
 }

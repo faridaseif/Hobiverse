@@ -10,6 +10,7 @@ import 'hobby_patch.dart';
 import 'like_pill.dart';
 import 'pattern_box.dart';
 import 'stitches.dart';
+import 'tap_scale.dart';
 import 'user_avatar.dart';
 
 /// A community post. A question is a block in its club's color, a post with a
@@ -31,6 +32,9 @@ class PostCard extends StatelessWidget {
     this.isLiked = false,
     this.onTap,
     this.onLikeTap,
+    this.onAuthorTap,
+    this.morePhotos = const [],
+    this.expanded = false,
   });
 
   final PostType type;
@@ -46,6 +50,9 @@ class PostCard extends StatelessWidget {
   final bool isLiked;
   final VoidCallback? onTap;
   final VoidCallback? onLikeTap;
+  final VoidCallback? onAuthorTap;
+  final List<String> morePhotos; // shown under the text when [expanded]
+  final bool expanded; // the whole post, for its details page
 
   /// Picks the shape for this kind of post.
   @override
@@ -66,50 +73,19 @@ class PostCard extends StatelessWidget {
     } else {
       content = _buildNote(context, look, paperInk);
     }
-    return Card(
+    final card = Card(
       margin: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppRadius.lg),
       ),
-      child: Stack(
-        children: [
-          content,
-          // On top, so the ripple also shows over photos and patterns.
-          Positioned.fill(
-            child: Material(
-              type: MaterialType.transparency,
-              child: Semantics(
-                button: true,
-                label: title ?? body,
-                child: InkWell(onTap: onTap),
-              ),
-            ),
-          ),
-          PositionedDirectional(
-            bottom: _isBlock ? AppSpacing.lg : AppSpacing.md,
-            start: _start,
-            child: LikePill(
-              isLiked: isLiked,
-              count: likeCount,
-              ink: _isBlock ? look.ink : paperInk,
-              likedColor: _isBlock ? null : AppColors.terracotta,
-              onTap: onLikeTap,
-            ),
-          ),
-        ],
-      ),
+      child: content,
     );
+    if (onTap == null) return card;
+    return TapScale(onTap: onTap, child: card);
   }
 
   // A question without a photo is a color block.
   bool get _isBlock => type == PostType.question && imagePath == null;
-
-  // Where the text starts, so the like pill lines up with it.
-  double get _start {
-    if (_isBlock) return AppSpacing.lg;
-    if (imagePath != null) return AppSpacing.md;
-    return AppSizes.spine + AppSpacing.md;
-  }
 
   // The photo, then the text, with the club's patch sewn over the seam.
   Widget _buildShowcase(BuildContext context, HobbyLook look, Color ink) {
@@ -168,7 +144,6 @@ class PostCard extends StatelessWidget {
 
   // Author, title, text and the comment count, all in [ink].
   Widget _buildText(BuildContext context, Color ink, {bool big = false}) {
-    final l10n = AppLocalizations.of(context)!;
     final text = Theme.of(context).textTheme;
     final soft = ink.withValues(alpha: 0.8);
     final titleStyle = big ? text.headlineSmall! : text.titleLarge!;
@@ -176,25 +151,30 @@ class PostCard extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            UserAvatar(
-              name: authorName,
-              imageUrl: authorAvatarUrl,
-              radius: AppSizes.smallIcon,
-            ),
-            const SizedBox(width: AppSpacing.sm),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(authorName,
-                      style: text.titleSmall!.copyWith(color: ink)),
-                  Text(subtitle, style: text.labelSmall!.copyWith(color: soft)),
-                ],
+        InkWell(
+          borderRadius: BorderRadius.circular(AppRadius.md),
+          onTap: onAuthorTap,
+          child: Row(
+            children: [
+              UserAvatar(
+                name: authorName,
+                imageUrl: authorAvatarUrl,
+                radius: AppSizes.smallIcon,
               ),
-            ),
-          ],
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(authorName,
+                        style: text.titleSmall!.copyWith(color: ink)),
+                    Text(subtitle,
+                        style: text.labelSmall!.copyWith(color: soft)),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
         const SizedBox(height: AppSpacing.sm),
         if (title != null) ...[
@@ -203,45 +183,79 @@ class PostCard extends StatelessWidget {
         ],
         Text(
           body,
-          maxLines: big ? 2 : 3,
-          overflow: TextOverflow.ellipsis,
-          style: text.bodyMedium!.copyWith(color: soft),
+          maxLines: expanded ? null : (big ? 2 : 3),
+          overflow: expanded ? null : TextOverflow.ellipsis,
+          style: (expanded ? text.bodyLarge! : text.bodyMedium!)
+              .copyWith(color: soft),
         ),
-        const SizedBox(height: AppSpacing.md),
-        // The like pill sits at the start of this line, on top of the ripple.
-        SizedBox(
-          height: AppSizes.likePillHeight,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              const SizedBox(width: AppSizes.patchTile), // the like pill
-              if (type != PostType.question) ...[
-                Icon(
-                  Icons.chat_bubble_outline_rounded,
-                  size: AppSizes.smallIcon,
-                  color: ink,
-                ),
-                const SizedBox(width: AppSpacing.xs),
-              ],
-              Flexible(
-                child: Text(
-                  type == PostType.question
-                      ? l10n.feedAnswers(commentCount)
-                      : '$commentCount',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: text.labelLarge!.copyWith(color: ink),
-                ),
+        for (final photo in morePhotos)
+          Padding(
+            padding: const EdgeInsets.only(top: AppSpacing.md),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(AppRadius.md),
+              child: AspectRatio(
+                aspectRatio: AppSizes.showcaseRatio,
+                child: HobbyImage(path: photo, hobbySlug: hobbySlug),
               ),
-              if (type == PostType.question)
-                Icon(
-                  Icons.chevron_right_rounded,
-                  size: AppSizes.smallIcon,
-                  color: _isBlock ? ink : AppColors.terracotta,
-                ),
+            ),
+          ),
+        const SizedBox(height: AppSpacing.md),
+        // A Wrap, so long counts move to a second line on small phones.
+        SizedBox(
+          width: double.infinity,
+          child: Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.sm,
+            children: [
+              LikePill(
+                isLiked: isLiked,
+                count: likeCount,
+                ink: ink,
+                likedColor: _isBlock ? null : AppColors.terracotta,
+                onTap: onLikeTap,
+              ),
+              _buildCount(context, ink),
             ],
           ),
         ),
+      ],
+    );
+  }
+
+  // "2 answers" on a question, otherwise a bubble and the number.
+  Widget _buildCount(BuildContext context, Color ink) {
+    final l10n = AppLocalizations.of(context)!;
+    final style = Theme.of(context).textTheme.labelLarge!.copyWith(color: ink);
+    final isQuestion = type == PostType.question;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (!isQuestion) ...[
+          Icon(
+            Icons.chat_bubble_outline_rounded,
+            size: AppSizes.smallIcon,
+            color: ink,
+          ),
+          const SizedBox(width: AppSpacing.xs),
+        ],
+        Flexible(
+          child: Text(
+            isQuestion
+                ? l10n.feedAnswers(commentCount)
+                : l10n.communityCommentCount(commentCount),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: style,
+          ),
+        ),
+        if (isQuestion && !expanded)
+          Icon(
+            Icons.chevron_right_rounded,
+            size: AppSizes.smallIcon,
+            color: ink,
+          ),
       ],
     );
   }

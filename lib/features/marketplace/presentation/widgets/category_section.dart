@@ -2,7 +2,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/category_tile.dart';
 import '../../../../core/widgets/section_header.dart';
@@ -120,7 +119,6 @@ class CategorySection extends ConsumerWidget {
         SectionHeader(
           title: l10n.categories,
           trailing: TextButton(
-            style: TextButton.styleFrom(foregroundColor: AppColors.terracotta),
             onPressed: () => _showAll(context, ref, all),
             child: Text(l10n.seeAll),
           ),

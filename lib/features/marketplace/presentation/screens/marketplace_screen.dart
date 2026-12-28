@@ -2,7 +2,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/error_state.dart';
@@ -18,7 +17,6 @@ import '../widgets/listing_grid.dart';
 import '../widgets/loading_boxes.dart';
 import '../widgets/marketplace_top_bar.dart';
 import '../widgets/nearby_section.dart';
-import '../widgets/search_bar_row.dart';
 import 'create_listing_screen.dart';
 
 /// Browse the marketplace. Everything scrolls together.
@@ -118,8 +116,6 @@ class _MarketplaceScreenState extends ConsumerState<MarketplaceScreen> {
                   children: [
                     const MarketplaceTopBar(),
                     gap,
-                    const SearchBarRow(),
-                    gap,
                     const HeroBanner(),
                     gap,
                     const CategorySection(),
@@ -136,9 +132,6 @@ class _MarketplaceScreenState extends ConsumerState<MarketplaceScreen> {
       floatingActionButton: SizedBox(
         height: AppSizes.smallFabHeight,
         child: FloatingActionButton.extended(
-          backgroundColor: AppColors.terracotta,
-          foregroundColor: AppColors.white,
-          shape: const StadiumBorder(),
           extendedPadding: const EdgeInsets.symmetric(
             horizontal: AppSpacing.md,
           ),

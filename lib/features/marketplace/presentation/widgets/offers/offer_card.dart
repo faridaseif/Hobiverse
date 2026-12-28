@@ -6,6 +6,7 @@ import '../../../../../core/constants/enums.dart';
 import '../../../../../core/theme/app_colors.dart';
 import '../../../../../core/theme/app_spacing.dart';
 import '../../../../../core/widgets/app_button.dart';
+import '../../../../../core/widgets/user_avatar.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../../../../chat/presentation/screens/chat_entry.dart';
 import '../../../data/models/offer.dart';
@@ -120,8 +121,12 @@ class _OfferCardState extends ConsumerState<OfferCard> {
       children: [
         Expanded(child: OfferItem(label: l10n.theirItem, listingId: theirs)),
         const Padding(
-          padding: EdgeInsets.symmetric(horizontal: AppSpacing.sm),
-          child: Icon(Icons.swap_horiz, color: AppColors.terracotta),
+          padding: EdgeInsets.symmetric(horizontal: AppSpacing.xs),
+          child: CircleAvatar(
+            backgroundColor: AppColors.sand,
+            foregroundColor: AppColors.darkBrown,
+            child: Icon(Icons.swap_horiz_rounded),
+          ),
         ),
         Expanded(child: OfferItem(label: l10n.yourItem, listingId: mine)),
       ],
@@ -144,11 +149,7 @@ class _OfferCardState extends ConsumerState<OfferCard> {
 
     return Row(
       children: [
-        CircleAvatar(
-          backgroundColor: AppColors.sand,
-          foregroundColor: AppColors.darkBrown,
-          child: Text(name.substring(0, 1)),
-        ),
+        UserAvatar(name: name),
         const SizedBox(width: AppSpacing.sm),
         Expanded(
           child: Text(name, style: Theme.of(context).textTheme.titleSmall),

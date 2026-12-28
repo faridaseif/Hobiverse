@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../community/presentation/widgets/community_colors.dart';
 import '../../data/models/event.dart';
+import 'event_text.dart';
 
 /// "You're going", "Full", "3 spots left" or "5 going", in one short line.
 class EventSpotsText extends StatelessWidget {
@@ -17,22 +18,15 @@ class EventSpotsText extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final style = Theme.of(context).textTheme.labelMedium!;
+    Color? color;
     if (event.isGoing) {
-      return Text(
-        l10n.eventYouAreGoing,
-        style: style.copyWith(color: CommunityColors.positive(context)),
-      );
+      color = CommunityColors.positive(context);
+    } else if (event.isFull) {
+      color = Theme.of(context).colorScheme.error;
     }
-    if (event.isFull) {
-      return Text(l10n.eventFull,
-          style: style.copyWith(color: Theme.of(context).colorScheme.error));
-    }
-    final left = event.spotsLeft;
     return Text(
-      left == null
-          ? l10n.eventGoingCount(event.goingCount)
-          : l10n.eventSpotsLeft(left),
-      style: style,
+      eventStatusText(l10n, event),
+      style: style.copyWith(color: color),
     );
   }
 }

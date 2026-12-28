@@ -66,6 +66,7 @@ class EventsScreen extends ConsumerWidget {
           key: ValueKey(event.id),
           padding: const EdgeInsets.only(bottom: AppSpacing.md),
           child: EventCard(
+            big: event == items.first, // the next one gets the photo
             event: event,
             onTap: () => Navigator.of(context).push(MaterialPageRoute(
               builder: (_) => EventDetailsScreen(eventId: event.id),

@@ -2,7 +2,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../core/theme/app_spacing.dart';
-import '../../../../../core/widgets/hobby_image.dart';
+import '../../../../../core/theme/hobby_look.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../../../data/models/listing.dart';
 import 'details_helpers.dart';
@@ -27,6 +27,7 @@ class ItemDetailsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final look = hobbyLook(hobbySlug);
     return Card(
       margin: EdgeInsets.zero,
       child: ExpansionTile(
@@ -40,43 +41,51 @@ class ItemDetailsCard extends StatelessWidget {
         childrenPadding: const EdgeInsets.all(AppSpacing.md),
         expandedCrossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(listing.description),
-          const SizedBox(height: AppSpacing.md),
-          _buildRow(context, l10n.category, hobbyName, icon: _buildHobbyIcon()),
+          if (listing.description.isNotEmpty) ...[
+            Text(listing.description),
+            const SizedBox(height: AppSpacing.md),
+          ],
+          _buildRow(context, look, look.icon, l10n.category, hobbyName),
+          _buildRow(context, look, Icons.verified_outlined, l10n.condition,
+              conditionText(l10n, listing.condition)),
+          _buildRow(context, look, Icons.sell_outlined, l10n.listingType,
+              typeText(l10n, listing.type)),
           _buildRow(
-              context, l10n.condition, conditionText(l10n, listing.condition)),
-          _buildRow(context, l10n.listingType, typeText(l10n, listing.type)),
-          _buildRow(context, l10n.location, placeName),
+              context, look, Icons.place_outlined, l10n.location, placeName),
         ],
       ),
     );
   }
 
-  // The hobby's tinted icon in a small circle.
-  Widget _buildHobbyIcon() {
-    return ClipOval(
-      child: SizedBox.square(
-        dimension: DetailsSizes.categoryIcon,
-        child: IconTheme.merge(
-          data: const IconThemeData(size: AppSizes.smallIcon),
-          child: HobbyImage(path: null, hobbySlug: hobbySlug),
-        ),
-      ),
-    );
-  }
-
-  // A label at the start and its value at the end.
-  Widget _buildRow(BuildContext context, String label, String value,
-      {Widget? icon}) {
+  // One fact: an icon on the hobby's color, the label and its value.
+  Widget _buildRow(
+    BuildContext context,
+    HobbyLook look,
+    IconData icon,
+    String label,
+    String value,
+  ) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
       child: Row(
         children: [
+          CircleAvatar(
+            radius: AppSizes.replyAvatar,
+            backgroundColor: look.color,
+            foregroundColor: look.ink,
+            child: Icon(icon, size: AppSizes.smallIcon),
+          ),
+          const SizedBox(width: AppSpacing.sm),
           Expanded(
             child: Text(label, style: TextStyle(color: mutedColor(context))),
           ),
-          if (icon != null) ...[icon, const SizedBox(width: AppSpacing.sm)],
-          Text(value, style: Theme.of(context).textTheme.titleSmall),
+          Flexible(
+            child: Text(
+              value,
+              textAlign: TextAlign.end,
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
+          ),
         ],
       ),
     );

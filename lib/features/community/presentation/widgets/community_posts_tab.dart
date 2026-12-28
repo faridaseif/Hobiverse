@@ -76,7 +76,7 @@ class CommunityPostsTab extends ConsumerWidget {
         ),
         itemCount: items.length,
         itemBuilder: (context, index) => Padding(
-          padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+          padding: const EdgeInsets.only(bottom: AppSpacing.md),
           child: PostTile(
             key: ValueKey(items[index].id),
             post: items[index],

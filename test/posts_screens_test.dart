@@ -251,6 +251,8 @@ void main() {
       ));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
+      await tester.drag(find.byType(ListView), const Offset(0, -400));
+      await tester.pumpAndSettle();
       await tester.tap(find.byType(TextButton).last); // Reply
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);

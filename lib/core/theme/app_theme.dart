@@ -149,6 +149,65 @@ abstract class AppTheme {
         ),
       ),
 
+      floatingActionButtonTheme: const FloatingActionButtonThemeData(
+        backgroundColor: AppColors.terracottaDark,
+        foregroundColor: AppColors.white,
+        shape: StadiumBorder(),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: colors.onSurface,
+          side: BorderSide(color: colors.onSurface.withValues(alpha: 0.4)),
+          minimumSize: const Size(0, AppSizes.buttonHeight),
+          shape: const StadiumBorder(),
+        ),
+      ),
+
+      // Tabs: a thick rounded line under a bold label.
+      tabBarTheme: TabBarThemeData(
+        labelColor: colors.onSurface,
+        unselectedLabelColor: colors.onSurface.withValues(alpha: 0.7),
+        labelStyle: text.titleSmall,
+        unselectedLabelStyle: text.labelLarge,
+        indicatorSize: TabBarIndicatorSize.label,
+        indicator: UnderlineTabIndicator(
+          borderRadius: BorderRadius.circular(AppRadius.pill),
+          borderSide: BorderSide(
+            color: colors.primary,
+            width: AppSizes.tabLine,
+          ),
+        ),
+        dividerColor: Colors.transparent,
+      ),
+
+      // Messages float above the tab bar as dark rounded notes.
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: AppColors.darkBrown,
+        contentTextStyle: text.bodyMedium!.copyWith(color: AppColors.cream),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.md),
+        ),
+      ),
+
+      // Dialogs, sheets and menus are paper, like the cards.
+      dialogTheme: DialogThemeData(
+        backgroundColor: cardColor,
+        titleTextStyle: text.titleLarge,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+        ),
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: colors.surface,
+      ),
+      popupMenuTheme: PopupMenuThemeData(
+        color: cardColor,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.md),
+        ),
+      ),
+
       progressIndicatorTheme: ProgressIndicatorThemeData(color: colors.primary),
     );
   }

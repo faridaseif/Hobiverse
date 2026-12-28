@@ -18,7 +18,7 @@ import '../widgets/comment_composer.dart';
 import '../widgets/comment_tile.dart';
 import '../widgets/community_dialogs.dart';
 import '../widgets/community_messages.dart';
-import '../widgets/post_content.dart';
+import '../widgets/post_tile.dart';
 import '../widgets/report_dialog.dart';
 import 'create_post_screen.dart';
 
@@ -192,20 +192,21 @@ class _PostDetailsScreenState extends ConsumerState<PostDetailsScreen> {
               child: ListView(
                 padding: const EdgeInsets.all(AppSpacing.md),
                 children: [
-                  PostContent(
+                  PostTile(
+                    expanded: true,
                     post: post,
                     imageUrl: repository.getImageUrl,
                     onLike: () => _run(() => ref
                         .read(postDetailsProvider(widget.postId).notifier)
                         .toggleLike()),
                   ),
-                  const Divider(height: AppSpacing.lg),
+                  const SizedBox(height: AppSpacing.lg),
                   SectionHeader(
                     title: post.isQuestion
                         ? l10n.communityAnswersTitle
                         : l10n.communityCommentsTitle,
                   ),
-                  const SizedBox(height: AppSpacing.sm),
+                  const SizedBox(height: AppSpacing.md),
                   ..._buildComments(l10n, post, isMine),
                 ],
               ),

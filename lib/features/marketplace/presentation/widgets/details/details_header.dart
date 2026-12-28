@@ -1,9 +1,9 @@
 // Owner: M1.
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../../core/constants/enums.dart';
 import '../../../../../core/theme/app_colors.dart';
 import '../../../../../core/theme/app_spacing.dart';
+import '../../../../../core/widgets/price_tag.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../../../data/models/listing.dart';
 import 'details_helpers.dart';
@@ -38,7 +38,7 @@ class DetailsHeader extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.sm),
         ],
-        Text(listing.title, style: theme.textTheme.headlineSmall),
+        Text(listing.title, style: theme.textTheme.headlineMedium),
         const SizedBox(height: AppSpacing.sm),
         _buildPriceRow(context),
         const SizedBox(height: AppSpacing.sm),
@@ -59,44 +59,17 @@ class DetailsHeader extends StatelessWidget {
         spacing: AppSpacing.sm,
         runSpacing: AppSpacing.sm,
         children: [
-          _buildPrice(context),
+          PriceTag(type: listing.type, price: listing.price, big: true),
           _buildPill(
             context,
             label: conditionText(l10n, listing.condition),
-            background: AppColors.sage.withValues(alpha: 0.15),
-            foreground: AppColors.sage,
+            icon: Icons.verified_outlined,
+            background:
+                Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.1),
+            foreground: Theme.of(context).colorScheme.onSurface,
           ),
         ],
       ),
-    );
-  }
-
-  // The price for a sale, "Trade only" for a swap, "Free" for a giveaway.
-  Widget _buildPrice(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    if (listing.type == ListingType.swap) {
-      return _buildPill(
-        context,
-        label: l10n.tradeOnly,
-        icon: Icons.swap_horiz,
-        background: AppColors.sand,
-        foreground: AppColors.darkBrown,
-      );
-    }
-    if (listing.type == ListingType.giveaway) {
-      return _buildPill(
-        context,
-        label: l10n.priceFree,
-        background: AppColors.sage,
-        foreground: AppColors.white,
-      );
-    }
-    return Text(
-      priceText(l10n, listing.price),
-      style: Theme.of(context)
-          .textTheme
-          .headlineSmall!
-          .copyWith(color: AppColors.terracotta),
     );
   }
 

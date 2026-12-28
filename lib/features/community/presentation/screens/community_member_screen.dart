@@ -17,6 +17,7 @@ import '../providers/follow_providers.dart';
 import '../widgets/community_messages.dart';
 import '../widgets/follow_button.dart';
 import '../widgets/follow_counts.dart';
+import '../widgets/member_clubs.dart';
 import '../widgets/member_listings.dart';
 import '../widgets/person_avatar.dart';
 import '../widgets/post_tile.dart';
@@ -60,7 +61,6 @@ class CommunityMemberScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(name),
         actions: [
           // You can report other members, not yourself.
           if (!isMe)
@@ -111,9 +111,10 @@ class CommunityMemberScreen extends ConsumerWidget {
     final isMe = userId == ref.watch(communityCurrentUserProvider);
     return Column(
       children: [
-        PersonAvatar(name: name, radius: AppSizes.roundButton),
+        PersonAvatar(name: name, radius: AppSizes.profileAvatarRadius),
         const SizedBox(height: AppSpacing.sm),
-        Text(name, style: theme.textTheme.titleLarge),
+        Text(name, style: theme.textTheme.headlineSmall),
+        MemberClubs(userId: userId),
         FollowCounts(userId: userId),
         if (!isMe)
           Wrap(
@@ -123,7 +124,6 @@ class CommunityMemberScreen extends ConsumerWidget {
             children: [
               FollowButton(userId: userId),
               OutlinedButton.icon(
-                style: OutlinedButton.styleFrom(shape: const StadiumBorder()),
                 icon: const Icon(
                   Icons.chat_bubble_outline,
                   size: AppSizes.smallIcon,
@@ -165,7 +165,7 @@ class CommunityMemberScreen extends ConsumerWidget {
       for (final post in items)
         Padding(
           key: ValueKey(post.id),
-          padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+          padding: const EdgeInsets.only(bottom: AppSpacing.md),
           child: PostTile(
             post: post,
             imageUrl: repository.getImageUrl,

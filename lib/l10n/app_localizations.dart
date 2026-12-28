@@ -2810,17 +2810,23 @@ abstract class AppLocalizations {
   /// **'Next up'**
   String get feedNextUp;
 
-  /// No description provided for @like.
+  /// No description provided for @eventPreviewTitle.
   ///
   /// In en, this message translates to:
-  /// **'Like'**
-  String get like;
+  /// **'Your event'**
+  String get eventPreviewTitle;
 
-  /// No description provided for @unlike.
+  /// No description provided for @eventPreviewVenue.
   ///
   /// In en, this message translates to:
-  /// **'Unlike'**
-  String get unlike;
+  /// **'Somewhere nice'**
+  String get eventPreviewVenue;
+
+  /// No description provided for @dealDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Deal done'**
+  String get dealDone;
 }
 
 class _AppLocalizationsDelegate

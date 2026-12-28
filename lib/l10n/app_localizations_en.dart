@@ -1574,8 +1574,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feedNextUp => 'Next up';
 
   @override
-  String get like => 'Like';
+  String get eventPreviewTitle => 'Your event';
 
   @override
-  String get unlike => 'Unlike';
+  String get eventPreviewVenue => 'Somewhere nice';
+
+  @override
+  String get dealDone => 'Deal done';
 }

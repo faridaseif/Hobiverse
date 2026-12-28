@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart' as intl;
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../../core/theme/app_colors.dart';
+import '../../../../../core/widgets/user_avatar.dart';
 import '../../../../../core/theme/app_spacing.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../../../../community/presentation/screens/community_member_screen.dart';
@@ -27,7 +27,7 @@ class SellerCard extends ConsumerWidget {
   final String sellerId;
   final bool showFollow;
 
-  /// Draws the white card.
+  /// Draws the card.
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
@@ -50,12 +50,9 @@ class SellerCard extends ConsumerWidget {
                 InkWell(
                   customBorder: const CircleBorder(),
                   onTap: () => openMemberPage(context, sellerId),
-                  child: CircleAvatar(
+                  child: UserAvatar(
+                    name: realName,
                     radius: DetailsSizes.sellerRadius,
-                    backgroundColor: AppColors.sand,
-                    foregroundColor: AppColors.darkBrown,
-                    child:
-                        Text(realName.isEmpty ? '' : realName.substring(0, 1)),
                   ),
                 ),
                 const SizedBox(width: AppSpacing.md),

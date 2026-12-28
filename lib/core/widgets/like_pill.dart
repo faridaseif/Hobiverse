@@ -26,7 +26,7 @@ class LikePill extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return Tooltip(
-      message: isLiked ? l10n.unlike : l10n.like,
+      message: isLiked ? l10n.communityUnlike : l10n.communityLike,
       child: Material(
         color: ink.withValues(alpha: isLiked ? 0.22 : 0.1),
         shape: const StadiumBorder(),
@@ -56,13 +56,14 @@ class LikePill extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: AppSpacing.xs),
-                Text(
-                  '$count',
+                Flexible(
+                    child: Text(
+                  l10n.communityLikeCount(count),
                   style: Theme.of(context)
                       .textTheme
                       .labelLarge!
                       .copyWith(color: ink),
-                ),
+                )),
               ],
             ),
           ),

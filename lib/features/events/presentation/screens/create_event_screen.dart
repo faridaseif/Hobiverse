@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/constants/enums.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/app_button.dart';
+import '../../../../core/widgets/event_ticket.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../community/presentation/providers/community_session_provider.dart';
 import '../../../community/presentation/widgets/post_photos_field.dart';
@@ -187,6 +188,35 @@ class _CreateEventScreenState extends ConsumerState<CreateEventScreen> {
     }
   }
 
+  // The ticket people will see; it fills in while you type.
+  Widget _buildPreview(AppLocalizations l10n, List<HobbyOption> hobbies) {
+    var slug = '';
+    for (final hobby in hobbies) {
+      if (hobby.id == _hobbyId) slug = hobby.slug;
+    }
+    return ListenableBuilder(
+      listenable: Listenable.merge([_title, _venue, _startText]),
+      builder: (context, child) => ExcludeSemantics(
+        child: SizedBox(
+          height: MediaQuery.textScalerOf(context).scale(AppSizes.ticketHeight),
+          child: EventTicket(
+            startsAt: _date,
+            kind: [
+              _type == EventType.workshop
+                  ? l10n.eventWorkshop
+                  : l10n.eventMeetup,
+              if (_startText.text.isNotEmpty) _startText.text,
+            ].join(' · '),
+            title: _title.text.isEmpty ? l10n.eventPreviewTitle : _title.text,
+            place: _venue.text.isEmpty ? l10n.eventPreviewVenue : _venue.text,
+            hobbySlug: slug,
+            onTap: null,
+          ),
+        ),
+      ),
+    );
+  }
+
   /// Draws the form.
   @override
   Widget build(BuildContext context) {
@@ -204,6 +234,8 @@ class _CreateEventScreenState extends ConsumerState<CreateEventScreen> {
           child: ListView(
             padding: const EdgeInsets.all(AppSpacing.md),
             children: [
+              _buildPreview(l10n, hobbies),
+              gap,
               DropdownButtonFormField<EventType>(
                 initialValue: _type,
                 decoration: InputDecoration(

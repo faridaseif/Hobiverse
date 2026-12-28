@@ -13,8 +13,9 @@ import '../providers/listings_provider.dart';
 import '../providers/nearby_listings_provider.dart';
 import 'filter_sheet.dart';
 import 'governorate_sheet.dart';
+import 'search_bar_row.dart';
 
-/// The title and buttons, the location pill and the type switcher.
+/// The title and buttons, the search with the place, and the type switcher.
 class MarketplaceTopBar extends ConsumerWidget {
   /// Creates the top bar.
   const MarketplaceTopBar({super.key});
@@ -64,7 +65,7 @@ class MarketplaceTopBar extends ConsumerWidget {
                 alignment: AlignmentDirectional.centerStart,
                 child: Text(
                   l10n.marketplace,
-                  style: Theme.of(context).textTheme.headlineSmall,
+                  style: Theme.of(context).textTheme.headlineMedium,
                 ),
               ),
             ),
@@ -76,20 +77,23 @@ class MarketplaceTopBar extends ConsumerWidget {
               ),
               onPressed: () => showFilterSheet(context),
             ),
-            // DEV ONLY: remove when login is ready
+            const ThemeToggleButton(),
           ],
         ),
         const SizedBox(height: AppSpacing.sm),
         Row(
           children: [
-            Flexible(
+            const Expanded(child: SearchBarRow()),
+            const SizedBox(width: AppSpacing.sm),
+            ConstrainedBox(
+              constraints: const BoxConstraints(
+                maxWidth: AppSizes.placePillWidth,
+              ),
               child: LocationPill(
                 label: placeName,
                 onTap: () => showGovernorateSheet(context),
               ),
             ),
-            const SizedBox(width: AppSpacing.sm),
-            const ThemeToggleButton(),
           ],
         ),
         const SizedBox(height: AppSpacing.md),

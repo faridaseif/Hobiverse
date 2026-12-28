@@ -4,15 +4,26 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/theme/hobby_look.dart';
+import '../../../../core/widgets/hobby_patch.dart';
+import '../../../../core/widgets/pattern_box.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../discovery/presentation/screens/discovery_entry.dart';
 
-/// "Discover your next hobby" over the photo, faded into warm colors.
+/// "Discover your next hobby": opens the starter kits. The photo is a big
+/// patch sewn on the corner.
 class HeroBanner extends StatelessWidget {
   /// Creates the banner.
   const HeroBanner({super.key});
 
-  /// Draws the photo, a see-through gradient over it, then the text.
+  static const _look = HobbyLook(
+    AppColors.teal,
+    AppColors.white,
+    Icons.interests_rounded,
+    HobbyPattern.rings,
+  );
+
+  /// Draws the text at the start and the patch at the end.
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -20,73 +31,59 @@ class HeroBanner extends StatelessWidget {
     final number = intl.NumberFormat.decimalPattern(l10n.localeName);
 
     return ClipRRect(
-      borderRadius: BorderRadius.circular(AppRadius.card),
-      child: Container(
-        color: AppColors.darkBrown, // shows if the photo cannot load
-        constraints: const BoxConstraints(minHeight: AppSizes.bannerHeight),
+      borderRadius: BorderRadius.circular(AppRadius.lg),
+      child: PatternBox(
+        look: _look,
         child: Stack(
           children: [
-            Positioned.fill(
-              child: Image.asset(
-                'assets/images/banner.png',
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stack) => const SizedBox(),
-              ),
-            ),
-            // Solid enough behind the text, clear over the paints.
-            Positioned.fill(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: AlignmentDirectional.centerStart,
-                    end: AlignmentDirectional.centerEnd,
-                    colors: [
-                      AppColors.darkBrown.withValues(alpha: 0.92),
-                      AppColors.darkBrown.withValues(alpha: 0.75),
-                      AppColors.terracotta.withValues(alpha: 0.35),
-                      AppColors.terracotta.withValues(alpha: 0),
-                    ],
-                    stops: const [0, 0.45, 0.7, 1],
+            PositionedDirectional(
+              end: -AppSpacing.xl,
+              top: 0,
+              bottom: 0,
+              child: Center(
+                child: SizedBox.square(
+                  dimension: AppSizes.bannerHeight,
+                  child: ClipPath(
+                    clipper: const ShapeBorderClipper(shape: patchShape),
+                    child: Image.asset(
+                      'assets/images/banner.png',
+                      fit: BoxFit.cover,
+                      alignment: Alignment.centerRight,
+                      errorBuilder: (context, error, stack) => const SizedBox(),
+                    ),
                   ),
                 ),
               ),
             ),
             Padding(
-              padding: const EdgeInsets.all(AppSpacing.md),
-              child: Row(
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                AppSpacing.md,
+                AppSpacing.md,
+                AppSizes.bannerHeight - AppSpacing.lg,
+                AppSpacing.md,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(
-                    flex: 3,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          l10n.heroTitle,
-                          style: text.titleLarge!.copyWith(
-                            color: AppColors.cream,
-                          ),
-                        ),
-                        const SizedBox(height: AppSpacing.xs),
-                        Text(
-                          l10n.heroSubtitle(l10n.priceEgp(number.format(500))),
-                          style: text.bodySmall!.copyWith(
-                            color: AppColors.cream,
-                          ),
-                        ),
-                        const SizedBox(height: AppSpacing.sm),
-                        FilledButton(
-                          style: FilledButton.styleFrom(
-                            backgroundColor: AppColors.sand,
-                            foregroundColor: AppColors.darkBrown,
-                            shape: const StadiumBorder(),
-                          ),
-                          onPressed: () => openStarterKit(context),
-                          child: Text(l10n.explore),
-                        ),
-                      ],
-                    ),
+                  Text(
+                    l10n.heroTitle,
+                    style: text.titleLarge!.copyWith(color: AppColors.white),
                   ),
-                  const Spacer(flex: 2),
+                  const SizedBox(height: AppSpacing.xs),
+                  Text(
+                    l10n.heroSubtitle(l10n.priceEgp(number.format(500))),
+                    style: text.bodySmall!.copyWith(color: AppColors.white),
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
+                  FilledButton(
+                    style: FilledButton.styleFrom(
+                      backgroundColor: AppColors.sand,
+                      foregroundColor: AppColors.darkBrown,
+                      shape: const StadiumBorder(),
+                    ),
+                    onPressed: () => openStarterKit(context),
+                    child: Text(l10n.explore),
+                  ),
                 ],
               ),
             ),

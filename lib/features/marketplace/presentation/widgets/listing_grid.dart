@@ -35,21 +35,37 @@ class ListingGrid extends StatelessWidget {
         ),
       );
     }
-    return GridView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      padding: EdgeInsets.zero,
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        mainAxisExtent: AppSizes.listingCardHeight,
-        mainAxisSpacing: AppSpacing.sm,
-        crossAxisSpacing: AppSpacing.sm,
-      ),
-      itemCount: items.length,
-      itemBuilder: (context, index) => MarketplaceCard(
-        key: ValueKey(items[index].id),
-        listing: items[index],
-      ),
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(child: _buildColumn(context, 0)),
+        const SizedBox(width: AppSpacing.md),
+        Expanded(child: _buildColumn(context, 1)),
+      ],
+    );
+  }
+
+  // Every second item, tall and short in turn, so the columns are staggered.
+  Widget _buildColumn(BuildContext context, int first) {
+    final scaler = MediaQuery.textScalerOf(context);
+    return Column(
+      children: [
+        for (var i = first; i < items.length; i += 2)
+          Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.md),
+            child: SizedBox(
+              height: scaler.scale(
+                (i ~/ 2 + first).isEven
+                    ? AppSizes.tallCardHeight
+                    : AppSizes.shortCardHeight,
+              ),
+              child: MarketplaceCard(
+                key: ValueKey(items[i].id),
+                listing: items[i],
+              ),
+            ),
+          ),
+      ],
     );
   }
 }

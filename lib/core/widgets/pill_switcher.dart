@@ -31,23 +31,28 @@ class PillSwitcher extends StatelessWidget {
           children: [
             for (var i = 0; i < labels.length; i++)
               Expanded(
-                child: Material(
-                  color: i == selectedIndex
-                      ? AppColors.terracotta
-                      : Colors.transparent,
-                  shape: const StadiumBorder(),
-                  child: InkWell(
-                    customBorder: const StadiumBorder(),
-                    onTap: () => onSelected(i),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        vertical: AppSpacing.sm,
-                      ),
-                      child: Text(
-                        labels[i],
-                        textAlign: TextAlign.center,
-                        style: theme.textTheme.labelLarge!.copyWith(
-                          color: i == selectedIndex ? AppColors.white : null,
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 200),
+                  decoration: ShapeDecoration(
+                    color: AppColors.terracottaDark
+                        .withValues(alpha: i == selectedIndex ? 1 : 0),
+                    shape: const StadiumBorder(),
+                  ),
+                  child: Material(
+                    type: MaterialType.transparency,
+                    child: InkWell(
+                      customBorder: const StadiumBorder(),
+                      onTap: () => onSelected(i),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          vertical: AppSpacing.sm,
+                        ),
+                        child: Text(
+                          labels[i],
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.labelLarge!.copyWith(
+                            color: i == selectedIndex ? AppColors.white : null,
+                          ),
                         ),
                       ),
                     ),

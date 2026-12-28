@@ -3,14 +3,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/widgets/hobby_image.dart';
+import '../../../../core/theme/hobby_look.dart';
+import '../../../../core/widgets/hobby_patch.dart';
+import '../../../../core/widgets/pattern_box.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/models/community.dart';
 import '../providers/community_details_provider.dart';
 import 'community_messages.dart';
 import 'join_button.dart';
 
-/// The hobby photo, member and post counts, and the join button.
+/// The top of a club's page: photo, name, counts and the join button.
 class CommunityHeader extends ConsumerStatefulWidget {
   /// Creates the header for [community].
   const CommunityHeader({super.key, required this.community});
@@ -51,49 +53,63 @@ class _CommunityHeaderState extends ConsumerState<CommunityHeader> {
     }
   }
 
-  /// Draws a short photo strip, then the counts and the button.
+  /// Draws the photo patch, the counts and the button on the club's color.
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
+    final text = Theme.of(context).textTheme;
     final community = widget.community;
+    final look = hobbyLook(community.slug);
 
-    return Padding(
-      padding: const EdgeInsets.all(AppSpacing.md),
-      child: Row(
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(AppRadius.md),
-            child: SizedBox.square(
-              dimension: AppSizes.categoryTileWidth / 2,
-              child: HobbyImage(
-                path: 'assets/images/hobbies/${community.slug}.jpg',
-                hobbySlug: community.slug,
+    return PatternBox(
+      look: look,
+      child: Padding(
+        padding: const EdgeInsetsDirectional.fromSTEB(
+          AppSpacing.md,
+          0,
+          AppSpacing.md,
+          AppSpacing.md,
+        ),
+        child: Row(
+          children: [
+            PhotoPatch(slug: community.slug, size: AppSizes.patchLarge),
+            const SizedBox(width: AppSpacing.md),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    community
+                        .name(Localizations.localeOf(context).languageCode),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: text.headlineMedium!.copyWith(color: look.ink),
+                  ),
+                  Wrap(
+                    spacing: AppSpacing.md,
+                    children: [
+                      Text(
+                        l10n.communityMemberCount(community.memberCount),
+                        style: text.bodyMedium!.copyWith(color: look.ink),
+                      ),
+                      Text(
+                        l10n.communityPostCount(community.postCount),
+                        style: text.bodyMedium!.copyWith(color: look.ink),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
+                  JoinButton(
+                    isJoined: community.isJoined,
+                    isBusy: _busy,
+                    onPressed: _toggleJoin,
+                    look: look,
+                  ),
+                ],
               ),
             ),
-          ),
-          const SizedBox(width: AppSpacing.md),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.communityMemberCount(community.memberCount),
-                  style: theme.textTheme.titleSmall,
-                ),
-                Text(
-                  l10n.communityPostCount(community.postCount),
-                  style: theme.textTheme.bodySmall,
-                ),
-              ],
-            ),
-          ),
-          JoinButton(
-            isJoined: community.isJoined,
-            isBusy: _busy,
-            onPressed: _toggleJoin,
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

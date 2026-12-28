@@ -9,10 +9,17 @@ import '../theme/app_spacing.dart';
 /// A shop tag with a punched hole: the price, "Swap" or "Free".
 class PriceTag extends StatelessWidget {
   /// Creates the tag. [price] is in EGP and only used for items on sale.
-  const PriceTag({super.key, required this.type, required this.price});
+  /// A [big] one is for the item's own page.
+  const PriceTag({
+    super.key,
+    required this.type,
+    required this.price,
+    this.big = false,
+  });
 
   final ListingType type;
   final double? price;
+  final bool big;
 
   /// Draws the tag in the color of the listing type.
   @override
@@ -23,6 +30,8 @@ class PriceTag extends StatelessWidget {
     var color = AppColors.terracottaDark;
     var ink = AppColors.white;
     IconData? icon;
+    final text = Theme.of(context).textTheme;
+    final style = big ? text.headlineSmall! : text.titleSmall!;
     if (type == ListingType.swap) {
       label = l10n.priceSwap;
       color = AppColors.sand;
@@ -57,10 +66,7 @@ class PriceTag extends StatelessWidget {
                   label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context)
-                      .textTheme
-                      .titleSmall!
-                      .copyWith(color: ink),
+                  style: style.copyWith(color: ink),
                 ),
               ),
             ],

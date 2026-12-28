@@ -12,19 +12,23 @@ class SwapWantedBox extends StatelessWidget {
 
   final String swapFor;
 
-  /// Draws the sand-tinted box.
+  /// Draws the sand box.
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     return Container(
       padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
-        color: AppColors.sand.withValues(alpha: 0.3),
-        borderRadius: BorderRadius.circular(AppRadius.card),
+        color: AppColors.sand,
+        borderRadius: BorderRadius.circular(AppRadius.lg),
       ),
       child: Row(
         children: [
-          const Icon(Icons.swap_horiz, color: AppColors.terracotta),
+          const CircleAvatar(
+            backgroundColor: AppColors.darkBrown,
+            foregroundColor: AppColors.sand,
+            child: Icon(Icons.swap_horiz_rounded),
+          ),
           const SizedBox(width: AppSpacing.md),
           Expanded(
             child: Column(
@@ -32,9 +36,12 @@ class SwapWantedBox extends StatelessWidget {
               children: [
                 Text(
                   AppLocalizations.of(context)!.orTradeFor,
-                  style: text.titleSmall,
+                  style: text.labelLarge!.copyWith(color: AppColors.darkBrown),
                 ),
-                Text(swapFor, style: text.bodyMedium),
+                Text(
+                  swapFor,
+                  style: text.titleMedium!.copyWith(color: AppColors.darkBrown),
+                ),
               ],
             ),
           ),

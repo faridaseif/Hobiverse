@@ -31,6 +31,8 @@ abstract class AppSizes {
   static const menuHeight = 320.0; // long dropdown lists scroll
   static const pageWidth = 600.0; // widest the browse page gets
   static const listingCardHeight = 264.0;
+  static const tallCardHeight = 288.0; // the staggered marketplace grid
+  static const shortCardHeight = 228.0;
   static const listingCardWidth = 172.0; // in a horizontal row
   static const wideCardHeight = 132.0;
   static const wideCardPhoto = 132.0;
@@ -39,18 +41,22 @@ abstract class AppSizes {
   static const roundButton = 40.0; // the light and dark toggle
   static const smallIcon = 18.0;
   static const avatarRadius = 10.0;
+  static const replyAvatar = 16.0;
   static const profileAvatarRadius = 44.0; // the big photo on the profile
   static const chatAvatarRadius = 24.0; // in the Messages list
   static const bannerHeight = 176.0;
+  static const placePillWidth = 132.0; // beside the marketplace search
   static const smallFabHeight = 44.0; // the "List an Item" button
   static const categoryTileWidth = 105.0; // in the scrolling row
   static const categoryRowHeight = 126.0; // square photo plus name
   static const fabClearance = 88.0; // space under the last card
   static const cardElevation = 2.0;
   static const borderWidth = 2.0;
+  static const tabLine = 4.0; // under the open tab
 
   // The hobby club shapes.
   static const patch = 72.0; // a club patch in a row
+  static const patchLarge = 104.0; // on a club's page
   static const patchSmall = 44.0; // a patch stuck on a photo
   static const patchTile = 84.0; // the patch with its name
   static const patchRowHeight = 104.0;
@@ -59,7 +65,7 @@ abstract class AppSizes {
   static const ticketWidth = 292.0; // in a horizontal row
   static const ticketHeight = 128.0;
   static const ticketPhoto = 168.0; // on the big ticket
-  static const likePillHeight = 36.0;
+  static const ticketHero = 210.0; // the photo on an event's page
   static const spine = 14.0; // the stitched edge of a note
   static const showcaseRatio = 1.15; // photo width divided by height
 }

@@ -1,19 +1,23 @@
+import 'dart:io';
+
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/hobby_look.dart';
 import 'pattern_box.dart';
 
-/// A photo from the app's assets or the web, filling its parent.
+/// A photo from the assets, the web, or just picked, filling its parent.
 /// Without a photo it shows the hobby club's pattern and icon.
 class HobbyImage extends StatelessWidget {
-  /// Creates the image. [path] is an asset path, a URL or null.
+  /// Creates the image. [path] is an asset path, a URL, a file
+  /// path or null.
   const HobbyImage({super.key, required this.path, required this.hobbySlug});
 
   final String? path;
   final String hobbySlug;
 
-  /// Picks Image.asset, CachedNetworkImage or the placeholder.
+  /// Picks the right image widget, or the placeholder.
   @override
   Widget build(BuildContext context) {
     final placeholder = _placeholder();
@@ -34,7 +38,15 @@ class HobbyImage extends StatelessWidget {
         errorWidget: (context, url, error) => placeholder,
       );
     }
-    return placeholder;
+    if (source.isEmpty) return placeholder;
+    // A photo just picked: in the browser it is a link, not a file.
+    ImageProvider image = NetworkImage(source);
+    if (!kIsWeb) image = FileImage(File(source));
+    return Image(
+      image: image,
+      fit: BoxFit.cover,
+      errorBuilder: (context, error, stack) => placeholder,
+    );
   }
 
   // The club's color and pattern with its icon.

@@ -52,6 +52,7 @@ class MyEventsScreen extends ConsumerWidget {
           padding: const EdgeInsets.only(bottom: AppSpacing.md),
           child: EventCard(
             key: ValueKey(items[index].id),
+            big: index == 0,
             event: items[index],
             onTap: () => Navigator.of(context).push(MaterialPageRoute(
               builder: (_) => EventDetailsScreen(eventId: items[index].id),

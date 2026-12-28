@@ -1,15 +1,17 @@
-// Owner: M2. Feature-local until the shared PostCard (M3) is ready.
+// Owner: M2.
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/constants/enums.dart';
+import '../../../../core/widgets/post_card.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../data/models/post.dart';
-import 'author_header.dart';
-import 'post_stats_row.dart';
-import 'post_photo.dart';
-import 'post_type_badge.dart';
+import '../providers/community_session_provider.dart';
+import '../screens/community_member_screen.dart';
 
-/// A rounded card with the author, time, type, text, photo and counts.
-class PostTile extends StatelessWidget {
+/// Fills the shared PostCard with a post. [expanded] shows the whole text and
+/// every photo, for the details page.
+class PostTile extends ConsumerWidget {
   /// Creates the card for [post]. [imageUrl] turns a photo path into a URL.
   const PostTile({
     super.key,
@@ -17,59 +19,51 @@ class PostTile extends StatelessWidget {
     required this.imageUrl,
     this.onTap,
     this.onLike,
+    this.expanded = false,
   });
 
   final Post post;
   final String Function(String path) imageUrl;
   final VoidCallback? onTap;
-  final VoidCallback? onLike; // null shows the like count only
+  final VoidCallback? onLike;
+  final bool expanded;
 
-  /// Draws the post.
+  // "Question", "Showcase" or "Discussion".
+  String _typeName(AppLocalizations l10n) {
+    if (post.type == PostType.question) return l10n.communityTypeQuestion;
+    if (post.type == PostType.showcase) return l10n.communityTypeShowcase;
+    return l10n.communityTypeDiscussion;
+  }
+
+  /// Looks up the author and the hobby, then draws the card.
   @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final days = DateTime.now().difference(post.createdAt).inDays;
+    var slug = '';
+    for (final hobby in ref.watch(communityHobbiesProvider).value ?? []) {
+      if (hobby.id == post.hobbyId) slug = hobby.slug;
+    }
 
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      margin: EdgeInsets.zero,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.md),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              AuthorHeader(
-                authorId: post.authorId,
-                createdAt: post.createdAt,
-                trailing: PostTypeBadge(type: post.type),
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              if (post.title != null)
-                Text(post.title!, style: theme.textTheme.titleMedium),
-              Text(
-                post.body,
-                maxLines: 3,
-                overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.bodyMedium,
-              ),
-              if (post.images.isNotEmpty) ...[
-                const SizedBox(height: AppSpacing.sm),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(AppRadius.md),
-                  child: SizedBox(
-                    height: AppSizes.bannerHeight,
-                    width: double.infinity,
-                    child: PostPhoto(source: imageUrl(post.images.first.path)),
-                  ),
-                ),
-              ],
-              const SizedBox(height: AppSpacing.sm),
-              PostStatsRow(post: post, onLike: onLike),
-            ],
-          ),
-        ),
-      ),
+    return PostCard(
+      type: post.type,
+      authorName: ref.watch(memberNameProvider(post.authorId)),
+      subtitle: '${_typeName(l10n)} · ${l10n.postedAgo(days < 0 ? 0 : days)}',
+      title: post.title,
+      body: post.body,
+      imagePath: post.images.isEmpty ? null : imageUrl(post.images.first.path),
+      morePhotos: [
+        if (expanded)
+          for (final image in post.images.skip(1)) imageUrl(image.path),
+      ],
+      hobbySlug: slug,
+      isLiked: post.likedByMe,
+      likeCount: post.likeCount,
+      commentCount: post.commentCount,
+      expanded: expanded,
+      onTap: onTap,
+      onLikeTap: onLike,
+      onAuthorTap: () => openMemberPage(context, post.authorId),
     );
   }
 }

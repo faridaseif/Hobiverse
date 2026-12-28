@@ -2,7 +2,6 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../core/constants/enums.dart';
-import '../../../../../core/theme/app_colors.dart';
 import '../../../../../core/theme/app_spacing.dart';
 import '../../../../../l10n/app_localizations.dart';
 
@@ -34,7 +33,7 @@ class OfferTypeLabel extends StatelessWidget {
         vertical: AppSpacing.xs,
       ),
       decoration: BoxDecoration(
-        border: Border.all(color: AppColors.terracotta),
+        border: Border.all(color: Theme.of(context).colorScheme.primary),
         borderRadius: BorderRadius.circular(AppRadius.pill),
       ),
       child: Text(

@@ -84,14 +84,14 @@ class _CommunitiesScreenState extends ConsumerState<CommunitiesScreen> {
     );
   }
 
-  // Title, "Test as" and the light/dark toggle.
+  // Title, events, your page and the light/dark toggle.
   Widget _buildTopBar(AppLocalizations l10n) {
     return Row(
       children: [
         Expanded(
           child: Text(
             l10n.communitiesTitle,
-            style: Theme.of(context).textTheme.headlineSmall,
+            style: Theme.of(context).textTheme.headlineMedium,
           ),
         ),
         // Workshops and meetups across Egypt.
@@ -114,7 +114,6 @@ class _CommunitiesScreenState extends ConsumerState<CommunitiesScreen> {
             ),
           ),
         ),
-        // DEV ONLY: remove when login is ready
         const ThemeToggleButton(),
       ],
     );
@@ -140,11 +139,13 @@ class _CommunitiesScreenState extends ConsumerState<CommunitiesScreen> {
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       padding: EdgeInsets.zero,
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
-        mainAxisExtent: AppSizes.listingCardHeight,
-        mainAxisSpacing: AppSpacing.sm,
-        crossAxisSpacing: AppSpacing.sm,
+        // Taller when the reader uses large text.
+        mainAxisExtent:
+            MediaQuery.textScalerOf(context).scale(AppSizes.listingCardHeight),
+        mainAxisSpacing: AppSpacing.md,
+        crossAxisSpacing: AppSpacing.md,
       ),
       itemCount: items.length,
       itemBuilder: (context, index) {

@@ -803,6 +803,7 @@
   },
   "feedTryNew": "Try something new",
   "feedNextUp": "Next up",
-  "like": "Like",
-  "unlike": "Unlike"
+  "eventPreviewTitle": "Your event",
+  "eventPreviewVenue": "Somewhere nice",
+  "dealDone": "Deal done"
 }

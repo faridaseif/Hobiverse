@@ -11,18 +11,13 @@ import '../../../../core/widgets/loading_state.dart';
 import '../../../../core/widgets/section_header.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../community/presentation/providers/community_session_provider.dart';
-import '../../../community/presentation/screens/community_member_screen.dart';
 import '../../../community/presentation/widgets/community_dialogs.dart';
-import '../../../community/presentation/widgets/person_avatar.dart';
 import '../../../community/presentation/widgets/person_row.dart';
-import '../../../community/presentation/widgets/post_photo.dart';
 import '../../../community/presentation/widgets/report_dialog.dart';
 import '../../data/models/event.dart';
 import '../providers/event_details_provider.dart';
-import '../providers/events_repository_provider.dart';
-import '../widgets/event_spots_text.dart';
+import '../widgets/event_details_ticket.dart';
 import '../widgets/event_text.dart';
-import '../widgets/event_type_badge.dart';
 
 /// One event: when, where, price, places, who is going, and the RSVP button.
 class EventDetailsScreen extends ConsumerStatefulWidget {
@@ -120,13 +115,8 @@ class _EventDetailsScreenState extends ConsumerState<EventDetailsScreen> {
   // The photo, the details, the attendees and the RSVP button.
   Widget _buildPage(AppLocalizations l10n, Event event) {
     final theme = Theme.of(context);
-    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
     final me = ref.watch(communityCurrentUserProvider);
     final isMine = event.organizerId == me;
-    final places = ref.watch(communityGovernoratesProvider).value ?? [];
-    final place = governorateName(places, event.governorateId, isArabic);
-    final repository = ref.watch(eventsRepositoryProvider);
-    final organizer = ref.watch(memberNameProvider(event.organizerId));
 
     return Scaffold(
       appBar: AppBar(
@@ -162,54 +152,7 @@ class _EventDetailsScreenState extends ConsumerState<EventDetailsScreen> {
         child: ListView(
           padding: const EdgeInsets.all(AppSpacing.md),
           children: [
-            if (event.imagePath != null)
-              ClipRRect(
-                borderRadius: BorderRadius.circular(AppRadius.card),
-                child: SizedBox(
-                  height: AppSizes.bannerHeight,
-                  child: PostPhoto(
-                    source: repository.getImageUrl(event.imagePath!),
-                  ),
-                ),
-              ),
-            const SizedBox(height: AppSpacing.md),
-            Row(
-              children: [
-                EventTypeBadge(type: event.type),
-                const SizedBox(width: AppSpacing.sm),
-                Expanded(child: EventSpotsText(event: event)),
-              ],
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            Text(event.title, style: theme.textTheme.titleLarge),
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: PersonAvatar(name: organizer),
-              title: Text(l10n.eventOrganizedBy(organizer)),
-              onTap: () => openMemberPage(context, event.organizerId),
-            ),
-            _info(
-              Icons.event_outlined,
-              l10n.eventWhen,
-              eventDateText(l10n, event.startsAt, event.endsAt),
-            ),
-            _info(
-              Icons.place_outlined,
-              l10n.eventWhere,
-              place.isEmpty ? event.venue : '${event.venue}, $place',
-            ),
-            _info(
-              Icons.payments_outlined,
-              l10n.eventPrice,
-              eventPriceText(l10n, event.price),
-            ),
-            _info(
-              Icons.groups_outlined,
-              l10n.eventPlaces,
-              event.capacity == null
-                  ? '${l10n.eventNoLimit} · ${l10n.eventGoingCount(event.goingCount)}'
-                  : l10n.eventCapacityLine(event.goingCount, event.capacity!),
-            ),
+            EventDetailsTicket(event: event),
             if (event.description.isNotEmpty) ...[
               const SizedBox(height: AppSpacing.md),
               SectionHeader(title: l10n.eventAbout),
@@ -245,17 +188,6 @@ class _EventDetailsScreenState extends ConsumerState<EventDetailsScreen> {
       icon: Icons.event_available_outlined,
       isLoading: _busy,
       onPressed: event.isFull ? null : () => _toggleRsvp(event),
-    );
-  }
-
-  // One detail: an icon, a small label and the value.
-  Widget _info(IconData icon, String label, String value) {
-    final theme = Theme.of(context);
-    return ListTile(
-      contentPadding: EdgeInsets.zero,
-      leading: Icon(icon),
-      title: Text(label, style: theme.textTheme.labelMedium),
-      subtitle: Text(value, style: theme.textTheme.bodyMedium),
     );
   }
 

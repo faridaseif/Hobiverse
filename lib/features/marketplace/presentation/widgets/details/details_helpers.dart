@@ -3,7 +3,6 @@ import 'package:intl/intl.dart' as intl;
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../core/constants/enums.dart';
-import '../../../../../core/theme/app_colors.dart';
 import '../../../../../core/theme/app_spacing.dart';
 import '../../../../../core/utils/error_text.dart';
 import '../../../../../l10n/app_localizations.dart';
@@ -64,8 +63,6 @@ Color mutedColor(BuildContext context) {
 /// The outlined terracotta pill.
 ButtonStyle outlinedPillStyle() {
   return OutlinedButton.styleFrom(
-    foregroundColor: AppColors.terracotta,
-    side: const BorderSide(color: AppColors.terracotta),
     minimumSize: const Size(0, AppSizes.buttonHeight),
     padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
     shape: const StadiumBorder(),

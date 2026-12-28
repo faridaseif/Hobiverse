@@ -1,8 +1,11 @@
 // Owner: M3.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart' as intl;
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/constants/enums.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/widgets/event_ticket.dart';
 import '../../../../core/widgets/section_header.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../events/presentation/screens/event_details_screen.dart';
@@ -11,7 +14,6 @@ import '../../../marketplace/presentation/providers/governorate_options_provider
 import '../../../profile/presentation/providers/profile_providers.dart';
 import '../../data/models/feed_item.dart';
 import '../providers/feed_providers.dart';
-import 'event_ticket.dart';
 import 'section_state.dart';
 
 /// "Upcoming events": the next one as a big ticket, the others in a row.
@@ -33,13 +35,26 @@ class EventsSection extends ConsumerWidget {
         placeName = isArabic ? place.nameAr : place.nameEn;
       }
     }
+    final l10n = AppLocalizations.of(context)!;
+    final time = intl.DateFormat.jm(l10n.localeName).format(event.startsAt!);
+    final type = event.eventType == EventType.workshop
+        ? l10n.eventWorkshop
+        : l10n.eventMeetup;
+    final spots = event.spotsLeft;
     return EventTicket(
       key: ValueKey(event.id),
       big: big,
-      event: event,
-      placeName: placeName,
+      ribbon: big ? l10n.feedNextUp : null,
+      startsAt: event.startsAt,
+      kind: '$type · $time',
+      title: event.title,
+      place: '$placeName · ${ref.watch(userNameProvider(event.authorId))}',
       hobbySlug: hobbyOf(ref, event.hobbyId)?.slug ?? '',
-      hostName: ref.watch(userNameProvider(event.authorId)),
+      imagePath: event.imagePath,
+      isGoing: event.isMine,
+      status: event.isMine
+          ? l10n.eventYouAreGoing
+          : (spots == null ? null : l10n.eventSpotsLeft(spots)),
       onTap: () =>
           openAboveTabs(context, EventDetailsScreen(eventId: event.id)),
     );

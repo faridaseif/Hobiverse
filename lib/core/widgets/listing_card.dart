@@ -5,6 +5,7 @@ import '../theme/app_spacing.dart';
 import 'hobby_image.dart';
 import 'price_tag.dart';
 import 'save_button.dart';
+import 'tap_scale.dart';
 import 'user_avatar.dart';
 
 /// A marketplace item: a photo wearing its price tag, then title and seller.
@@ -47,8 +48,7 @@ class ListingCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (!wide) {
-      return InkWell(
-        borderRadius: BorderRadius.circular(AppRadius.lg),
+      return TapScale(
         onTap: onTap,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

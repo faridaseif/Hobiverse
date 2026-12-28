@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/constants/enums.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/theme/hobby_look.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/error_state.dart';
 import '../../../../core/widgets/loading_state.dart';
@@ -58,13 +59,14 @@ class CommunityScreen extends ConsumerWidget {
   // The header and the three tabs.
   Widget _buildTabs(BuildContext context, WidgetRef ref, Community community) {
     final l10n = AppLocalizations.of(context)!;
-    final language = Localizations.localeOf(context).languageCode;
+    final look = hobbyLook(community.slug);
 
     return DefaultTabController(
       length: 3,
       child: Scaffold(
         appBar: AppBar(
-          title: Text(community.name(language)),
+          backgroundColor: look.color,
+          foregroundColor: look.ink,
           actions: [
             // This hobby's upcoming workshops and meetups.
             IconButton(
@@ -81,13 +83,6 @@ class CommunityScreen extends ConsumerWidget {
               },
             ),
           ],
-          bottom: TabBar(
-            tabs: [
-              Tab(text: l10n.communityTabPosts),
-              Tab(text: l10n.communityTabQuestions),
-              Tab(text: l10n.communityTabMembers),
-            ],
-          ),
         ),
         body: Center(
           child: ConstrainedBox(
@@ -96,6 +91,13 @@ class CommunityScreen extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 CommunityHeader(community: community),
+                TabBar(
+                  tabs: [
+                    Tab(text: l10n.communityTabPosts),
+                    Tab(text: l10n.communityTabQuestions),
+                    Tab(text: l10n.communityTabMembers),
+                  ],
+                ),
                 Expanded(
                   child: TabBarView(
                     children: [
