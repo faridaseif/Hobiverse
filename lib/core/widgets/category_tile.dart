@@ -33,36 +33,40 @@ class CategoryTile extends StatelessWidget {
     final theme = Theme.of(context);
     final look = hobbyLook(hobbySlug);
 
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 200),
-      clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        color: selected ? look.color : look.color.withValues(alpha: 0),
-        borderRadius: BorderRadius.circular(AppRadius.lg),
-      ),
-      child: TapScale(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.xs),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(
-                child: Center(
-                  child: AspectRatio(aspectRatio: 1, child: _buildPatch(look)),
+    return Semantics(
+      selected: selected,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        clipBehavior: Clip.antiAlias,
+        decoration: BoxDecoration(
+          color: selected ? look.color : look.color.withValues(alpha: 0),
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+        ),
+        child: TapScale(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.xs),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: Center(
+                    child:
+                        AspectRatio(aspectRatio: 1, child: _buildPatch(look)),
+                  ),
                 ),
-              ),
-              Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                textAlign: TextAlign.center,
-                style: theme.textTheme.labelLarge!.copyWith(
-                  color: selected ? look.ink : null,
-                  fontWeight: selected ? FontWeight.bold : null,
+                Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.labelLarge!.copyWith(
+                    color: selected ? look.ink : null,
+                    fontWeight: selected ? FontWeight.bold : null,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

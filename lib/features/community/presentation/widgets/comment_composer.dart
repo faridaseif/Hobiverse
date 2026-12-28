@@ -88,6 +88,7 @@ class _CommentComposerState extends State<CommentComposer> {
                       maxLength: Comment.maxBody,
                       decoration: InputDecoration(
                         hintText: widget.hint,
+                        fillColor: theme.colorScheme.surface,
                         counterText: '',
                       ),
                     ),
