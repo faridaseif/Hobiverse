@@ -1800,8 +1800,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mapCredit => '© المساهمون في OpenStreetMap';
 
   @override
-  String get locationNotFound =>
-      'لم نتمكن من تحديد موقعك. اختر المحافظة بدلًا من ذلك.';
+  String get locationNotFound => 'معرفناش نحدد مكانك. اختار المحافظة بدالها.';
 
   @override
   String get eventPinAdd => 'حدد المكان على الخريطة (اختياري)';
@@ -1810,44 +1809,47 @@ class AppLocalizationsAr extends AppLocalizations {
   String get eventPinSet => 'المكان محدد على الخريطة';
 
   @override
-  String get eventPinHelp => 'يراه الجميع. اختر مكانًا عامًا وليس منزلك.';
+  String get eventPinHelp => 'الكل هيشوفه. اختار مكان عام، مش بيتك.';
 
   @override
-  String get eventPinRemove => 'إزالة العلامة';
+  String get eventPinRemove => 'شيل العلامة';
 
   @override
-  String get pickPlaceTitle => 'أين المكان؟';
+  String get pickPlaceTitle => 'المكان فين؟';
 
   @override
-  String get pickPlaceHint => 'اضغط على الخريطة لوضع العلامة.';
+  String get pickPlaceHint => 'دوس على الخريطة عشان تحط العلامة.';
 
   @override
-  String get pickPlaceDone => 'استخدم هذا المكان';
+  String get pickPlaceDone => 'استخدم المكان ده';
 
   @override
-  String get eventsMap => 'فعاليات بالقرب منك';
+  String get eventsMap => 'فعاليات قريبة منك';
 
   @override
-  String get eventOpenMap => 'اعرضه على الخريطة';
+  String get eventOpenMap => 'افتحه على الخريطة';
 
   @override
   String get mapAround => 'حول';
+
+  @override
+  String get mapMyLocation => 'مكاني';
 
   @override
   String get mapAnyDistance => 'أي مسافة';
 
   @override
   String get mapNoEvents =>
-      'لا توجد فعاليات محددة على الخريطة هنا. جرّب مسافة أكبر.';
+      'مفيش فعاليات متعلّمة على الخريطة هنا. جرّب مسافة أكبر.';
 
   @override
   String mapKmAway(String distance) {
-    return 'على بُعد $distance كم';
+    return 'على بعد $distance كم';
   }
 
   @override
   String mapWithin(String distance) {
-    return 'في نطاق $distance كم';
+    return 'لحد $distance كم';
   }
 
   @override
@@ -1855,10 +1857,10 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count فعالية بلا علامة على الخريطة',
-      few: '$count فعاليات بلا علامة على الخريطة',
-      two: 'فعاليتان بلا علامة على الخريطة',
-      one: 'فعالية واحدة بلا علامة على الخريطة',
+      other: '$count فعالية من غير علامة على الخريطة',
+      few: '$count فعاليات من غير علامة على الخريطة',
+      two: 'فعاليتين من غير علامة على الخريطة',
+      one: 'فعالية واحدة من غير علامة على الخريطة',
     );
     return '$_temp0';
   }

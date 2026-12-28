@@ -101,6 +101,9 @@ void main() {
     expect(find.text('Found on the marketplace'), findsOneWidget);
     expect(find.text('Yamaha F310 acoustic guitar'), findsOneWidget);
 
+    // The page scrolled down to the kit, so go back up to the form.
+    await tester.ensureVisible(find.text('Build my kit'));
+    await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextFormField), '0');
     await tester.tap(find.text('Build my kit'));
     await tester.pump();

@@ -16,6 +16,7 @@ import '../providers/kit_planner_provider.dart';
 import '../widgets/budget_field.dart';
 import '../widgets/kit_result.dart';
 import '../widgets/level_and_preferences.dart';
+import '../widgets/show_result.dart';
 
 /// The AI kit planner: hobby, level, budget and taste in, a kit out.
 class KitPlannerScreen extends ConsumerStatefulWidget {
@@ -38,6 +39,7 @@ class KitPlannerScreen extends ConsumerStatefulWidget {
 
 class _KitPlannerScreenState extends ConsumerState<KitPlannerScreen> {
   final _formKey = GlobalKey<FormState>();
+  final _resultStart = GlobalKey();
   final _budget = TextEditingController();
   final _preferences = TextEditingController();
   String? _hobbyId;
@@ -69,6 +71,7 @@ class _KitPlannerScreenState extends ConsumerState<KitPlannerScreen> {
           preferences: _preferences.text.trim(),
           language: Localizations.localeOf(context).languageCode,
         );
+    showResult(_resultStart);
   }
 
   // The questions and the button.
@@ -148,7 +151,7 @@ class _KitPlannerScreenState extends ConsumerState<KitPlannerScreen> {
             Text(l10n.plannerBody),
             const SizedBox(height: AppSpacing.md),
             _buildForm(l10n, hobbies.value!),
-            const SizedBox(height: AppSpacing.lg),
+            SizedBox(key: _resultStart, height: AppSpacing.lg),
             _buildResult(l10n, hobbies.value!),
           ],
         ),

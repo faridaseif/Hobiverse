@@ -65,7 +65,7 @@ class _MapAreaBarState extends ConsumerState<MapAreaBar> {
                   DropdownMenuItem(
                     value: null,
                     child: Text(
-                      area.isMe ? l10n.useMyLocation : l10n.eventsAllEgypt,
+                      area.isMe ? l10n.mapMyLocation : l10n.eventsAllEgypt,
                     ),
                   ),
                   for (final place in places)
@@ -79,6 +79,9 @@ class _MapAreaBarState extends ConsumerState<MapAreaBar> {
             ),
             const SizedBox(width: AppSpacing.sm),
             IconButton.filledTonal(
+              style: IconButton.styleFrom(
+                foregroundColor: Theme.of(context).colorScheme.onSecondary,
+              ),
               tooltip: l10n.useMyLocation,
               onPressed: _locating ? null : _useMyPosition,
               icon: _locating

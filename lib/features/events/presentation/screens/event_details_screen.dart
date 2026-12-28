@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/utils/text_direction.dart';
 import '../../../ai/data/models/translated_text.dart';
 import '../../../ai/presentation/widgets/shown_text.dart';
 import '../../../../core/widgets/page_width.dart';
@@ -188,7 +189,11 @@ class _EventDetailsScreenState extends ConsumerState<EventDetailsScreen> {
               const SizedBox(height: AppSpacing.md),
               SectionHeader(title: l10n.eventAbout),
               const SizedBox(height: AppSpacing.xs),
-              Text(shown.body, style: theme.textTheme.bodyLarge),
+              Text(
+                shown.body,
+                textDirection: directionOf(shown.body),
+                style: theme.textTheme.bodyLarge,
+              ),
             ],
             if (event.point != null) ...[
               const SizedBox(height: AppSpacing.md),

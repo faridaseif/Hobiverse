@@ -49,7 +49,7 @@ class MyPurchasesScreen extends ConsumerWidget {
         child: ListView.builder(
           padding: const EdgeInsets.all(AppSpacing.md),
           itemCount: items.length,
-          itemBuilder: (context, index) => _buildItem(context, items[index]),
+          itemBuilder: (_, index) => _buildItem(context, items[index]),
         ),
       ),
     );

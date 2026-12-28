@@ -3218,6 +3218,12 @@ abstract class AppLocalizations {
   /// **'Around'**
   String get mapAround;
 
+  /// No description provided for @mapMyLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'My location'**
+  String get mapMyLocation;
+
   /// No description provided for @mapAnyDistance.
   ///
   /// In en, this message translates to:

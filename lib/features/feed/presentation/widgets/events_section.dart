@@ -93,7 +93,7 @@ class EventsSection extends ConsumerWidget {
               scrollDirection: Axis.horizontal,
               clipBehavior: Clip.none,
               itemCount: items.length - 1,
-              itemBuilder: (context, index) => Padding(
+              itemBuilder: (_, index) => Padding(
                 padding: const EdgeInsetsDirectional.only(end: AppSpacing.md),
                 child: SizedBox(
                   width: AppSizes.ticketWidth,

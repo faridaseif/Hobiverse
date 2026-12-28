@@ -1808,6 +1808,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mapAround => 'Around';
 
   @override
+  String get mapMyLocation => 'My location';
+
+  @override
   String get mapAnyDistance => 'Any distance';
 
   @override

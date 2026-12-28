@@ -2,6 +2,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/utils/text_direction.dart';
 import '../../../ai/data/models/translated_text.dart';
 import '../../../ai/presentation/widgets/shown_text.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -125,7 +126,11 @@ class CommentTile extends ConsumerWidget {
                           ],
                         ),
                       const SizedBox(height: AppSpacing.xs),
-                      Text(shown.body, style: theme.textTheme.bodyMedium),
+                      Text(
+                        shown.body,
+                        textDirection: directionOf(shown.body),
+                        style: theme.textTheme.bodyMedium,
+                      ),
                       TranslateButton(shown: shown),
                       if (onReply != null)
                         Align(

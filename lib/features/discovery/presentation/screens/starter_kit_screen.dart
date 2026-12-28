@@ -16,6 +16,7 @@ import 'discovery_entry.dart';
 import '../widgets/ai_entry_card.dart';
 import '../widgets/budget_field.dart';
 import '../widgets/kit_result.dart';
+import '../widgets/show_result.dart';
 
 /// Starter kit: pick a hobby and a budget, get a kit of real listings.
 class StarterKitScreen extends ConsumerStatefulWidget {
@@ -31,6 +32,7 @@ class StarterKitScreen extends ConsumerStatefulWidget {
 
 class _StarterKitScreenState extends ConsumerState<StarterKitScreen> {
   final _formKey = GlobalKey<FormState>();
+  final _resultStart = GlobalKey();
   final _budget = TextEditingController(text: '1000');
   String? _hobbyId;
 
@@ -55,6 +57,7 @@ class _StarterKitScreenState extends ConsumerState<StarterKitScreen> {
     await ref
         .read(starterKitProvider.notifier)
         .buildKit(_hobbyId!, double.parse(_budget.text));
+    showResult(_resultStart);
     if (ref.read(starterKitProvider).hasError) {
       messenger.showSnackBar(SnackBar(content: Text(message)));
     }
@@ -130,9 +133,12 @@ class _StarterKitScreenState extends ConsumerState<StarterKitScreen> {
     } else if (hobbies.value!.isEmpty) {
       body = EmptyState(message: l10n.noHobbies);
     } else {
-      body = ListView(
+      // Not a ListView: it would drop the form once it is scrolled away, and
+      // trying again after an error still needs it.
+      body = SingleChildScrollView(
         padding: const EdgeInsets.all(AppSpacing.md),
-        children: [
+        child:
+            Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Text(
             l10n.starterKitIntro,
             style: Theme.of(context).textTheme.bodyMedium,
@@ -149,9 +155,9 @@ class _StarterKitScreenState extends ConsumerState<StarterKitScreen> {
               budget: double.tryParse(_budget.text),
             ),
           ),
-          const SizedBox(height: AppSpacing.lg),
+          SizedBox(key: _resultStart, height: AppSpacing.lg),
           ..._buildResult(l10n, hobbies.value!),
-        ],
+        ]),
       );
     }
 

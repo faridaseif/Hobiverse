@@ -882,6 +882,7 @@
   "eventsMap": "Events near you",
   "eventOpenMap": "See it on the map",
   "mapAround": "Around",
+  "mapMyLocation": "My location",
   "mapAnyDistance": "Any distance",
   "mapNoEvents": "No events with a pin here. Try a longer distance.",
   "mapKmAway": "{distance} km away",

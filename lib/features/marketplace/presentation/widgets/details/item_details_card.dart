@@ -2,6 +2,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../../core/utils/text_direction.dart';
 import '../../../../ai/data/models/translated_text.dart';
 import '../../../../ai/presentation/widgets/shown_text.dart';
 import '../../../../../core/theme/app_spacing.dart';
@@ -53,7 +54,7 @@ class ItemDetailsCard extends ConsumerWidget {
         expandedCrossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (listing.description.isNotEmpty) ...[
-            Text(shown.body),
+            Text(shown.body, textDirection: directionOf(shown.body)),
             const SizedBox(height: AppSpacing.md),
           ],
           _buildRow(context, look, look.icon, l10n.category, hobbyName),

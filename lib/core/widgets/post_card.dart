@@ -5,6 +5,7 @@ import '../constants/enums.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/hobby_look.dart';
+import '../utils/text_direction.dart';
 import 'hobby_image.dart';
 import 'hobby_patch.dart';
 import 'like_pill.dart';
@@ -180,11 +181,16 @@ class PostCard extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.sm),
         if (title != null) ...[
-          Text(title!, style: titleStyle.copyWith(color: ink)),
+          Text(
+            title!,
+            textDirection: directionOf(title!),
+            style: titleStyle.copyWith(color: ink),
+          ),
           const SizedBox(height: AppSpacing.xs),
         ],
         Text(
           body,
+          textDirection: directionOf(body),
           maxLines: expanded ? null : (big ? 2 : 3),
           overflow: expanded ? null : TextOverflow.ellipsis,
           style: (expanded ? text.bodyLarge! : text.bodyMedium!)

@@ -75,8 +75,8 @@ class CommunityRow extends StatelessWidget {
             scrollDirection: Axis.horizontal,
             clipBehavior: Clip.none,
             itemCount: hobbies.length,
-            itemBuilder: (context, index) =>
-                _tile(context, hobbies[index], isArabic),
+            // The row's own context, so the names follow a switch to dark mode.
+            itemBuilder: (_, index) => _tile(context, hobbies[index], isArabic),
           ),
         ),
       ],

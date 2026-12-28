@@ -17,6 +17,7 @@ import '../providers/hobby_finder_provider.dart';
 import '../widgets/budget_field.dart';
 import '../widgets/hobby_match_card.dart';
 import '../widgets/level_and_preferences.dart';
+import '../widgets/show_result.dart';
 
 /// Five questions, then up to three hobbies that fit, each linked to its
 /// guide, community, events, marketplace items and the kit planner.
@@ -31,6 +32,7 @@ class HobbyFinderScreen extends ConsumerStatefulWidget {
 
 class _HobbyFinderScreenState extends ConsumerState<HobbyFinderScreen> {
   final _formKey = GlobalKey<FormState>();
+  final _resultStart = GlobalKey();
   final _budget = TextEditingController(text: '1000');
   final _preferences = TextEditingController();
   final _interests = <int>{}; // positions in _interestNames
@@ -75,6 +77,7 @@ class _HobbyFinderScreenState extends ConsumerState<HobbyFinderScreen> {
           ),
           Localizations.localeOf(context).languageCode,
         );
+    showResult(_resultStart);
   }
 
   // The chips for the first question.
@@ -193,7 +196,7 @@ class _HobbyFinderScreenState extends ConsumerState<HobbyFinderScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               _buildForm(l10n),
-              const SizedBox(height: AppSpacing.lg),
+              SizedBox(key: _resultStart, height: AppSpacing.lg),
               ..._buildResult(l10n),
             ],
           ),
