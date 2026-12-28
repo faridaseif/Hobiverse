@@ -26,6 +26,12 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    lint {
+        // Android's lint needs Java 21 and crashes on Java 17 in a Firebase file.
+        // "flutter analyze" still checks our own code.
+        checkReleaseBuilds = false
+    }
+
     buildFeatures {
         resValues = true
     }

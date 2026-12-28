@@ -50,10 +50,10 @@ Future<void> main(List<String> args) async {
       code = await _run('flutter', [
         'build',
         'apk',
-        '--debug',
+        '--release', // small and smooth, also on phones with little memory
         '--no-pub',
         '--target-platform',
-        'android-arm64',
+        'android-arm,android-arm64', // older 32-bit phones and newer ones
         ...extra
       ]);
     case 'l10n':
