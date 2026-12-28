@@ -14,6 +14,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   intl:
+  shared_preferences: ^2.5.6 # saved theme and language (already used by Supabase)
   supabase_flutter:
   flutter_riverpod:
   go_router:

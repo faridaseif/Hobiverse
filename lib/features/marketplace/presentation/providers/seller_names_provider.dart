@@ -1,13 +1,12 @@
 // Owner: M1.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../data/repositories/mock_marketplace_data.dart';
-import '../../data/repositories/mock_marketplace_repository.dart';
-import 'marketplace_repository_provider.dart';
+import '../../../profile/presentation/providers/profile_providers.dart';
 
-/// Seller names by user id. Only the mock data has them for now.
-// TODO(M1): use M4's ProfileRepository.getProfile(id) when it exists.
-final sellerNamesProvider = Provider<Map<String, String>>((ref) {
-  final repository = ref.watch(marketplaceRepositoryProvider);
-  return repository is MockMarketplaceRepository ? mockSellerNames : {};
+/// A seller's or buyer's name from M4's profiles, or null while it loads or
+/// when the account is gone, so each widget shows its own fallback.
+final sellerNameProvider =
+    Provider.autoDispose.family<String?, String>((ref, userId) {
+  final name = ref.watch(userNameProvider(userId));
+  return name.isEmpty ? null : name;
 });

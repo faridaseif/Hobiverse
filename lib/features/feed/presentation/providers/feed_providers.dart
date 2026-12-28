@@ -1,20 +1,25 @@
 // Owner: M3.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../community/presentation/providers/community_changes_provider.dart';
+import '../../../community/presentation/providers/community_repository_providers.dart';
+import '../../../events/presentation/providers/events_repository_provider.dart';
 import '../../../marketplace/data/models/listing.dart';
 import '../../../marketplace/presentation/providers/current_user_provider.dart';
+import '../../../marketplace/presentation/providers/listings_provider.dart';
 import '../../../marketplace/presentation/providers/marketplace_repository_provider.dart';
 import '../../../marketplace/presentation/providers/nearby_listings_provider.dart';
 import '../../../onboarding/presentation/providers/my_hobbies_provider.dart';
 import '../../data/models/feed_item.dart';
+import '../../data/repositories/community_feed_repository.dart';
 import '../../data/repositories/feed_repository.dart';
-import '../../data/repositories/mock_feed_repository.dart';
-import '../../data/repositories/supabase_feed_repository.dart';
 
-/// The feed's events and posts: the mock ones while the app uses mock data.
+/// The feed's events and posts, from M2's repositories.
 final feedRepositoryProvider = Provider<FeedRepository>((ref) {
-  if (useMockMarketplace) return MockFeedRepository();
-  return SupabaseFeedRepository();
+  return CommunityFeedRepository(
+    ref.watch(postsRepositoryProvider),
+    ref.watch(eventsRepositoryProvider),
+  );
 });
 
 // Removes the signed-in user's own listings.
@@ -37,6 +42,7 @@ class ForYouListingsNotifier extends AsyncNotifier<List<Listing>> {
   /// Loads again when your hobbies or the user change.
   @override
   Future<List<Listing>> build() async {
+    ref.watch(listingsProvider); // new, sold or edited items
     final me = ref.watch(currentUserIdProvider);
     final hobbies = await ref.watch(myHobbiesProvider.future);
     final all = await ref
@@ -58,6 +64,7 @@ class NearbyFeedListingsNotifier extends AsyncNotifier<List<Listing>> {
   /// Loads again when the place or the user change.
   @override
   Future<List<Listing>> build() async {
+    ref.watch(listingsProvider); // new, sold or edited items
     final me = ref.watch(currentUserIdProvider);
     final place = ref.watch(homeGovernorateProvider);
     final all = await ref
@@ -79,6 +86,8 @@ class FeedEventsNotifier extends AsyncNotifier<List<FeedItem>> {
   /// Loads again when your hobbies or the place change.
   @override
   Future<List<FeedItem>> build() async {
+    ref.watch(currentUserIdProvider);
+    ref.watch(communityChangesProvider); // likes, RSVPs, new posts
     final hobbies = await ref.watch(myHobbiesProvider.future);
     final place = ref.watch(homeGovernorateProvider);
     return ref
@@ -99,9 +108,23 @@ class FeedPostsNotifier extends AsyncNotifier<List<FeedItem>> {
   /// Loads again when your hobbies change.
   @override
   Future<List<FeedItem>> build() async {
+    ref.watch(currentUserIdProvider);
+    ref.watch(communityChangesProvider); // likes, RSVPs, new posts
     final hobbies = await ref.watch(myHobbiesProvider.future);
     return ref
         .watch(feedRepositoryProvider)
         .getPosts(hobbyIds: hobbies, limit: 5);
+  }
+
+  /// Likes or unlikes a post, everywhere it is shown.
+  Future<void> toggleLike(FeedItem post) async {
+    final repository = ref.read(postsRepositoryProvider);
+    if (post.isMine) {
+      await repository.unlikePost(post.id);
+    } else {
+      await repository.likePost(post.id);
+    }
+    ref.read(communityChangesProvider.notifier).changed();
+    await future;
   }
 }

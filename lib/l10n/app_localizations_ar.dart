@@ -94,9 +94,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get explore => 'استكشف ←';
 
   @override
-  String get starterKitsSoon => 'أطقم البداية جاية قريب.';
-
-  @override
   String get categories => 'الأقسام';
 
   @override
@@ -194,9 +191,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get follow => 'متابعة';
 
   @override
-  String get followSoon => 'المتابعة جاية قريب.';
-
-  @override
   String get orTradeFor => 'عايز يبدّل بـ:';
 
   @override
@@ -216,9 +210,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get messageSeller => 'ابعت رسالة';
-
-  @override
-  String get chatSoon => 'الشات جاي قريب';
 
   @override
   String get offerSwap => 'اعرض تبديل';
@@ -918,9 +909,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get notificationDeleted => 'الإشعار اتمسح';
 
   @override
-  String get openSoon => 'الجزء ده هيفتح أول ما يخلص.';
-
-  @override
   String notifMessage(String name) {
     return '$name بعتلك رسالة';
   }
@@ -1488,4 +1476,55 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get communityReportAlreadySent => 'انت بلّغت عن ده قبل كده.';
+
+  @override
+  String get otherLanguage => 'English';
+
+  @override
+  String get language => 'اللغة';
+
+  @override
+  String get errorWrongLogin => 'الإيميل أو كلمة السر غلط.';
+
+  @override
+  String get errorEmailUsed => 'الإيميل ده عليه حساب بالفعل.';
+
+  @override
+  String get errorEmailNotConfirmed => 'أكد إيميلك الأول. بص على الإنبوكس.';
+
+  @override
+  String get errorUsernameTaken => 'اسم المستخدم ده محجوز.';
+
+  @override
+  String get errorSignInFirst => 'سجّل دخول الأول.';
+
+  @override
+  String get errorOfferPending => 'عندك عرض مستني رد على الإعلان ده.';
+
+  @override
+  String get errorListingUnavailable => 'الحاجة دي مبقتش متاحة.';
+
+  @override
+  String get errorDealClosed => 'الصفقة دي خلصت ومينفعش تتغير.';
+
+  @override
+  String get errorAlreadyReviewed => 'قيّمت الصفقة دي قبل كده.';
+
+  @override
+  String get errorReviewAfterDeal => 'تقدر تقيّم بعد ما الصفقة تتم.';
+
+  @override
+  String get errorNotAllowed => 'مش مسموحلك تعمل كده.';
+
+  @override
+  String get myEvents => 'فعالياتي';
+
+  @override
+  String get myEventsNone => 'لسه مش رايح أي فعالية.';
+
+  @override
+  String get message => 'رسالة';
+
+  @override
+  String get memberListings => 'حاجات للبيع أو البدل';
 }

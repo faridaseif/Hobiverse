@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/app_button.dart';
+import '../../../../core/widgets/language_button.dart';
 import '../../../../core/widgets/theme_toggle_button.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../providers/auth_provider.dart';
@@ -65,9 +66,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const Align(
-                      alignment: AlignmentDirectional.centerEnd,
-                      child: ThemeToggleButton(),
+                    const Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [LanguageButton(), ThemeToggleButton()],
                     ),
                     const SizedBox(height: AppSpacing.sm),
                     AuthHeader(title: l10n.welcomeBack),

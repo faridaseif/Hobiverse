@@ -3,10 +3,10 @@
 // When M4's auth/profile and M3's hobbies are ready, change these lines only.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../marketplace/data/repositories/mock_marketplace_data.dart';
 import '../../../marketplace/presentation/providers/current_user_provider.dart';
 import '../../../marketplace/presentation/providers/governorate_options_provider.dart';
 import '../../../marketplace/presentation/providers/hobby_options_provider.dart';
+import '../../../profile/presentation/providers/profile_providers.dart';
 
 /// Picks compressed photos (imageQuality 70, maxWidth 1080).
 /// TEMPORARY: M1's picker; tests replace it with a fake.
@@ -33,6 +33,5 @@ final communityHobbiesProvider = hobbyOptionsProvider;
 /// TEMPORARY: M1's list until M4's LocationRepository is ready.
 final communityGovernoratesProvider = governorateOptionsProvider;
 
-/// A user's display name.
-/// TEMPORARY: the fake names until M4's ProfileRepository.getProfile is ready.
-String communityUserName(String userId) => mockSellerNames[userId] ?? userId;
+/// A user's display name from M4's profiles ('' while it loads).
+final memberNameProvider = userNameProvider;

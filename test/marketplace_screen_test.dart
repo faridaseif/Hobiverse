@@ -22,6 +22,7 @@ class FailingRepository extends MockMarketplaceRepository {
     ListingType? type,
     int? governorateId,
     String? searchText,
+    String? sellerId,
     int limit = 20,
   }) {
     if (fail) throw Exception('offline');

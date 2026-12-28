@@ -6,6 +6,7 @@ import 'package:hobiverse/features/community/data/repositories/mock_community_st
 import 'package:hobiverse/features/community/data/repositories/mock_follows_repository.dart';
 import 'package:hobiverse/features/community/data/repositories/mock_posts_repository.dart';
 import 'package:hobiverse/features/marketplace/data/repositories/mock_marketplace_data.dart';
+import 'package:hobiverse/features/onboarding/data/repositories/mock_user_hobbies_repository.dart';
 
 // Expects [action] to fail with [error].
 Future<void> expectError(Future<void> action, CommunityError error) {
@@ -26,7 +27,11 @@ void main() {
     store = MockCommunityStore();
     me = mockFarida;
     posts = MockPostsRepository(store, () => me);
-    communities = MockCommunityRepository(store, () => me);
+    communities = MockCommunityRepository(
+      store,
+      MockUserHobbiesRepository(currentUser: () => me),
+      () => me,
+    );
     follows = MockFollowsRepository(store, () => me);
   });
 
@@ -67,7 +72,7 @@ void main() {
       final questions = await posts.getPosts(type: PostType.question);
       expect(questions.every((p) => p.isQuestion), isTrue);
       final crochet = await posts.getPosts(hobbyIds: ['hobby-crochet']);
-      expect(crochet.single.title, 'My finished crochet bag');
+      expect(crochet.first.title, 'My finished crochet bag');
       final all = await posts.getPosts(limit: 50);
       for (var i = 1; i < all.length; i++) {
         expect(all[i - 1].createdAt.isAfter(all[i].createdAt), isTrue);

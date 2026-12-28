@@ -215,8 +215,9 @@ class _PostDetailsScreenState extends ConsumerState<PostDetailsScreen> {
             hint: post.isQuestion
                 ? l10n.communityWriteAnswer
                 : l10n.communityWriteComment,
-            replyingTo:
-                _replyTo == null ? null : communityUserName(_replyTo!.authorId),
+            replyingTo: _replyTo == null
+                ? null
+                : ref.watch(memberNameProvider(_replyTo!.authorId)),
             onCancelReply: () => setState(() => _replyTo = null),
             onSend: _send,
           ),

@@ -41,7 +41,6 @@
     }
   },
   "explore": "Explore →",
-  "starterKitsSoon": "Starter kits are coming soon.",
   "categories": "Categories",
   "seeAll": "See all →",
   "moreCategories": "More",
@@ -97,7 +96,6 @@
     }
   },
   "follow": "Follow",
-  "followSoon": "Following is coming soon.",
   "orTradeFor": "Looking to trade for:",
   "itemDetails": "Item details",
   "category": "Category",
@@ -105,7 +103,6 @@
   "location": "Location",
   "moreLikeThis": "More like this",
   "messageSeller": "Message",
-  "chatSoon": "Chat coming soon",
   "offerSwap": "Offer a Swap",
   "requestItem": "Request item",
   "edit": "Edit",
@@ -398,7 +395,6 @@
   "markAllRead": "Mark all read",
   "noNotifications": "No notifications yet.",
   "notificationDeleted": "Notification deleted",
-  "openSoon": "This opens once that part of the app is ready.",
   "notifMessage": "{name} sent you a message",
   "@notifMessage": {
     "placeholders": {
@@ -734,5 +730,22 @@
   "communityReportDetails": "Details (optional)",
   "communityReportSend": "Send report",
   "communityReportSent": "Thanks. Your report was sent to the moderators.",
-  "communityReportAlreadySent": "You already reported this."
+  "communityReportAlreadySent": "You already reported this.",
+  "otherLanguage": "العربية",
+  "language": "Language",
+  "errorWrongLogin": "Wrong email or password.",
+  "errorEmailUsed": "This email already has an account.",
+  "errorEmailNotConfirmed": "Confirm your email first. Check your inbox.",
+  "errorUsernameTaken": "This username is taken.",
+  "errorSignInFirst": "Please sign in first.",
+  "errorOfferPending": "You already have a pending offer on this listing.",
+  "errorListingUnavailable": "This item is no longer available.",
+  "errorDealClosed": "This deal is closed and cannot be changed.",
+  "errorAlreadyReviewed": "You already reviewed this deal.",
+  "errorReviewAfterDeal": "You can review after the deal is done.",
+  "errorNotAllowed": "You are not allowed to do this.",
+  "myEvents": "My events",
+  "myEventsNone": "You're not going to any events yet.",
+  "message": "Message",
+  "memberListings": "Items for sale or swap"
 }

@@ -9,16 +9,18 @@ import '../../../../core/widgets/error_state.dart';
 import '../../../../core/widgets/loading_state.dart';
 import '../../../../core/widgets/section_header.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../chat/presentation/screens/chat_entry.dart';
 import '../../data/models/post.dart';
 import '../providers/community_repository_providers.dart';
 import '../providers/community_session_provider.dart';
 import '../providers/follow_providers.dart';
 import '../widgets/community_messages.dart';
 import '../widgets/follow_button.dart';
+import '../widgets/follow_counts.dart';
+import '../widgets/member_listings.dart';
 import '../widgets/person_avatar.dart';
 import '../widgets/post_tile.dart';
 import '../widgets/report_dialog.dart';
-import 'follow_list_screen.dart';
 import 'post_details_screen.dart';
 
 /// Opens a person's community page.
@@ -35,14 +37,6 @@ class CommunityMemberScreen extends ConsumerWidget {
   const CommunityMemberScreen({super.key, required this.userId});
 
   final String userId;
-
-  // Opens the Followers or Following list.
-  void _openList(BuildContext context, bool following) {
-    Navigator.of(context).push(MaterialPageRoute(
-      builder: (_) =>
-          FollowListScreen(userId: userId, showFollowing: following),
-    ));
-  }
 
   // Likes a post, and says so if it fails.
   Future<void> _like(BuildContext context, WidgetRef ref, Post post) async {
@@ -61,7 +55,7 @@ class CommunityMemberScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final name = communityUserName(userId);
+    final name = ref.watch(memberNameProvider(userId));
     final isMe = userId == ref.watch(communityCurrentUserProvider);
 
     return Scaffold(
@@ -98,6 +92,7 @@ class CommunityMemberScreen extends ConsumerWidget {
           children: [
             _buildHeader(context, ref, name),
             const SizedBox(height: AppSpacing.lg),
+            MemberListings(userId: userId),
             SectionHeader(
               title: AppLocalizations.of(context)!.communityTabPosts,
             ),
@@ -109,47 +104,39 @@ class CommunityMemberScreen extends ConsumerWidget {
     );
   }
 
-  // Avatar, name, the two counts and the Follow button.
+  // Avatar, name, the two counts, then Follow and Message.
   Widget _buildHeader(BuildContext context, WidgetRef ref, String name) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
-    final stats = ref.watch(followStatsProvider(userId));
-
-    Widget counts;
-    if (stats.hasError && !stats.isLoading) {
-      counts = TextButton(
-        onPressed: () => ref.invalidate(followStatsProvider(userId)),
-        child: Text(l10n.tryAgain),
-      );
-    } else if (!stats.hasValue) {
-      counts = const LoadingState();
-    } else {
-      counts = Wrap(
-        alignment: WrapAlignment.center,
-        children: [
-          TextButton(
-            onPressed: () => _openList(context, false),
-            child: Text(
-              l10n.communityFollowerCount(stats.value!.followerIds.length),
-            ),
-          ),
-          TextButton(
-            onPressed: () => _openList(context, true),
-            child: Text(
-              l10n.communityFollowingCount(stats.value!.followingIds.length),
-            ),
-          ),
-        ],
-      );
-    }
-
+    final isMe = userId == ref.watch(communityCurrentUserProvider);
     return Column(
       children: [
         PersonAvatar(name: name, radius: AppSizes.roundButton),
         const SizedBox(height: AppSpacing.sm),
         Text(name, style: theme.textTheme.titleLarge),
-        counts,
-        FollowButton(userId: userId),
+        FollowCounts(userId: userId),
+        if (!isMe)
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.sm,
+            children: [
+              FollowButton(userId: userId),
+              OutlinedButton.icon(
+                style: OutlinedButton.styleFrom(shape: const StadiumBorder()),
+                icon: const Icon(
+                  Icons.chat_bubble_outline,
+                  size: AppSizes.smallIcon,
+                ),
+                label: Text(l10n.message),
+                onPressed: () => openChatWith(
+                  context,
+                  ref,
+                  otherUserId: userId,
+                ),
+              ),
+            ],
+          ),
       ],
     );
   }

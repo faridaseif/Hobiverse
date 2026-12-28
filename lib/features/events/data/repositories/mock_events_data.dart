@@ -148,6 +148,31 @@ List<Event> mockEvents(DateTime now) {
     _event(now, 8, mockSalma, 'lego', EventType.meetup, 'LEGO build-off',
         'This one already happened.', _alexandria, 'Bibliotheca Alexandrina',
         days: -10),
+    // From M3's feed samples.
+    _event(
+        now,
+        9,
+        mockSalma,
+        'art',
+        EventType.workshop,
+        'Watercolour basics in Zamalek',
+        'Paper and paints included.',
+        _cairo,
+        'Cairo Craft Hub, 26th of July St, Zamalek',
+        days: 12,
+        capacity: 8,
+        price: 250),
+    _event(
+        now,
+        10,
+        mockOmar,
+        'music',
+        EventType.meetup,
+        'Acoustic jam at Stanley',
+        'Bring your guitar or just sing.',
+        _alexandria,
+        'Stanley Bridge, Alexandria',
+        days: 14),
   ];
 }
 

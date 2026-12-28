@@ -5,7 +5,8 @@ import 'package:image_picker/image_picker.dart';
 import '../../../../core/config/app_mode.dart';
 import '../../../../core/supabase/supabase_provider.dart';
 import '../../../auth/presentation/providers/auth_provider.dart';
-import '../../../marketplace/presentation/providers/marketplace_repository_provider.dart';
+import '../../../marketplace/presentation/providers/listing_details_provider.dart';
+import '../../../marketplace/presentation/providers/my_listings_provider.dart';
 import '../../data/models/profile.dart';
 import '../../data/models/profile_stats.dart';
 import '../../data/repositories/mock_profile_repository.dart';
@@ -38,6 +39,8 @@ class MyProfileNotifier extends AsyncNotifier<Profile?> {
           profile,
         );
     state = AsyncData(saved);
+    // Your name and photo on posts, listings and chats change too.
+    ref.invalidate(profileByIdProvider(saved.id));
   }
 
   /// Uploads a new photo and returns its URL (saved later with [save]).
@@ -60,9 +63,9 @@ class ProfileStatsNotifier extends AsyncNotifier<ProfileStats> {
   @override
   Future<ProfileStats> build() async {
     final userId = ref.watch(authProvider) ?? '';
-    final marketplace = ref.watch(marketplaceRepositoryProvider);
-    final listings = await marketplace.getMyListings();
-    final reviews = await marketplace.getReviewsForUser(userId);
+    // Watching these keeps the counts right after you add or sell an item.
+    final listings = await ref.watch(myListingsProvider.future);
+    final reviews = await ref.watch(sellerReviewsProvider(userId).future);
     double? average;
     if (reviews.isNotEmpty) {
       var total = 0;
@@ -115,3 +118,11 @@ class ProfileByIdNotifier extends AsyncNotifier<Profile?> {
     return ref.watch(profileRepositoryProvider).getProfile(userId);
   }
 }
+
+/// A user's display name for any feature; '' until it is loaded or when the
+/// user does not exist.
+final userNameProvider =
+    Provider.autoDispose.family<String, String>((ref, userId) {
+  if (userId.isEmpty) return '';
+  return ref.watch(profileByIdProvider(userId)).value?.displayName ?? '';
+});

@@ -189,7 +189,8 @@ void main() {
     await type(tester, 'priceField', '250');
 
     await tapOn(tester, find.text('Publish listing'));
-    expect(find.text('No connection'), findsOneWidget);
+    expect(
+        find.text('Something went wrong.'), findsOneWidget);
     expect(find.text('Wooden chess set'), findsOneWidget);
 
     await tester.pump(const Duration(seconds: 5));

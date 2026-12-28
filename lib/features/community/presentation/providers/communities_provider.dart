@@ -1,6 +1,7 @@
 // Owner: M2.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../onboarding/presentation/providers/my_hobbies_provider.dart';
 import '../../data/models/community.dart';
 import 'community_repository_providers.dart';
 import 'community_session_provider.dart';
@@ -19,11 +20,17 @@ class CommunitiesNotifier extends AsyncNotifier<List<Community>> {
 
   /// Loads the list again when the signed-in user changes.
   @override
-  Future<List<Community>> build() {
+  Future<List<Community>> build() async {
     ref.watch(communityCurrentUserProvider);
-    return ref
-        .watch(communityRepositoryProvider)
-        .getCommunities(searchText: _searchText);
+    final repository = ref.watch(communityRepositoryProvider);
+    // Picking hobbies in onboarding also joins their communities.
+    final hobbies = ref.watch(myHobbiesProvider.future);
+    try {
+      await hobbies;
+    } catch (_) {
+      // The repository below reports the problem.
+    }
+    return repository.getCommunities(searchText: _searchText);
   }
 
   /// Shows only communities whose name contains [text].
@@ -42,6 +49,7 @@ class CommunitiesNotifier extends AsyncNotifier<List<Community>> {
     } else {
       await repository.joinCommunity(community.hobbyId);
     }
+    ref.invalidate(myHobbiesProvider); // the feed shows your communities
     ref.invalidateSelf();
     await future;
   }

@@ -2,22 +2,30 @@
 // DEV ONLY: the hobby list comes from M1's mock data until M3's
 // HobbiesRepository is ready.
 import '../../../marketplace/data/repositories/mock_marketplace_data.dart';
+import '../../../onboarding/data/repositories/user_hobbies_repository.dart';
 import '../models/community.dart';
 import '../models/community_exception.dart';
 import 'community_repository.dart';
 import 'mock_community_store.dart';
 
-/// Keeps communities and memberships in memory.
+/// Keeps communities in memory. Joining one adds it to your hobbies, which
+/// M3's repository stores, so the feed and onboarding show the same list.
 class MockCommunityRepository implements CommunityRepository {
   /// [currentUser] says who is signed in ('' means nobody).
-  MockCommunityRepository(this._store, this._currentUser);
+  MockCommunityRepository(this._store, this._hobbies, this._currentUser);
 
   final MockCommunityStore _store;
+  final UserHobbiesRepository _hobbies;
   final String Function() _currentUser;
 
   // Builds a community with its counts for the signed-in user.
-  Community _build(String hobbyId, String slug, String nameEn, String nameAr) {
-    final members = _store.members[hobbyId] ?? [];
+  Future<Community> _build(
+    String hobbyId,
+    String slug,
+    String nameEn,
+    String nameAr,
+  ) async {
+    final members = await getMemberIds(hobbyId);
     return Community(
       hobbyId: hobbyId,
       slug: slug,
@@ -36,7 +44,9 @@ class MockCommunityRepository implements CommunityRepository {
     for (final hobby in mockHobbies()) {
       final text = '${hobby.nameEn} ${hobby.nameAr}'.toLowerCase();
       if (!text.contains(search)) continue;
-      result.add(_build(hobby.id, hobby.slug, hobby.nameEn, hobby.nameAr));
+      result.add(
+        await _build(hobby.id, hobby.slug, hobby.nameEn, hobby.nameAr),
+      );
     }
     result.sort((a, b) => a.nameEn.compareTo(b.nameEn));
     return result;
@@ -53,39 +63,33 @@ class MockCommunityRepository implements CommunityRepository {
   }
 
   @override
-  Future<List<String>> getJoinedHobbyIds() async {
-    final me = _currentUser();
-    return [
-      for (final hobbyId in _store.members.keys)
-        if (_store.members[hobbyId]!.contains(me)) hobbyId,
-    ];
-  }
+  Future<List<String>> getJoinedHobbyIds() => _hobbies.getMyHobbyIds();
 
   @override
   Future<void> joinCommunity(String hobbyId) async {
-    final me = _signedInUser();
+    _checkSignedIn();
     if (await getCommunity(hobbyId) == null) {
       throw CommunityException(CommunityError.notFound);
     }
-    final members = _store.members.putIfAbsent(hobbyId, () => []);
-    if (!members.contains(me)) members.add(me);
+    await _hobbies.addMyHobby(hobbyId);
   }
 
   @override
   Future<void> leaveCommunity(String hobbyId) async {
-    final me = _signedInUser();
-    _store.members[hobbyId]?.remove(me);
+    _checkSignedIn();
+    await _hobbies.removeMyHobby(hobbyId);
   }
 
   @override
   Future<List<String>> getMemberIds(String hobbyId) async {
-    return List.of(_store.members[hobbyId] ?? []);
+    final members = await _hobbies.getMembersByHobby();
+    return [...?members[hobbyId]];
   }
 
-  // The signed-in user's id, or an error when nobody is signed in.
-  String _signedInUser() {
-    final me = _currentUser();
-    if (me.isEmpty) throw CommunityException(CommunityError.notSignedIn);
-    return me;
+  // Throws when nobody is signed in.
+  void _checkSignedIn() {
+    if (_currentUser().isEmpty) {
+      throw CommunityException(CommunityError.notSignedIn);
+    }
   }
 }

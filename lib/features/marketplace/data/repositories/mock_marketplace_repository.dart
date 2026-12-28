@@ -36,6 +36,7 @@ class MockMarketplaceRepository implements MarketplaceRepository {
     ListingType? type,
     int? governorateId,
     String? searchText,
+    String? sellerId,
     int limit = 20,
   }) async {
     final search = (searchText ?? '').trim().toLowerCase();
@@ -48,6 +49,7 @@ class MockMarketplaceRepository implements MarketplaceRepository {
         return false;
       }
       if (type != null && l.type != type) return false;
+      if (sellerId != null && l.sellerId != sellerId) return false;
       if (governorateId != null && l.governorateId != governorateId) {
         return false;
       }

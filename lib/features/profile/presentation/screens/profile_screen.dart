@@ -5,10 +5,13 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/error_state.dart';
+import '../../../../core/widgets/language_button.dart';
 import '../../../../core/widgets/loading_state.dart';
 import '../../../../core/widgets/theme_toggle_button.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../auth/presentation/providers/auth_provider.dart';
+import '../../../community/presentation/screens/community_member_screen.dart';
+import '../../../events/presentation/screens/my_events_screen.dart';
 import '../../../marketplace/presentation/screens/marketplace_profile_entry.dart';
 import '../../data/models/profile.dart';
 import '../../../notifications/presentation/widgets/notifications_bell.dart';
@@ -70,7 +73,7 @@ class ProfileScreen extends ConsumerWidget {
     }
   }
 
-  // The marketplace screens, then log out.
+  // Your listings, events and posts, the language, then log out.
   Widget _buildMenu(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final error = Theme.of(context).colorScheme.error;
@@ -101,6 +104,23 @@ class ProfileScreen extends ConsumerWidget {
             title: Text(l10n.myPurchases),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => openMyPurchases(context),
+          ),
+          ListTile(
+            leading: const Icon(Icons.event_outlined),
+            title: Text(l10n.myEvents),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => openMyEvents(context),
+          ),
+          ListTile(
+            leading: const Icon(Icons.forum_outlined),
+            title: Text(l10n.communityMyPage),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => openMemberPage(context, ref.read(authProvider) ?? ''),
+          ),
+          ListTile(
+            leading: const Icon(Icons.language),
+            title: Text(l10n.language),
+            trailing: const LanguageButton(),
           ),
           const Divider(height: 1),
           ListTile(

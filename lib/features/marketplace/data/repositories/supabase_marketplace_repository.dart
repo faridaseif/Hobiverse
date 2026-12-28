@@ -39,6 +39,7 @@ class SupabaseMarketplaceRepository implements MarketplaceRepository {
     ListingType? type,
     int? governorateId,
     String? searchText,
+    String? sellerId,
     int limit = 20,
   }) async {
     try {
@@ -50,6 +51,7 @@ class SupabaseMarketplaceRepository implements MarketplaceRepository {
       // Swaps have no price, so this filter drops them.
       if (maxPrice != null) query = query.lte('price', maxPrice);
       if (type != null) query = query.eq('type', type.name);
+      if (sellerId != null) query = query.eq('seller_id', sellerId);
       if (governorateId != null) {
         query = query.eq('governorate_id', governorateId);
       }

@@ -8,12 +8,18 @@ import 'package:hobiverse/features/community/presentation/providers/community_re
 import 'package:hobiverse/features/community/presentation/screens/communities_screen.dart';
 import 'package:hobiverse/features/community/presentation/widgets/community_card.dart';
 import 'package:hobiverse/features/marketplace/data/repositories/mock_marketplace_data.dart';
+import 'package:hobiverse/features/onboarding/data/repositories/mock_user_hobbies_repository.dart';
 import 'package:hobiverse/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A mock whose community list can be made to fail.
 class FailingCommunityRepository extends MockCommunityRepository {
-  FailingCommunityRepository() : super(MockCommunityStore(), () => mockFarida);
+  FailingCommunityRepository()
+      : super(
+          MockCommunityStore(),
+          MockUserHobbiesRepository(),
+          () => mockFarida,
+        );
 
   bool fail = true;
 
@@ -97,7 +103,7 @@ void main() {
 
     await tester.tap(find.text('Members'));
     await tester.pumpAndSettle();
-    expect(find.text('Omar'), findsOneWidget);
+    expect(find.text('Omar Khaled'), findsOneWidget);
     expect(find.text('You'), findsOneWidget); // Farida is a member
   });
 

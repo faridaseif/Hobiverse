@@ -49,7 +49,7 @@ class FollowListScreen extends ConsumerWidget {
       initialIndex: showFollowing ? 1 : 0,
       child: Scaffold(
         appBar: AppBar(
-          title: Text(communityUserName(userId)),
+          title: Text(ref.watch(memberNameProvider(userId))),
           bottom: TabBar(
             tabs: [
               Tab(text: l10n.communityFollowers),

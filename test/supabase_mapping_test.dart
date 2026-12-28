@@ -70,15 +70,18 @@ void main() {
         {'id': 'h2', 'slug': 'lego', 'name_en': 'LEGO', 'name_ar': 'ليجو'},
       ],
       [
-        {'hobby_id': 'h1', 'author_id': 'u1'},
-        {'hobby_id': 'h1', 'author_id': 'u1'},
-        {'hobby_id': 'h1', 'author_id': 'u2'},
+        {'hobby_id': 'h1'},
+        {'hobby_id': 'h1'},
+        {'hobby_id': 'h1'},
       ],
-      {'h2'},
+      {
+        'h1': ['u1', 'u2'],
+        'h2': ['me'],
+      },
       'me',
     );
     expect(communities[0].postCount, 3);
-    expect(communities[0].memberCount, 2); // u1 counted once
+    expect(communities[0].memberCount, 2);
     expect(communities[0].isJoined, isFalse);
     expect(communities[1].postCount, 0);
     expect(communities[1].memberCount, 1); // you joined it

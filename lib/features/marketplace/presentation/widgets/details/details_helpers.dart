@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../../core/constants/enums.dart';
 import '../../../../../core/theme/app_colors.dart';
 import '../../../../../core/theme/app_spacing.dart';
+import '../../../../../core/utils/error_text.dart';
 import '../../../../../l10n/app_localizations.dart';
 
 /// Sizes used only on the details screen.
@@ -77,9 +78,6 @@ void showMessage(ScaffoldMessengerState messenger, String text) {
   messenger.showSnackBar(SnackBar(content: Text(text)));
 }
 
-/// The repository's own message, or a general one.
-String errorText(AppLocalizations l10n, Object error) {
-  final text = error.toString();
-  if (!text.startsWith('Exception: ')) return l10n.somethingWentWrong;
-  return text.substring('Exception: '.length);
-}
+/// The error as a message in the user's language.
+String errorText(AppLocalizations l10n, Object error) =>
+    localizedError(l10n, error);

@@ -1,4 +1,5 @@
 // Owner: M2.
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_spacing.dart';
@@ -9,7 +10,7 @@ import 'person_avatar.dart';
 
 /// The author's avatar, name and "Posted … ago", with an optional widget
 /// at the end. Tapping the author opens their community page.
-class AuthorHeader extends StatelessWidget {
+class AuthorHeader extends ConsumerWidget {
   /// Creates the header for [authorId].
   const AuthorHeader({
     super.key,
@@ -24,10 +25,10 @@ class AuthorHeader extends StatelessWidget {
 
   /// Draws the tappable author and the trailing widget.
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
-    final name = communityUserName(authorId);
+    final name = ref.watch(memberNameProvider(authorId));
     final days = DateTime.now().difference(createdAt).inDays;
 
     return Row(

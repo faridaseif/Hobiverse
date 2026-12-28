@@ -15,14 +15,14 @@ const mockOmar = 'user-omar';
 const mockMariam = 'user-mariam';
 const mockYoussef = 'user-youssef';
 
-/// Display names for the fake users, until M4's profiles are ready.
+/// Display names for the fake users, the same as in M4's mock profiles.
 const mockSellerNames = {
-  mockFarida: 'Farida',
-  mockSalma: 'Salma',
-  mockNour: 'Nour',
-  mockOmar: 'Omar',
-  mockMariam: 'Mariam',
-  mockYoussef: 'Youssef',
+  mockFarida: 'Farida Seif',
+  mockSalma: 'Salma Adel',
+  mockNour: 'Nour Hassan',
+  mockOmar: 'Omar Khaled',
+  mockMariam: 'Mariam Fathy',
+  mockYoussef: 'Youssef Ali',
 };
 
 // Governorate ids follow the order in supabase/seed.sql.

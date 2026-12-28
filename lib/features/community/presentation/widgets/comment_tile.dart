@@ -1,4 +1,5 @@
 // Owner: M2.
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_spacing.dart';
@@ -12,7 +13,7 @@ import 'person_avatar.dart';
 
 /// One comment or reply, with its Reply button and actions menu.
 /// Replies are pushed in from the start edge (right in Arabic).
-class CommentTile extends StatelessWidget {
+class CommentTile extends ConsumerWidget {
   /// Creates the tile. Leave a callback null to hide that action.
   const CommentTile({
     super.key,
@@ -33,10 +34,10 @@ class CommentTile extends StatelessWidget {
 
   /// Draws the avatar, name, time, best-answer label, text and buttons.
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
-    final name = communityUserName(comment.authorId);
+    final name = ref.watch(memberNameProvider(comment.authorId));
     final days = DateTime.now().difference(comment.createdAt).inDays;
     final hasMenu = onEdit != null ||
         onDelete != null ||

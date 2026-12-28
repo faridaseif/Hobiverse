@@ -1,10 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hobiverse/features/community/data/repositories/mock_community_store.dart';
+import 'package:hobiverse/features/community/data/repositories/mock_posts_repository.dart';
+import 'package:hobiverse/features/events/data/repositories/mock_events_repository.dart';
 import 'package:hobiverse/features/discovery/data/models/hobby_guide.dart';
 import 'package:hobiverse/features/discovery/data/repositories/listings_starter_kit_repository.dart';
 import 'package:hobiverse/features/discovery/data/repositories/mock_discovery_data.dart';
 import 'package:hobiverse/features/discovery/data/repositories/mock_hobbies_repository.dart';
 import 'package:hobiverse/features/feed/data/models/feed_item.dart';
-import 'package:hobiverse/features/feed/data/repositories/mock_feed_repository.dart';
+import 'package:hobiverse/features/feed/data/repositories/community_feed_repository.dart';
 import 'package:hobiverse/features/marketplace/data/repositories/mock_marketplace_data.dart';
 import 'package:hobiverse/features/marketplace/data/repositories/mock_marketplace_repository.dart';
 
@@ -73,11 +76,16 @@ void main() {
     expect(forFarida.found, isEmpty); // the yarn is hers
   });
 
-  test('mock feed: upcoming events only, nearby first', () async {
-    final now = DateTime(2026, 12, 16);
-    final repository = MockFeedRepository(now: () => now);
+  test('the feed shows M2 events and posts, nearby events first', () async {
+    final repository = CommunityFeedRepository(
+      MockPostsRepository(MockCommunityStore(), () => mockFarida),
+      MockEventsRepository(() => mockFarida),
+    );
     final events = await repository.getUpcomingEvents(governorateId: 2);
-    expect(events.every((e) => e.startsAt!.isAfter(now)), isTrue);
+    expect(
+      events.every((e) => e.startsAt!.isAfter(DateTime.now())),
+      isTrue,
+    );
     expect(events.first.governorateId, 2);
 
     final posts = await repository.getPosts(hobbyIds: ['hobby-music']);

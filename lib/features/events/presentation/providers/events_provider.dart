@@ -2,6 +2,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/constants/enums.dart';
+import '../../../community/presentation/providers/community_changes_provider.dart';
 import '../../../community/presentation/providers/community_session_provider.dart';
 import '../../data/models/event.dart';
 import 'events_repository_provider.dart';
@@ -71,6 +72,7 @@ class EventsNotifier extends AsyncNotifier<List<Event>> {
           price: price,
           imagePath: imagePath,
         );
+    ref.read(communityChangesProvider.notifier).changed();
     ref.invalidateSelf();
     await future;
     return event;

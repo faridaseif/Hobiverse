@@ -14,6 +14,7 @@ abstract class ListingsRepository {
     ListingType? type,
     int? governorateId,
     String? searchText,
+    String? sellerId,
     int limit = 20,
   });
 

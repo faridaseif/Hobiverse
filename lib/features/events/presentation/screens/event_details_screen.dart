@@ -126,7 +126,7 @@ class _EventDetailsScreenState extends ConsumerState<EventDetailsScreen> {
     final places = ref.watch(communityGovernoratesProvider).value ?? [];
     final place = governorateName(places, event.governorateId, isArabic);
     final repository = ref.watch(eventsRepositoryProvider);
-    final organizer = communityUserName(event.organizerId);
+    final organizer = ref.watch(memberNameProvider(event.organizerId));
 
     return Scaffold(
       appBar: AppBar(

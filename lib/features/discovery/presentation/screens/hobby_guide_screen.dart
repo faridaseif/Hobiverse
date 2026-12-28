@@ -1,9 +1,7 @@
 // Owner: M3.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/router/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/empty_state.dart';
@@ -12,6 +10,7 @@ import '../../../../core/widgets/hobby_image.dart';
 import '../../../../core/widgets/loading_state.dart';
 import '../../../../core/widgets/section_header.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../community/presentation/screens/community_screen.dart';
 import '../../data/models/hobby.dart';
 import '../../data/models/hobby_guide.dart';
 import '../providers/discovery_providers.dart';
@@ -35,11 +34,11 @@ class HobbyGuideScreen extends ConsumerWidget {
     );
   }
 
-  // Closes the discovery screens and opens the Communities tab.
+  // Opens this hobby's community (M2).
   void _openCommunity(BuildContext context) {
-    final router = GoRouter.of(context);
-    Navigator.of(context, rootNavigator: true).popUntil((r) => r.isFirst);
-    router.go(Routes.communities);
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => CommunityScreen(hobbyId: hobby.id)),
+    );
   }
 
   // The photo, then the guide's sections.

@@ -7,6 +7,7 @@ import '../../../../core/router/routes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../community/presentation/screens/community_screen.dart';
 import '../../../discovery/data/models/hobby.dart';
 import '../../../discovery/presentation/providers/discovery_providers.dart';
 import '../../../marketplace/presentation/providers/governorate_options_provider.dart';
@@ -116,7 +117,12 @@ class FeedScreen extends ConsumerWidget {
                       gap,
                       CommunityRow(
                         hobbies: communities,
-                        onOpen: (_) => context.go(Routes.communities),
+                        onOpen: (hobby) =>
+                            Navigator.of(context, rootNavigator: true).push(
+                          MaterialPageRoute(
+                            builder: (_) => CommunityScreen(hobbyId: hobby.id),
+                          ),
+                        ),
                       ),
                     ],
                     gap,

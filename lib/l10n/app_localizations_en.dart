@@ -94,9 +94,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get explore => 'Explore →';
 
   @override
-  String get starterKitsSoon => 'Starter kits are coming soon.';
-
-  @override
   String get categories => 'Categories';
 
   @override
@@ -190,9 +187,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get follow => 'Follow';
 
   @override
-  String get followSoon => 'Following is coming soon.';
-
-  @override
   String get orTradeFor => 'Looking to trade for:';
 
   @override
@@ -212,9 +206,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get messageSeller => 'Message';
-
-  @override
-  String get chatSoon => 'Chat coming soon';
 
   @override
   String get offerSwap => 'Offer a Swap';
@@ -904,9 +895,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notificationDeleted => 'Notification deleted';
 
   @override
-  String get openSoon => 'This opens once that part of the app is ready.';
-
-  @override
   String notifMessage(String name) {
     return '$name sent you a message';
   }
@@ -1460,4 +1448,57 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get communityReportAlreadySent => 'You already reported this.';
+
+  @override
+  String get otherLanguage => 'العربية';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get errorWrongLogin => 'Wrong email or password.';
+
+  @override
+  String get errorEmailUsed => 'This email already has an account.';
+
+  @override
+  String get errorEmailNotConfirmed =>
+      'Confirm your email first. Check your inbox.';
+
+  @override
+  String get errorUsernameTaken => 'This username is taken.';
+
+  @override
+  String get errorSignInFirst => 'Please sign in first.';
+
+  @override
+  String get errorOfferPending =>
+      'You already have a pending offer on this listing.';
+
+  @override
+  String get errorListingUnavailable => 'This item is no longer available.';
+
+  @override
+  String get errorDealClosed => 'This deal is closed and cannot be changed.';
+
+  @override
+  String get errorAlreadyReviewed => 'You already reviewed this deal.';
+
+  @override
+  String get errorReviewAfterDeal => 'You can review after the deal is done.';
+
+  @override
+  String get errorNotAllowed => 'You are not allowed to do this.';
+
+  @override
+  String get myEvents => 'My events';
+
+  @override
+  String get myEventsNone => 'You\'re not going to any events yet.';
+
+  @override
+  String get message => 'Message';
+
+  @override
+  String get memberListings => 'Items for sale or swap';
 }

@@ -80,9 +80,9 @@ class ReviewsSheet extends ConsumerWidget {
   // One review: who, stars, comment and date.
   Widget _buildReview(BuildContext context, WidgetRef ref, Review review) {
     final l10n = AppLocalizations.of(context)!;
-    final names = ref.watch(sellerNamesProvider);
     final comment = review.comment ?? '';
-    var reviewer = names[review.reviewerId] ?? l10n.memberFallback;
+    var reviewer =
+        ref.watch(sellerNameProvider(review.reviewerId)) ?? l10n.memberFallback;
     // The avatar keeps the initial of the name, even when it says "You".
     final avatar = PersonAvatar(name: reviewer);
     if (review.reviewerId == ref.watch(currentUserIdProvider)) {

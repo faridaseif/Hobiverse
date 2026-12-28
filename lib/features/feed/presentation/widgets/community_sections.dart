@@ -7,6 +7,9 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/post_card.dart';
 import '../../../../core/widgets/section_header.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../community/presentation/screens/post_details_screen.dart';
+import '../../../events/presentation/screens/event_details_screen.dart';
+import '../../../profile/presentation/providers/profile_providers.dart';
 import '../../../discovery/data/models/hobby.dart';
 import '../../../discovery/presentation/providers/discovery_providers.dart';
 import '../../../marketplace/presentation/providers/governorate_options_provider.dart';
@@ -20,6 +23,24 @@ Hobby? _hobbyOf(WidgetRef ref, String hobbyId) {
     if (hobby.id == hobbyId) return hobby;
   }
   return null;
+}
+
+// Opens a screen above the bottom navigation bar.
+void _open(BuildContext context, Widget screen) {
+  Navigator.of(context, rootNavigator: true).push(
+    MaterialPageRoute(builder: (_) => screen),
+  );
+}
+
+// Likes or unlikes a post, and says so if it fails.
+Future<void> _like(BuildContext context, WidgetRef ref, FeedItem post) async {
+  final messenger = ScaffoldMessenger.of(context);
+  final message = AppLocalizations.of(context)!.somethingWentWrong;
+  try {
+    await ref.read(feedPostsProvider.notifier).toggleLike(post);
+  } catch (_) {
+    messenger.showSnackBar(SnackBar(content: Text(message)));
+  }
 }
 
 // A spinner, an error line or the empty line when there are no items.
@@ -63,6 +84,11 @@ class EventsSection extends ConsumerWidget {
               child: EventCard(
                 key: ValueKey(event.id),
                 event: event,
+                hostName: ref.watch(userNameProvider(event.authorId)),
+                onTap: () => _open(
+                  context,
+                  EventDetailsScreen(eventId: event.id),
+                ),
                 hobbySlug: _hobbyOf(ref, event.hobbyId)?.slug ?? '',
                 placeName: [
                   for (final place in places)
@@ -103,10 +129,13 @@ class PostsSection extends ConsumerWidget {
               padding: const EdgeInsets.only(bottom: AppSpacing.sm),
               child: PostCard(
                 key: ValueKey(post.id),
-                authorName: post.authorName,
+                authorName: ref.watch(userNameProvider(post.authorId)),
+                isLiked: post.isMine,
+                onTap: () => _open(context, PostDetailsScreen(postId: post.id)),
+                onLikeTap: () => _like(context, ref, post),
                 subtitle: '${_hobbyOf(ref, post.hobbyId)?.name(isArabic) ?? ''}'
                     ' · ${date.format(post.createdAt)}',
-                title: post.title,
+                title: post.title.isEmpty ? null : post.title,
                 body: post.body,
                 imagePath: post.imagePath,
                 hobbySlug: _hobbyOf(ref, post.hobbyId)?.slug ?? '',

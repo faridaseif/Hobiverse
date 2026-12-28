@@ -1,14 +1,15 @@
 // Owner: M2.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/config/app_mode.dart';
 import '../../../../core/supabase/supabase_provider.dart';
 import '../../../community/presentation/providers/community_session_provider.dart';
 import '../../data/repositories/events_repository.dart';
 import '../../data/repositories/mock_events_repository.dart';
 import '../../data/repositories/supabase_events_repository.dart';
 
-/// True uses the fake data (no sign-in needed). Set to false for Supabase.
-const useMockEvents = true;
+/// Follows M4's one switch for the whole app.
+const useMockEvents = useMockData;
 
 /// Events and RSVPs. Created once, so mock changes survive navigation
 /// and switching test users. The signed-in user comes from M2's

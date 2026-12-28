@@ -7,6 +7,7 @@ import '../../../../../core/theme/app_colors.dart';
 import '../../../../../core/theme/app_spacing.dart';
 import '../../../../../core/widgets/app_button.dart';
 import '../../../../../l10n/app_localizations.dart';
+import '../../../../chat/presentation/screens/chat_entry.dart';
 import '../../../data/models/offer.dart';
 import '../../providers/listing_details_provider.dart';
 import '../../providers/offers_provider.dart';
@@ -127,16 +128,19 @@ class _OfferCardState extends ConsumerState<OfferCard> {
     );
   }
 
+  // The other person: the seller of a sent offer, the sender of a received
+  // one. Null while the listing loads.
+  String? _otherPersonId() {
+    if (!widget.isSent) return widget.offer.offererId;
+    final wanted = ref.watch(listingDetailsProvider(widget.offer.listingId));
+    return wanted.value?.sellerId;
+  }
+
   // The other person's avatar and name, then the type and the status.
   Widget _buildPerson() {
     final l10n = AppLocalizations.of(context)!;
-    String? personId = widget.offer.offererId;
-    if (widget.isSent) {
-      final wanted = ref.watch(listingDetailsProvider(widget.offer.listingId));
-      personId = wanted.value?.sellerId;
-    }
-    final name =
-        ref.watch(sellerNamesProvider)[personId] ?? l10n.sellerFallback;
+    final name = ref.watch(sellerNameProvider(_otherPersonId() ?? '')) ??
+        l10n.sellerFallback;
 
     return Row(
       children: [
@@ -162,14 +166,20 @@ class _OfferCardState extends ConsumerState<OfferCard> {
     const gap = SizedBox(height: AppSpacing.sm);
 
     if (widget.offer.status == OfferStatus.accepted) {
+      final personId = _otherPersonId();
       return [
         gap,
         OutlinedButton(
           style: outlinedPillStyle(),
           // For arranging the meetup.
-          // TODO(M1): use M4's ChatRepository.openConversation when ready.
-          onPressed: () =>
-              showMessage(ScaffoldMessenger.of(context), l10n.chatSoon),
+          onPressed: personId == null
+              ? null
+              : () => openChatWith(
+                    context,
+                    ref,
+                    otherUserId: personId,
+                    listingId: widget.offer.listingId,
+                  ),
           child: Text(l10n.messageSeller),
         ),
         // Appears once the deal is completed and not yet reviewed.

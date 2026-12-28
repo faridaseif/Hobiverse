@@ -10,7 +10,6 @@ class MockCommunityStore {
   final List<Post> posts = mockPosts();
   final List<Comment> comments = mockComments();
   final Map<String, List<String>> likes = mockLikes();
-  final Map<String, List<String>> members = mockMembers();
   final List<Follow> follows = mockFollows();
   int _nextId = 100;
 

@@ -17,11 +17,15 @@ class EventCard extends StatelessWidget {
     required this.event,
     required this.placeName,
     required this.hobbySlug,
+    required this.hostName,
+    required this.onTap,
   });
 
   final FeedItem event;
   final String placeName;
   final String hobbySlug;
+  final String hostName;
+  final VoidCallback onTap;
 
   /// Draws the photo beside the details.
   @override
@@ -37,66 +41,69 @@ class EventCard extends StatelessWidget {
 
     return Card(
       margin: EdgeInsets.zero,
-      child: SizedBox(
-        height: AppSizes.wideCardHeight,
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            SizedBox(
-              width: AppSizes.wideCardPhoto,
-              child: HobbyImage(path: event.imagePath, hobbySlug: hobbySlug),
-            ),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.all(AppSpacing.sm),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      '${isWorkshop ? l10n.eventWorkshop : l10n.eventMeetup}'
-                      ' · ${date.format(event.startsAt!)}',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.labelSmall!.copyWith(
-                        color: theme.colorScheme.primary,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    Text(
-                      event.title,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.titleSmall,
-                    ),
-                    const SizedBox(height: AppSpacing.xs),
-                    Row(
-                      children: [
-                        const Icon(
-                          Icons.location_on,
-                          size: AppSizes.smallIcon,
-                          color: AppColors.terracotta,
-                        ),
-                        Expanded(
-                          child: Text(
-                            '$placeName · ${event.authorName}',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: muted,
-                          ),
-                        ),
-                      ],
-                    ),
-                    if (spots != null)
+      child: InkWell(
+        onTap: onTap,
+        child: SizedBox(
+          height: AppSizes.wideCardHeight,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SizedBox(
+                width: AppSizes.wideCardPhoto,
+                child: HobbyImage(path: event.imagePath, hobbySlug: hobbySlug),
+              ),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.all(AppSpacing.sm),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
                       Text(
-                        l10n.eventSpotsLeft(spots),
-                        style: muted.copyWith(fontWeight: FontWeight.bold),
+                        '${isWorkshop ? l10n.eventWorkshop : l10n.eventMeetup}'
+                        ' · ${date.format(event.startsAt!)}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.labelSmall!.copyWith(
+                          color: theme.colorScheme.primary,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
-                  ],
+                      Text(
+                        event.title,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.titleSmall,
+                      ),
+                      const SizedBox(height: AppSpacing.xs),
+                      Row(
+                        children: [
+                          const Icon(
+                            Icons.location_on,
+                            size: AppSizes.smallIcon,
+                            color: AppColors.terracotta,
+                          ),
+                          Expanded(
+                            child: Text(
+                              '$placeName · $hostName',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: muted,
+                            ),
+                          ),
+                        ],
+                      ),
+                      if (spots != null)
+                        Text(
+                          l10n.eventSpotsLeft(spots),
+                          style: muted.copyWith(fontWeight: FontWeight.bold),
+                        ),
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

@@ -63,6 +63,10 @@ void main() {
     expect(find.text('Sourdough basics'), findsOneWidget);
     expect(find.text('Full'), findsOneWidget);
 
+    await tester.tap(find.text('Alexandria').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Giza').last);
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Meetups'));
     await tester.pumpAndSettle();
     expect(find.text('No upcoming events match your filters.'), findsOneWidget);
@@ -76,7 +80,7 @@ void main() {
     useTallPhone(tester);
     await tester.pumpWidget(app(const EventDetailsScreen(eventId: 'event-7')));
     await tester.pumpAndSettle();
-    expect(find.text('Organized by Omar'), findsOneWidget);
+    expect(find.text('Organized by Omar Khaled'), findsOneWidget);
     expect(find.text('0 of 8 places taken'), findsOneWidget);
     expect(find.text('Nobody is going yet. Be the first!'), findsOneWidget);
 

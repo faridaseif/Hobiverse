@@ -1,6 +1,7 @@
 // Owner: M2.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../community/presentation/providers/community_changes_provider.dart';
 import '../../../community/presentation/providers/community_session_provider.dart';
 import '../../data/models/event.dart';
 import 'events_provider.dart';
@@ -50,6 +51,7 @@ class EventDetailsNotifier extends AsyncNotifier<Event?> {
 
   // The list, the attendees and this event show the change.
   Future<void> _reloadAll() async {
+    ref.read(communityChangesProvider.notifier).changed();
     ref.invalidate(eventsProvider);
     ref.invalidate(eventAttendeesProvider(eventId));
     ref.invalidateSelf();

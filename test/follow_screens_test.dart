@@ -12,7 +12,7 @@ import 'package:hobiverse/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
 // Sample follows: Farida → Salma, Farida → Omar, Salma → Farida,
-// Nour → Farida, Omar → Salma, Mariam → Salma.
+// Nour → Farida, Mariam → Farida, Omar → Salma, Mariam → Salma.
 
 /// The app showing [home], signed in as Farida unless [user] is given.
 Widget app(
@@ -35,8 +35,16 @@ Widget app(
   );
 }
 
+/// A tall screen, so the posts under a member's items are built too.
+void useTallScreen(WidgetTester tester) {
+  tester.view.physicalSize = const Size(800, 2400);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+}
+
 void main() {
   testWidgets('unfollow and follow again from a member page', (tester) async {
+    useTallScreen(tester);
     await tester.pumpWidget(
       app(const CommunityMemberScreen(userId: mockSalma)),
     );
@@ -48,27 +56,29 @@ void main() {
 
     await tester.tap(find.text('Following'));
     await tester.pumpAndSettle();
-    expect(find.text('You unfollowed Salma.'), findsOneWidget);
+    expect(find.text('You unfollowed Salma Adel.'), findsOneWidget);
     expect(find.text('2 followers'), findsOneWidget);
 
     await tester.tap(find.text('Follow'));
     await tester.pumpAndSettle();
-    expect(find.text("You're following Salma."), findsOneWidget);
+    expect(find.text("You're following Salma Adel."), findsOneWidget);
     expect(find.text('3 followers'), findsOneWidget);
   });
 
   testWidgets('your own page has no Follow button', (tester) async {
+    useTallScreen(tester);
     await tester.pumpWidget(
       app(const CommunityMemberScreen(userId: mockFarida)),
     );
     await tester.pumpAndSettle();
-    expect(find.text('2 followers'), findsOneWidget);
+    expect(find.text('3 followers'), findsOneWidget);
     expect(find.text('2 following'), findsOneWidget);
     expect(find.text('Follow'), findsNothing);
     expect(find.text('Following'), findsNothing);
   });
 
   testWidgets('a new member shows zero counts and no posts', (tester) async {
+    useTallScreen(tester);
     // Every sample user has posts, so use someone who just signed up.
     await tester.pumpWidget(
       app(const CommunityMemberScreen(userId: 'user-new')),
@@ -76,12 +86,13 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('0 followers'), findsOneWidget);
     expect(find.text('0 following'), findsOneWidget);
-    expect(find.text("user-new hasn't posted yet."), findsOneWidget);
+    expect(find.text("new hasn't posted yet."), findsOneWidget);
     expect(find.byType(PostTile), findsNothing);
     expect(find.text('Follow'), findsOneWidget);
   });
 
   testWidgets('follower and following lists', (tester) async {
+    useTallScreen(tester);
     await tester.pumpWidget(
       app(const CommunityMemberScreen(userId: mockSalma)),
     );
@@ -90,19 +101,19 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(FollowListScreen), findsOneWidget);
-    expect(find.text('Mariam'), findsOneWidget);
-    expect(find.text('Omar'), findsOneWidget);
+    expect(find.text('Mariam Fathy'), findsOneWidget);
+    expect(find.text('Omar Khaled'), findsOneWidget);
     expect(find.text('You'), findsOneWidget); // Farida
 
     await tester.tap(find.widgetWithText(Tab, 'Following'));
     await tester.pumpAndSettle();
     expect(find.text('You'), findsOneWidget); // Salma follows Farida only
-    expect(find.text('Mariam'), findsNothing);
+    expect(find.text('Mariam Fathy'), findsNothing);
 
     // Tapping a person opens their page.
     await tester.tap(find.widgetWithText(Tab, 'Followers'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Omar'));
+    await tester.tap(find.text('Omar Khaled'));
     await tester.pumpAndSettle();
     expect(find.text('Cheap padel courts in New Cairo'), findsOneWidget);
   });
@@ -127,7 +138,7 @@ void main() {
     expect(find.text('Following'), findsOneWidget); // Salma
     await tester.tap(find.text('Follow')); // Nour
     await tester.pumpAndSettle();
-    expect(find.text("You're following Nour."), findsOneWidget);
+    expect(find.text("You're following Nour Hassan."), findsOneWidget);
     expect(find.text('Following'), findsNWidgets(2));
   });
 
@@ -136,7 +147,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Questions'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Nour'));
+    await tester.tap(find.text('Nour Hassan'));
     await tester.pumpAndSettle();
     expect(find.byType(CommunityMemberScreen), findsOneWidget);
     expect(find.text('1 following'), findsOneWidget);

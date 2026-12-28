@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hobiverse/core/constants/enums.dart';
+import 'package:hobiverse/features/chat/presentation/screens/chat_screen.dart';
 import 'package:hobiverse/features/marketplace/data/models/offer.dart';
 import 'package:hobiverse/features/marketplace/data/repositories/mock_marketplace_data.dart';
 import 'package:hobiverse/features/marketplace/data/repositories/mock_marketplace_repository.dart';
@@ -86,7 +87,7 @@ void main() {
     expect((await _offerOf(repository, mockSalma, 'listing-9')).status,
         OfferStatus.declined);
     await _tap(tester, find.text('Message'));
-    expect(find.text('Chat coming soon'), findsOneWidget);
+    expect(find.byType(ChatScreen), findsOneWidget);
 
     // Marking it sold does not ask who got it.
     await tester.pumpWidget(const SizedBox()); // a fresh app
@@ -98,12 +99,12 @@ void main() {
     expect(item.buyerId, mockOmar);
 
     // Both sides review.
-    await _tap(tester, find.text('Rate Omar'));
+    await _tap(tester, find.text('Rate Omar Khaled'));
     await _tap(tester, find.byTooltip('5 stars'));
     await _tap(tester, find.text('Submit review'));
-    expect(find.text('Rate Omar'), findsNothing);
+    expect(find.text('Rate Omar Khaled'), findsNothing);
     await _switchTo(tester, mockOmar);
-    await _tap(tester, find.text('Rate Farida'));
+    await _tap(tester, find.text('Rate Farida Seif'));
     await _tap(tester, find.byTooltip('4 stars'));
     await _tap(tester, find.text('Submit review'));
     expect(find.text('4.0 (1 review)'), findsOneWidget);
@@ -137,7 +138,7 @@ void main() {
     await open(tester, repository, 'listing-3');
     await _tap(tester, find.text('Mark as given away'));
     expect(find.text('Marked as given away.'), findsOneWidget);
-    expect(find.text('Rate Nour'), findsOneWidget);
+    expect(find.text('Rate Nour Hassan'), findsOneWidget);
   });
 
   test('a request must fit the listing', () async {

@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_ar.dart';
@@ -78,7 +78,8 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegates.
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -86,7 +87,9 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
     delegate,
-    ...GlobalMaterialLocalizations.delegates,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
   ];
 
   /// A list of this localizations delegate's supported locales.
@@ -257,12 +260,6 @@ abstract class AppLocalizations {
   /// **'Explore →'**
   String get explore;
 
-  /// No description provided for @starterKitsSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Starter kits are coming soon.'**
-  String get starterKitsSoon;
-
   /// No description provided for @categories.
   ///
   /// In en, this message translates to:
@@ -407,12 +404,6 @@ abstract class AppLocalizations {
   /// **'Follow'**
   String get follow;
 
-  /// No description provided for @followSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Following is coming soon.'**
-  String get followSoon;
-
   /// No description provided for @orTradeFor.
   ///
   /// In en, this message translates to:
@@ -454,12 +445,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Message'**
   String get messageSeller;
-
-  /// No description provided for @chatSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Chat coming soon'**
-  String get chatSoon;
 
   /// No description provided for @offerSwap.
   ///
@@ -1715,12 +1700,6 @@ abstract class AppLocalizations {
   /// **'Notification deleted'**
   String get notificationDeleted;
 
-  /// No description provided for @openSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'This opens once that part of the app is ready.'**
-  String get openSoon;
-
   /// No description provided for @notifMessage.
   ///
   /// In en, this message translates to:
@@ -2650,6 +2629,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You already reported this.'**
   String get communityReportAlreadySent;
+
+  /// No description provided for @otherLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'العربية'**
+  String get otherLanguage;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// No description provided for @errorWrongLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong email or password.'**
+  String get errorWrongLogin;
+
+  /// No description provided for @errorEmailUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'This email already has an account.'**
+  String get errorEmailUsed;
+
+  /// No description provided for @errorEmailNotConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your email first. Check your inbox.'**
+  String get errorEmailNotConfirmed;
+
+  /// No description provided for @errorUsernameTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'This username is taken.'**
+  String get errorUsernameTaken;
+
+  /// No description provided for @errorSignInFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Please sign in first.'**
+  String get errorSignInFirst;
+
+  /// No description provided for @errorOfferPending.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have a pending offer on this listing.'**
+  String get errorOfferPending;
+
+  /// No description provided for @errorListingUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This item is no longer available.'**
+  String get errorListingUnavailable;
+
+  /// No description provided for @errorDealClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'This deal is closed and cannot be changed.'**
+  String get errorDealClosed;
+
+  /// No description provided for @errorAlreadyReviewed.
+  ///
+  /// In en, this message translates to:
+  /// **'You already reviewed this deal.'**
+  String get errorAlreadyReviewed;
+
+  /// No description provided for @errorReviewAfterDeal.
+  ///
+  /// In en, this message translates to:
+  /// **'You can review after the deal is done.'**
+  String get errorReviewAfterDeal;
+
+  /// No description provided for @errorNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not allowed to do this.'**
+  String get errorNotAllowed;
+
+  /// No description provided for @myEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'My events'**
+  String get myEvents;
+
+  /// No description provided for @myEventsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re not going to any events yet.'**
+  String get myEventsNone;
+
+  /// No description provided for @message.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get message;
+
+  /// No description provided for @memberListings.
+  ///
+  /// In en, this message translates to:
+  /// **'Items for sale or swap'**
+  String get memberListings;
 }
 
 class _AppLocalizationsDelegate

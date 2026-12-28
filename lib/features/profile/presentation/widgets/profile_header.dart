@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../community/presentation/widgets/follow_counts.dart';
 import '../../../location/presentation/providers/location_providers.dart';
 import '../../data/models/profile.dart';
 import 'profile_avatar.dart';
@@ -50,6 +51,7 @@ class ProfileHeader extends ConsumerWidget {
                 Flexible(child: Text(place, style: text.bodyMedium)),
               ],
             ),
+            FollowCounts(userId: profile.id),
             if (bio.isNotEmpty) ...[
               const SizedBox(height: AppSpacing.md),
               Text(bio, textAlign: TextAlign.center),

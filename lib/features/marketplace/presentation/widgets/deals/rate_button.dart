@@ -50,7 +50,7 @@ class RateButton extends ConsumerWidget {
     // isReloading: the user changed, so the old answer is wrong.
     if (deal == null || pending.isReloading) return fallback;
     final name =
-        ref.watch(sellerNamesProvider)[deal.partnerId] ?? l10n.memberFallback;
+        ref.watch(sellerNameProvider(deal.partnerId)) ?? l10n.memberFallback;
     final text = label ?? l10n.rateName(name);
 
     if (asChip) {

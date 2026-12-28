@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../discovery/presentation/screens/discovery_entry.dart';
 
 /// "Discover your next hobby" over the photo, faded into warm colors.
 class HeroBanner extends StatelessWidget {
@@ -79,11 +80,7 @@ class HeroBanner extends StatelessWidget {
                             foregroundColor: AppColors.darkBrown,
                             shape: const StadiumBorder(),
                           ),
-                          // TODO(M1): open M3's starter kits when they exist.
-                          onPressed: () =>
-                              ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text(l10n.starterKitsSoon)),
-                          ),
+                          onPressed: () => openStarterKit(context),
                           child: Text(l10n.explore),
                         ),
                       ],

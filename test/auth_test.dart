@@ -80,7 +80,7 @@ void main() {
     await tester.enterText(find.byType(TextFormField).at(1), 'wrong12');
     await tester.tap(find.widgetWithText(ElevatedButton, 'Log in'));
     await tester.pumpAndSettle();
-    expect(find.text('Wrong email or password'), findsOneWidget);
+    expect(find.text('Wrong email or password.'), findsOneWidget);
     expect(find.byType(LoginScreen), findsOneWidget);
   });
 

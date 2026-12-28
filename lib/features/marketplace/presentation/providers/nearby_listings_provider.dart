@@ -1,6 +1,7 @@
 // Owner: M1.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../profile/presentation/providers/profile_providers.dart';
 import '../../data/models/listing.dart';
 import 'current_user_provider.dart';
 import 'listings_provider.dart';
@@ -13,9 +14,13 @@ final homeGovernorateProvider = NotifierProvider<HomeGovernorateNotifier, int>(
 
 /// Remembers the picked governorate while the app is open.
 class HomeGovernorateNotifier extends Notifier<int> {
-  // TODO(M1): start from M4's LocationService when it is ready.
   @override
-  int build() => 1;
+  int build() {
+    final profile = ref.watch(
+      myProfileProvider.select((profile) => profile.value?.governorateId),
+    );
+    return profile ?? 1;
+  }
 
   /// Picks another governorate.
   void select(int id) => state = id;

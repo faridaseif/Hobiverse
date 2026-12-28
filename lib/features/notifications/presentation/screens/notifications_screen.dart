@@ -10,6 +10,9 @@ import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/error_state.dart';
 import '../../../../core/widgets/loading_state.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../community/presentation/screens/community_member_screen.dart';
+import '../../../community/presentation/screens/post_details_screen.dart';
+import '../../../events/presentation/screens/event_details_screen.dart';
 import '../../../chat/presentation/screens/chat_screen.dart';
 import '../../../marketplace/presentation/screens/marketplace_profile_entry.dart';
 import '../../data/models/app_notification.dart';
@@ -22,12 +25,10 @@ class NotificationsScreen extends ConsumerWidget {
   /// Creates the screen.
   const NotificationsScreen({super.key});
 
-  // Marks it read, then opens its target. Posts, events and profiles
-  // belong to M2's screens, which aren't built yet.
+  // Marks it read, then opens its target. M2's post and event screens say so
+  // themselves when the target was deleted.
   Future<void> _open(
       BuildContext context, WidgetRef ref, AppNotification n) async {
-    final l10n = AppLocalizations.of(context)!;
-    final messenger = ScaffoldMessenger.of(context);
     try {
       await ref.read(notificationsProvider.notifier).markRead(n.id);
     } catch (_) {
@@ -37,7 +38,7 @@ class NotificationsScreen extends ConsumerWidget {
     final entity = n.entityId;
     switch (n.type) {
       case NotificationType.message:
-        if (entity == null) break;
+        if (entity == null) return;
         Navigator.push(
           context,
           MaterialPageRoute(
@@ -45,22 +46,28 @@ class NotificationsScreen extends ConsumerWidget {
                 ChatScreen(conversationId: entity, otherUserId: n.actorId),
           ),
         );
-        return;
       case NotificationType.swapOffer:
         openMyOffers(context);
-        return;
       case NotificationType.review:
         context.go(Routes.profile); // your rating is on your profile
-        return;
       case NotificationType.comment:
       case NotificationType.like:
+        if (entity == null) return;
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => PostDetailsScreen(postId: entity)),
+        );
       case NotificationType.rsvp:
+        if (entity == null) return;
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => EventDetailsScreen(eventId: entity),
+          ),
+        );
       case NotificationType.follow:
-        // TODO(M2): open the post, event or the actor's profile.
-        break;
+        openMemberPage(context, n.actorId);
     }
-    messenger.hideCurrentSnackBar();
-    messenger.showSnackBar(SnackBar(content: Text(l10n.openSoon)));
   }
 
   // Deletes one after a swipe, showing a message.

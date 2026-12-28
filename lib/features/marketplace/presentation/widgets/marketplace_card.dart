@@ -55,7 +55,6 @@ class MarketplaceCard extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final isArabic = Localizations.localeOf(context).languageCode == 'ar';
     final saved = ref.watch(savedListingsProvider).value ?? [];
-    final names = ref.watch(sellerNamesProvider);
     final isMine = listing.sellerId == ref.watch(currentUserIdProvider);
 
     var slug = '';
@@ -77,7 +76,8 @@ class MarketplaceCard extends ConsumerWidget {
     }
 
     final heroTag = '$heroGroup-${listing.id}';
-    final realName = names[listing.sellerId] ?? l10n.sellerFallback;
+    final realName =
+        ref.watch(sellerNameProvider(listing.sellerId)) ?? l10n.sellerFallback;
 
     return ListingCard(
       heroTag: heroTag,

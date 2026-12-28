@@ -6,6 +6,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../../core/theme/app_colors.dart';
 import '../../../../../core/theme/app_spacing.dart';
 import '../../../../../l10n/app_localizations.dart';
+import '../../../../community/presentation/screens/community_member_screen.dart';
+import '../../../../community/presentation/widgets/follow_button.dart';
 import '../../providers/current_user_provider.dart';
 import '../../providers/listing_details_provider.dart';
 import '../../providers/seller_names_provider.dart';
@@ -30,7 +32,7 @@ class SellerCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final realName =
-        ref.watch(sellerNamesProvider)[sellerId] ?? l10n.sellerFallback;
+        ref.watch(sellerNameProvider(sellerId)) ?? l10n.sellerFallback;
     // Your own card says "You", but the avatar keeps your initial.
     final isMe = sellerId == ref.watch(currentUserIdProvider);
     final name = isMe ? l10n.you : realName;
@@ -39,25 +41,46 @@ class SellerCard extends ConsumerWidget {
       margin: EdgeInsets.zero,
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.md),
-        child: Row(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            CircleAvatar(
-              radius: DetailsSizes.sellerRadius,
-              backgroundColor: AppColors.sand,
-              foregroundColor: AppColors.darkBrown,
-              child: Text(realName.isEmpty ? '' : realName.substring(0, 1)),
+            Row(
+              children: [
+                // The photo opens the seller's page: posts, listings and followers.
+                InkWell(
+                  customBorder: const CircleBorder(),
+                  onTap: () => openMemberPage(context, sellerId),
+                  child: CircleAvatar(
+                    radius: DetailsSizes.sellerRadius,
+                    backgroundColor: AppColors.sand,
+                    foregroundColor: AppColors.darkBrown,
+                    child:
+                        Text(realName.isEmpty ? '' : realName.substring(0, 1)),
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.md),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      InkWell(
+                        onTap: () => openMemberPage(context, sellerId),
+                        child: Text(
+                          name,
+                          style: Theme.of(context).textTheme.titleSmall,
+                        ),
+                      ),
+                      _buildRating(context, ref, name),
+                    ],
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(width: AppSpacing.md),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(name, style: Theme.of(context).textTheme.titleSmall),
-                  _buildRating(context, ref, name),
-                ],
-              ),
-            ),
-            if (showFollow) _buildFollow(context),
+            // On its own row, so it fits small phones and long names.
+            if (showFollow) ...[
+              const SizedBox(height: AppSpacing.sm),
+              FollowButton(userId: sellerId),
+            ],
           ],
         ),
       ),
@@ -104,18 +127,6 @@ class SellerCard extends ConsumerWidget {
           ),
         ],
       ),
-    );
-  }
-
-  // Following belongs to M2, whose repository has no methods yet.
-  Widget _buildFollow(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return OutlinedButton(
-      style: outlinedPillStyle(),
-      // TODO(M1): use M2's FollowsRepository when it is ready.
-      onPressed: () =>
-          showMessage(ScaffoldMessenger.of(context), l10n.followSoon),
-      child: Text(l10n.follow),
     );
   }
 }

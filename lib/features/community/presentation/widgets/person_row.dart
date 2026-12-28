@@ -20,7 +20,7 @@ class PersonRow extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final name = communityUserName(userId);
+    final name = ref.watch(memberNameProvider(userId));
     final isMe = userId == ref.watch(communityCurrentUserProvider);
 
     return ListTile(

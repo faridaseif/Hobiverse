@@ -1,7 +1,9 @@
 // Owner: M2.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/config/app_mode.dart';
 import '../../../../core/supabase/supabase_provider.dart';
+import '../../../onboarding/presentation/providers/my_hobbies_provider.dart';
 import '../../data/repositories/community_repository.dart';
 import '../../data/repositories/follows_repository.dart';
 import '../../data/repositories/mock_community_repository.dart';
@@ -17,8 +19,8 @@ import '../../data/repositories/supabase_posts_repository.dart';
 import '../../data/repositories/supabase_reports_repository.dart';
 import 'community_session_provider.dart';
 
-/// True uses the fake data (no sign-in needed). Set to false for Supabase.
-const useMockCommunity = true;
+/// Follows M4's one switch for the whole app.
+const useMockCommunity = useMockData;
 
 /// DEV ONLY: the fake data, created once so changes survive navigation
 /// and switching test users.
@@ -30,10 +32,14 @@ final communityRepositoryProvider = Provider<CommunityRepository>((ref) {
   if (useMockCommunity) {
     return MockCommunityRepository(
       ref.watch(mockCommunityStoreProvider),
+      ref.watch(userHobbiesRepositoryProvider),
       () => ref.read(communityCurrentUserProvider),
     );
   }
-  return SupabaseCommunityRepository(ref.watch(supabaseProvider));
+  return SupabaseCommunityRepository(
+    ref.watch(supabaseProvider),
+    ref.watch(userHobbiesRepositoryProvider),
+  );
 });
 
 /// Posts, comments, likes and best answers.

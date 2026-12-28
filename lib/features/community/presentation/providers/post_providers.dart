@@ -5,6 +5,7 @@ import '../../../../core/constants/enums.dart';
 import '../../data/models/comment.dart';
 import '../../data/models/post.dart';
 import 'communities_provider.dart';
+import 'community_changes_provider.dart';
 import 'community_details_provider.dart';
 import 'community_repository_providers.dart';
 import 'community_session_provider.dart';
@@ -74,6 +75,7 @@ class PostDetailsNotifier extends AsyncNotifier<Post?> {
 
   // Loads this post and its community's list again.
   Future<void> _reload(String hobbyId) async {
+    ref.read(communityChangesProvider.notifier).changed();
     ref.invalidate(communityPostsProvider(hobbyId));
     ref.invalidateSelf();
     await future;
@@ -135,6 +137,7 @@ class PostCommentsNotifier extends AsyncNotifier<List<Comment>> {
   // Loads the comments again, and the post's count if it changed.
   Future<void> _reload({bool countChanged = false}) async {
     if (countChanged) {
+      ref.read(communityChangesProvider.notifier).changed();
       final post = ref.read(postDetailsProvider(postId)).value;
       if (post != null) ref.invalidate(communityPostsProvider(post.hobbyId));
       ref.invalidate(postDetailsProvider(postId));

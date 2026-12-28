@@ -2,6 +2,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/models/post.dart';
+import 'community_changes_provider.dart';
 import 'community_repository_providers.dart';
 import 'community_session_provider.dart';
 
@@ -83,6 +84,7 @@ class MemberPostsNotifier extends AsyncNotifier<List<Post>> {
   @override
   Future<List<Post>> build() {
     ref.watch(communityCurrentUserProvider);
+    ref.watch(communityChangesProvider);
     return ref
         .watch(postsRepositoryProvider)
         .getPosts(authorId: userId, limit: 100);
@@ -96,6 +98,7 @@ class MemberPostsNotifier extends AsyncNotifier<List<Post>> {
     } else {
       await repository.likePost(post.id);
     }
+    ref.read(communityChangesProvider.notifier).changed();
     ref.invalidateSelf();
     await future;
   }

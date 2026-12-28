@@ -2,8 +2,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/constants/enums.dart';
+import '../../../onboarding/presentation/providers/my_hobbies_provider.dart';
 import '../../data/models/community.dart';
 import '../../data/models/post.dart';
+import 'community_changes_provider.dart';
 import 'communities_provider.dart';
 import 'community_repository_providers.dart';
 import 'community_session_provider.dart';
@@ -24,9 +26,16 @@ class CommunityDetailsNotifier extends AsyncNotifier<Community?> {
 
   /// Loads the community again when the signed-in user changes.
   @override
-  Future<Community?> build() {
+  Future<Community?> build() async {
     ref.watch(communityCurrentUserProvider);
-    return ref.watch(communityRepositoryProvider).getCommunity(hobbyId);
+    final repository = ref.watch(communityRepositoryProvider);
+    final hobbies = ref.watch(myHobbiesProvider.future);
+    try {
+      await hobbies;
+    } catch (_) {
+      // The repository below reports the problem.
+    }
+    return repository.getCommunity(hobbyId);
   }
 
   /// Joins the community, or leaves it if already joined.
@@ -40,7 +49,8 @@ class CommunityDetailsNotifier extends AsyncNotifier<Community?> {
     } else {
       await repository.joinCommunity(hobbyId);
     }
-    // The list and the members tab show the change too.
+    // The list, the members tab and the feed show the change too.
+    ref.invalidate(myHobbiesProvider);
     ref.invalidate(communitiesProvider);
     ref.invalidate(communityMembersProvider(hobbyId));
     ref.invalidateSelf();
@@ -67,6 +77,7 @@ class CommunityPostsNotifier extends AsyncNotifier<List<Post>> {
   @override
   Future<List<Post>> build() {
     ref.watch(communityCurrentUserProvider);
+    ref.watch(communityChangesProvider);
     return ref
         .watch(postsRepositoryProvider)
         .getPosts(hobbyIds: [hobbyId], limit: 100);
@@ -80,6 +91,7 @@ class CommunityPostsNotifier extends AsyncNotifier<List<Post>> {
     } else {
       await repository.likePost(post.id);
     }
+    ref.read(communityChangesProvider.notifier).changed();
     ref.invalidateSelf();
     await future;
   }
@@ -98,6 +110,7 @@ class CommunityPostsNotifier extends AsyncNotifier<List<Post>> {
           body: body,
           imagePaths: imagePaths,
         );
+    ref.read(communityChangesProvider.notifier).changed();
     // The post count on the header and the list changes too.
     ref.invalidate(communityDetailsProvider(hobbyId));
     ref.invalidate(communitiesProvider);

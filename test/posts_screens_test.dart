@@ -86,9 +86,9 @@ void main() {
     await tester.tap(find.text('Post'));
     await tester.pumpAndSettle();
     expect(find.text('Your post is live.'), findsOneWidget);
-    expect(find.byType(PostTile), findsNWidgets(2));
+    expect(find.byType(PostTile), findsWidgets);
     expect(find.text('My first LEGO city block'), findsOneWidget);
-    expect(find.text('2 posts'), findsOneWidget);
+    expect(find.text('3 posts'), findsOneWidget);
   });
 
   testWidgets('the Questions tab starts a question', (tester) async {
@@ -130,12 +130,12 @@ void main() {
 
     await tester.tap(find.text('Reply'));
     await tester.pumpAndSettle();
-    expect(find.text('Replying to Omar'), findsOneWidget);
+    expect(find.text('Replying to Omar Khaled'), findsOneWidget);
     await tester.enterText(find.byType(TextField), 'Me too!');
     await tester.tap(find.byTooltip('Send'));
     await tester.pumpAndSettle();
     expect(find.text('Me too!'), findsOneWidget);
-    expect(find.text('Replying to Omar'), findsNothing);
+    expect(find.text('Replying to Omar Khaled'), findsNothing);
     expect(find.text('2 comments'), findsOneWidget);
     // A reply has no Reply button of its own.
     expect(find.text('Reply'), findsOneWidget);

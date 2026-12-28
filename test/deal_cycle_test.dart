@@ -58,23 +58,23 @@ void main() {
     expect(item.status, ListingStatus.active);
 
     await _tap(tester, find.text('Mark as sold'));
-    await _tap(tester, find.widgetWithText(ListTile, 'Omar'));
+    await _tap(tester, find.widgetWithText(ListTile, 'Omar Khaled'));
     item = (await repository.getListingById('listing-9'))!;
     expect(item.status, ListingStatus.sold);
     expect(item.buyerId, mockOmar);
 
     // The seller reviews the buyer.
-    await _tap(tester, find.text('Rate Omar'));
+    await _tap(tester, find.text('Rate Omar Khaled'));
     await _review(tester, 4, 'Paid on time');
-    expect(find.text('Rate Omar'), findsNothing);
+    expect(find.text('Rate Omar Khaled'), findsNothing);
     expect(find.text('Completed'), findsOneWidget);
 
     // The buyer reviews the seller, and the seller row updates.
     await _switchTo(tester, mockOmar);
     expect(find.text('No reviews yet'), findsOneWidget);
-    await _tap(tester, find.text('Rate Farida'));
+    await _tap(tester, find.text('Rate Farida Seif'));
     await _review(tester, 5, 'Great mixer');
-    expect(find.text('Rate Farida'), findsNothing);
+    expect(find.text('Rate Farida Seif'), findsNothing);
     expect(find.text('5.0 (1 review)'), findsOneWidget);
 
     await _tap(tester, find.text('5.0 (1 review)'));
@@ -124,7 +124,7 @@ void main() {
     // Nobody to rate for the item that went outside Hobiverse.
     expect(find.byType(ActionChip), findsOneWidget);
 
-    await _tap(tester, find.text('Rate Salma'));
+    await _tap(tester, find.text('Rate Salma Adel'));
     await _review(tester, 5, '');
     expect(find.byType(ActionChip), findsNothing);
     expect(tester.takeException(), isNull);
@@ -152,14 +152,14 @@ void main() {
     await pumpApp(tester, repository, const MyPurchasesScreen());
     expect(find.text('PS4 game: God of War'), findsOneWidget); // swapped for
     expect(find.text('Stand mixer, 5 litre bowl'), findsNothing); // sold
-    await _tap(tester, find.text('Rate Youssef'));
+    await _tap(tester, find.text('Rate Youssef Ali'));
     await _review(tester, 5, '');
     expect(find.byType(ActionChip), findsNothing);
     expect(find.text('PS4 game: God of War'), findsOneWidget);
 
     await _switchTo(tester, mockOmar);
     expect(find.text('Stand mixer, 5 litre bowl'), findsOneWidget);
-    expect(find.text('Rate Farida'), findsOneWidget);
+    expect(find.text('Rate Farida Seif'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -180,7 +180,7 @@ void main() {
     expect(mine.buyerId, mockYoussef);
     expect(theirs.status, ListingStatus.sold);
     expect(theirs.buyerId, mockFarida);
-    expect(find.text('Rate Youssef'), findsOneWidget);
+    expect(find.text('Rate Youssef Ali'), findsOneWidget);
 
     await pumpApp(tester, repository, const SizedBox());
     await pumpApp(tester, repository, const MyOffersScreen());
@@ -192,10 +192,10 @@ void main() {
     await pumpApp(tester, repository, const SizedBox());
     await open(tester, repository, 'listing-5');
     expect(find.byType(ListingDetailsScreen), findsOneWidget);
-    expect(find.text('Rate Farida'), findsNothing);
+    expect(find.text('Rate Farida Seif'), findsNothing);
 
     await _switchTo(tester, mockYoussef);
-    expect(find.text('Rate Farida'), findsOneWidget);
+    expect(find.text('Rate Farida Seif'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

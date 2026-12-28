@@ -2,11 +2,10 @@
 import '../../../marketplace/data/repositories/mock_marketplace_data.dart';
 import 'user_hobbies_repository.dart';
 
-/// Keeps each fake user's hobbies in memory while the app is open.
-/// Farida already picked some, so the feed has something to show;
-/// the other test users start empty and see the "pick your hobbies" card.
+/// Keeps the picked hobbies in memory. [currentUser] says who is signed in;
+/// without it the user is Farida.
 class MockUserHobbiesRepository implements UserHobbiesRepository {
-  /// [currentUser] says who is signed in. Without it, that is Farida.
+  /// Creates the fake repository.
   MockUserHobbiesRepository({String Function()? currentUser})
       : _currentUser = currentUser ?? (() => mockFarida);
 
@@ -15,12 +14,24 @@ class MockUserHobbiesRepository implements UserHobbiesRepository {
   // Hobby ids by user id.
   final Map<String, List<String>> _hobbies = {
     mockFarida: [
-      'hobby-photography',
       'hobby-art',
-      'hobby-gaming',
-      'hobby-music',
+      'hobby-crochet',
+      'hobby-photography',
+      'hobby-plants',
     ],
+    mockSalma: ['hobby-art', 'hobby-crafts', 'hobby-crochet', 'hobby-lego'],
+    mockNour: ['hobby-baking', 'hobby-crochet', 'hobby-music', 'hobby-plants'],
+    mockOmar: ['hobby-gaming', 'hobby-photography', 'hobby-sports'],
+    mockMariam: ['hobby-baking', 'hobby-photography'],
+    mockYoussef: ['hobby-crafts', 'hobby-gaming'],
   };
+
+  // The signed-in user's id, or an error.
+  String get _me {
+    final me = _currentUser();
+    if (me.isEmpty) throw Exception('Please sign in first');
+    return me;
+  }
 
   @override
   Future<List<String>> getMyHobbyIds() async {
@@ -29,8 +40,28 @@ class MockUserHobbiesRepository implements UserHobbiesRepository {
 
   @override
   Future<void> saveMyHobbies(List<String> hobbyIds) async {
-    final me = _currentUser();
-    if (me.isEmpty) throw Exception('Please sign in first');
-    _hobbies[me] = [...hobbyIds];
+    _hobbies[_me] = [...hobbyIds];
+  }
+
+  @override
+  Future<void> addMyHobby(String hobbyId) async {
+    final mine = _hobbies.putIfAbsent(_me, () => []);
+    if (!mine.contains(hobbyId)) mine.add(hobbyId);
+  }
+
+  @override
+  Future<void> removeMyHobby(String hobbyId) async {
+    _hobbies[_me]?.remove(hobbyId);
+  }
+
+  @override
+  Future<Map<String, List<String>>> getMembersByHobby() async {
+    final members = <String, List<String>>{};
+    for (final userId in _hobbies.keys) {
+      for (final hobbyId in _hobbies[userId]!) {
+        members.putIfAbsent(hobbyId, () => []).add(userId);
+      }
+    }
+    return members;
   }
 }

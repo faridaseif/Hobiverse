@@ -12,7 +12,7 @@ class FeedItem {
     required this.id,
     required this.kind,
     required this.hobbyId,
-    required this.authorName,
+    required this.authorId,
     required this.title,
     required this.body,
     required this.createdAt,
@@ -23,12 +23,14 @@ class FeedItem {
     this.spotsLeft,
     this.likeCount = 0,
     this.commentCount = 0,
+    this.postType,
+    this.isMine = false,
   });
 
   final String id;
   final FeedItemKind kind;
   final String hobbyId;
-  final String authorName; // who posted it or hosts the event
+  final String authorId; // who posted it or hosts the event
   final String title;
   final String body;
   final DateTime createdAt;
@@ -39,16 +41,19 @@ class FeedItem {
   final int? spotsLeft; // null means no limit
   final int likeCount;
   final int commentCount;
+  final PostType? postType;
+  final bool isMine; // you liked the post, or you are going to the event
 
   /// Builds an entry from a map (for example a row M2's repository returns).
   factory FeedItem.fromMap(Map<String, dynamic> map) {
     final type = map['event_type'] as String?;
     final starts = map['starts_at'] as String?;
+    final kind = map['post_type'] as String?;
     return FeedItem(
       id: map['id'] as String,
       kind: FeedItemKind.values.byName(map['kind'] as String),
       hobbyId: map['hobby_id'] as String,
-      authorName: map['author_name'] as String,
+      authorId: map['author_id'] as String,
       title: map['title'] as String,
       body: map['body'] as String,
       createdAt: DateTime.parse(map['created_at'] as String),
@@ -59,6 +64,8 @@ class FeedItem {
       spotsLeft: map['spots_left'] as int?,
       likeCount: map['like_count'] as int? ?? 0,
       commentCount: map['comment_count'] as int? ?? 0,
+      postType: kind == null ? null : PostType.values.byName(kind),
+      isMine: map['is_mine'] as bool? ?? false,
     );
   }
 
@@ -68,7 +75,7 @@ class FeedItem {
       'id': id,
       'kind': kind.name,
       'hobby_id': hobbyId,
-      'author_name': authorName,
+      'author_id': authorId,
       'title': title,
       'body': body,
       'created_at': createdAt.toIso8601String(),
@@ -79,6 +86,8 @@ class FeedItem {
       'spots_left': spotsLeft,
       'like_count': likeCount,
       'comment_count': commentCount,
+      'post_type': postType?.name,
+      'is_mine': isMine,
     };
   }
 }

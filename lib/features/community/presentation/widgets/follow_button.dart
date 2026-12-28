@@ -27,10 +27,9 @@ class _FollowButtonState extends ConsumerState<FollowButton> {
   bool _busy = false;
 
   // Follows or unfollows, then says what happened.
-  Future<void> _toggle(bool wasFollowing) async {
+  Future<void> _toggle(bool wasFollowing, String name) async {
     final messenger = ScaffoldMessenger.of(context);
     final l10n = AppLocalizations.of(context)!;
-    final name = communityUserName(widget.userId);
     setState(() => _busy = true);
     try {
       await ref
@@ -60,8 +59,10 @@ class _FollowButtonState extends ConsumerState<FollowButton> {
 
     final stats = ref.watch(followStatsProvider(widget.userId)).value;
     final following = stats?.isFollowedByMe ?? false;
+    final name = ref.watch(memberNameProvider(widget.userId));
     // Disabled until the state is known, and while saving.
-    final onTap = stats == null || _busy ? null : () => _toggle(following);
+    final onTap =
+        stats == null || _busy ? null : () => _toggle(following, name);
     const spinner = SizedBox.square(
       dimension: AppSizes.spinner,
       child: CircularProgressIndicator(strokeWidth: AppSizes.spinnerStroke),

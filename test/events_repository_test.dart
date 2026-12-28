@@ -35,7 +35,7 @@ void main() {
 
   test('upcoming hides past events and is soonest first', () async {
     final list = await events.getUpcoming();
-    expect(list, hasLength(7));
+    expect(list, hasLength(9));
     expect(list.any((e) => e.id == 'event-8'), isFalse);
     for (var i = 1; i < list.length; i++) {
       expect(list[i - 1].startsAt.isAfter(list[i].startsAt), isFalse);
@@ -46,10 +46,11 @@ void main() {
     final crochet = await events.getUpcoming(hobbyIds: ['hobby-crochet']);
     expect(crochet.single.title, 'Amigurumi for beginners');
     final alexandria = await events.getUpcoming(governorateId: 3);
-    expect(alexandria.single.id, 'event-4');
+    expect(alexandria.first.id, 'event-4');
+    expect(alexandria.every((e) => e.governorateId == 3), isTrue);
     final meetups = await events.getUpcoming(type: EventType.meetup);
     expect(meetups.every((e) => e.type == EventType.meetup), isTrue);
-    expect(meetups, hasLength(4));
+    expect(meetups, hasLength(5));
   });
 
   test('rsvp, twice does nothing, then cancel', () async {

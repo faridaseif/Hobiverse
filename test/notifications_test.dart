@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hobiverse/core/constants/enums.dart';
 import 'package:hobiverse/features/chat/presentation/screens/chat_screen.dart';
+import 'package:hobiverse/features/community/presentation/screens/community_member_screen.dart';
+import 'package:hobiverse/features/community/presentation/screens/post_details_screen.dart';
 import 'package:hobiverse/features/marketplace/data/repositories/mock_marketplace_repository.dart';
 import 'package:hobiverse/features/marketplace/presentation/screens/my_offers_screen.dart';
 import 'package:hobiverse/features/notifications/data/models/app_notification.dart';
@@ -62,11 +64,16 @@ void main() {
     await tester.tap(find.byIcon(Icons.arrow_back));
     await tester.pumpAndSettle();
 
-    // Posts aren't built yet: a message says so.
     await tester.tap(find.text('Omar Khaled liked your post'));
     await tester.pumpAndSettle();
-    expect(find.text('This opens once that part of the app is ready.'),
-        findsOneWidget);
+    expect(find.byType(PostDetailsScreen), findsOneWidget);
+    expect(find.text('Acrylic or gouache for beginners?'), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.arrow_back));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Mariam Fathy started following you'));
+    await tester.pumpAndSettle();
+    expect(find.byType(CommunityMemberScreen), findsOneWidget);
   });
 
   testWidgets('swiping deletes a notification', (tester) async {

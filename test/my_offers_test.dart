@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hobiverse/core/constants/enums.dart';
+import 'package:hobiverse/features/chat/presentation/screens/chat_screen.dart';
 import 'package:hobiverse/features/marketplace/data/models/offer.dart';
 import 'package:hobiverse/features/marketplace/data/repositories/mock_marketplace_data.dart';
 import 'package:hobiverse/features/marketplace/data/repositories/mock_marketplace_repository.dart';
@@ -58,7 +59,7 @@ void main() {
     await pumpApp(tester, repository, const MyOffersScreen());
     await _tap(tester, find.widgetWithText(Tab, 'Sent'));
     expect(find.text('Yarn for your LEGO?'), findsOneWidget);
-    expect(find.text('Omar'), findsOneWidget);
+    expect(find.text('Omar Khaled'), findsOneWidget);
     expect(find.text('Pending'), findsOneWidget);
     expect(find.text('Cancel offer'), findsOneWidget);
     expect(tester.takeException(), isNull);
@@ -67,7 +68,7 @@ void main() {
   testWidgets('accepting asks first, then reserves both items', (tester) async {
     final repository = _repository(mockFarida);
     await pumpApp(tester, repository, const MyOffersScreen());
-    expect(find.text('Youssef'), findsOneWidget);
+    expect(find.text('Youssef Ali'), findsOneWidget);
     expect(find.text(_youssefGame), findsOneWidget);
     expect(find.text(_faridaGame), findsOneWidget);
 
@@ -88,7 +89,7 @@ void main() {
     expect(find.text('Decline'), findsNothing);
 
     await _tap(tester, find.text('Message'));
-    expect(find.text('Chat coming soon'), findsOneWidget);
+    expect(find.byType(ChatScreen), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -107,7 +108,7 @@ void main() {
   testWidgets('switching users updates both tabs at once', (tester) async {
     final repository = _repository(mockFarida);
     await pumpApp(tester, repository, const MyOffersScreen());
-    expect(find.text('Youssef'), findsOneWidget);
+    expect(find.text('Youssef Ali'), findsOneWidget);
 
     // What "Test as" does.
     _user = mockSalma;
@@ -116,7 +117,7 @@ void main() {
         .testAs(mockSalma);
     await tester.pumpAndSettle();
 
-    expect(find.text('Youssef'), findsNothing);
+    expect(find.text('Youssef Ali'), findsNothing);
     expect(find.text('No offers received yet.'), findsOneWidget);
     await _tap(tester, find.widgetWithText(Tab, 'Sent'));
     expect(find.text('Would you take my Technic car?'), findsOneWidget);

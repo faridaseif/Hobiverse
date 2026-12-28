@@ -1,4 +1,5 @@
 // Owner: M4. Small helpers shared by the login and sign-up screens.
+import '../../../../core/utils/error_text.dart';
 import '../../../../l10n/app_localizations.dart';
 
 /// Checks that the text looks like an email address.
@@ -13,9 +14,6 @@ String? validatePassword(AppLocalizations l10n, String? value) {
   return (value ?? '').length >= 6 ? null : l10n.passwordTooShort;
 }
 
-/// The repository's own message, or a general one.
-String authErrorText(AppLocalizations l10n, Object error) {
-  final text = error.toString();
-  if (!text.startsWith('Exception: ')) return l10n.somethingWentWrong;
-  return text.substring('Exception: '.length);
-}
+/// The error as a message in the user's language.
+String authErrorText(AppLocalizations l10n, Object error) =>
+    localizedError(l10n, error);
