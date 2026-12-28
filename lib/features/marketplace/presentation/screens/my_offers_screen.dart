@@ -13,13 +13,30 @@ import '../providers/offers_provider.dart';
 import '../widgets/offers/offer_card.dart';
 
 /// Your buy, swap and free offers, in Received and Sent tabs.
-class MyOffersScreen extends ConsumerWidget {
+class MyOffersScreen extends ConsumerStatefulWidget {
   /// Creates the screen.
   const MyOffersScreen({super.key});
 
+  /// Creates the state that loads the offers again.
+  @override
+  ConsumerState<MyOffersScreen> createState() => _MyOffersScreenState();
+}
+
+class _MyOffersScreenState extends ConsumerState<MyOffersScreen> {
+  // Nobody is told when a deal is completed, so opening the screen looks for
+  // changes. The offers that were loaded before stay visible meanwhile.
+  @override
+  void initState() {
+    super.initState();
+    if (!ref.read(offersProvider).hasValue) return; // it is loading now
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) ref.invalidate(offersProvider);
+    });
+  }
+
   /// Draws the title bar, the tabs and one list per tab.
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
     return DefaultTabController(
@@ -32,13 +49,13 @@ class MyOffersScreen extends ConsumerWidget {
             tabs: [Tab(text: l10n.received), Tab(text: l10n.sent)],
           ),
         ),
-        body: _buildBody(context, ref),
+        body: _buildBody(),
       ),
     );
   }
 
   // Loading, error or the two tabs.
-  Widget _buildBody(BuildContext context, WidgetRef ref) {
+  Widget _buildBody() {
     final l10n = AppLocalizations.of(context)!;
     final offers = ref.watch(offersProvider);
     final me = ref.watch(currentUserIdProvider);

@@ -18,6 +18,7 @@ import 'package:hobiverse/features/marketplace/data/repositories/mock_marketplac
 import 'package:hobiverse/features/marketplace/data/repositories/mock_marketplace_repository.dart';
 import 'package:hobiverse/features/marketplace/presentation/providers/marketplace_repository_provider.dart';
 import 'package:hobiverse/features/marketplace/presentation/providers/offers_provider.dart';
+import 'package:hobiverse/features/marketplace/presentation/screens/my_offers_screen.dart';
 import 'package:hobiverse/features/notifications/data/models/app_notification.dart';
 import 'package:hobiverse/features/notifications/data/repositories/mock_notifications_repository.dart';
 import 'package:hobiverse/features/notifications/presentation/providers/notifications_providers.dart';
@@ -113,6 +114,26 @@ void main() {
     await comments.updateComment(mine.id, 'Mine, edited');
     final after = await container.read(postDetailsProvider('post-6').future);
     expect(after!.commentCount, before!.commentCount + 2);
+  });
+
+  testWidgets('opening My offers looks for finished deals', (tester) async {
+    final market = _CountingMarket();
+    final container = ProviderContainer(overrides: [
+      marketplaceRepositoryProvider.overrideWithValue(market),
+    ]);
+    addTearDown(container.dispose);
+    container.listen(offersProvider, (_, __) {});
+    await container.read(offersProvider.future);
+    expect(market.loads, 1);
+    await tester.pumpWidget(UncontrolledProviderScope(
+      container: container,
+      child: const MaterialApp(
+        localizationsDelegates: appDelegates,
+        home: MyOffersScreen(),
+      ),
+    ));
+    await tester.pumpAndSettle();
+    expect(market.loads, 2);
   });
 
   testWidgets('a profile photo shows next to the name', (tester) async {

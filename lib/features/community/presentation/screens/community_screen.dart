@@ -26,6 +26,23 @@ class CommunityScreen extends ConsumerWidget {
 
   final String hobbyId;
 
+  // Opens the form, then the tab where the new post is.
+  Future<void> _createPost(BuildContext tabContext) async {
+    final tabs = DefaultTabController.of(tabContext);
+    final type = await Navigator.of(tabContext).push<PostType>(
+      MaterialPageRoute(
+        builder: (_) => CreatePostScreen(
+          hobbyId: hobbyId,
+          // From the Questions tab, start with a question.
+          initialType:
+              tabs.index == 1 ? PostType.question : PostType.discussion,
+        ),
+      ),
+    );
+    if (type == null || !tabContext.mounted) return;
+    tabs.animateTo(type == PostType.question ? 1 : 0);
+  }
+
   /// Draws the loading, error, not-found or tabbed page.
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -122,15 +139,7 @@ class CommunityScreen extends ConsumerWidget {
               shape: const StadiumBorder(),
               icon: const Icon(Icons.edit_outlined, size: AppSizes.smallIcon),
               label: Text(l10n.communityNewPost),
-              onPressed: () => Navigator.of(context).push(MaterialPageRoute(
-                builder: (_) => CreatePostScreen(
-                  hobbyId: hobbyId,
-                  // From the Questions tab, start with a question.
-                  initialType: DefaultTabController.of(tabContext).index == 1
-                      ? PostType.question
-                      : PostType.discussion,
-                ),
-              )),
+              onPressed: () => _createPost(tabContext),
             ),
           ),
         ),

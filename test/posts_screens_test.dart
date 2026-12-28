@@ -103,6 +103,24 @@ void main() {
     expect(find.text('Question'), findsOneWidget);
   });
 
+  testWidgets('a question written from Posts opens the Questions tab',
+      (tester) async {
+    await tester.pumpWidget(app(const CommunityScreen(hobbyId: 'hobby-art')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('New post'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Discussion'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Question').last);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextFormField).at(0), 'Which brush?');
+    await tester.enterText(find.byType(TextFormField).at(1), 'For ink');
+    await tester.ensureVisible(find.text('Post'));
+    await tester.tap(find.text('Post'));
+    await tester.pumpAndSettle();
+    expect(find.text('Which brush?'), findsOneWidget);
+  });
+
   testWidgets('like and unlike from the list', (tester) async {
     await tester
         .pumpWidget(app(const CommunityScreen(hobbyId: 'hobby-gaming')));

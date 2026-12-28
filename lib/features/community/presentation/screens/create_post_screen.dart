@@ -157,7 +157,7 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
           _isEditing ? l10n.communityPostUpdated : l10n.communityPosted,
         ),
       ));
-      navigator.pop();
+      navigator.pop(_type); // the community shows the tab it is in
     } catch (error) {
       messenger.showSnackBar(
         SnackBar(content: Text(communityErrorMessage(l10n, error))),
