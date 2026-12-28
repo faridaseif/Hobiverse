@@ -2,6 +2,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/utils/responsive.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/category_tile.dart';
 import '../../../../core/widgets/section_header.dart';
@@ -83,21 +84,24 @@ class CategorySection extends ConsumerWidget {
     );
   }
 
-  // A 4-column grid that is as tall as its tiles (for the sheet).
+  // A grid that is as tall as its tiles (for the sheet).
   Widget _grid(List<Widget> tiles) {
-    return GridView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      padding: EdgeInsets.zero,
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 4,
-        childAspectRatio: AppSizes.categoryTileRatio,
-        mainAxisSpacing: AppSpacing.sm,
-        crossAxisSpacing: AppSpacing.sm,
-      ),
-      itemCount: tiles.length,
-      itemBuilder: (context, index) => tiles[index],
-    );
+    return LayoutBuilder(
+        builder: (context, box) => GridView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              padding: EdgeInsets.zero,
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: columnsFor(
+                    box.maxWidth, AppSizes.categoryTileWidth,
+                    least: 4),
+                childAspectRatio: AppSizes.categoryTileRatio,
+                mainAxisSpacing: AppSpacing.sm,
+                crossAxisSpacing: AppSpacing.sm,
+              ),
+              itemCount: tiles.length,
+              itemBuilder: (context, index) => tiles[index],
+            ));
   }
 
   /// Draws the title and the scrolling row.

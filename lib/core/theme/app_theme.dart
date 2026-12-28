@@ -149,6 +149,21 @@ abstract class AppTheme {
         ),
       ),
 
+      // The same tabs, down the side of a wide window.
+      navigationRailTheme: NavigationRailThemeData(
+        backgroundColor: cardColor,
+        elevation: 0,
+        indicatorColor: AppColors.terracottaDark,
+        selectedIconTheme: const IconThemeData(color: AppColors.white),
+        unselectedIconTheme: IconThemeData(color: colors.onSurface),
+        selectedLabelTextStyle: text.labelSmall!.copyWith(
+          color: colors.primary,
+        ),
+        unselectedLabelTextStyle: text.labelSmall!.copyWith(
+          color: colors.onSurface,
+        ),
+      ),
+
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
         backgroundColor: AppColors.terracottaDark,
         foregroundColor: AppColors.white,

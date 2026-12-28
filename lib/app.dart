@@ -8,7 +8,6 @@ import 'core/config/locale_provider.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_mode_provider.dart';
-import 'core/widgets/phone_frame.dart';
 import 'core/widgets/session_scope.dart';
 import 'features/auth/presentation/providers/auth_provider.dart';
 
@@ -40,7 +39,6 @@ class HobiverseApp extends ConsumerWidget {
           .copyWith(dragDevices: PointerDeviceKind.values.toSet()),
       supportedLocales: const [Locale('en'), Locale('ar')],
       localizationsDelegates: appDelegates,
-      builder: (context, child) => PhoneFrame(child: child!),
     );
   }
 }

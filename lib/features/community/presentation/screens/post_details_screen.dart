@@ -2,6 +2,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/widgets/page_width.dart';
 import '../../../../core/constants/enums.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/empty_state.dart';
@@ -180,7 +181,8 @@ class _PostDetailsScreenState extends ConsumerState<PostDetailsScreen> {
           ),
         ],
       ),
-      body: Column(
+      body: PageWidth(
+          child: Column(
         children: [
           Expanded(
             child: RefreshIndicator(
@@ -223,7 +225,7 @@ class _PostDetailsScreenState extends ConsumerState<PostDetailsScreen> {
             onSend: _send,
           ),
         ],
-      ),
+      )),
     );
   }
 

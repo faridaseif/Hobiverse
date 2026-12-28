@@ -2,6 +2,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/widgets/page_width.dart';
 import '../../../../core/constants/enums.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/empty_state.dart';
@@ -81,7 +82,8 @@ class CommunityMemberScreen extends ConsumerWidget {
             ),
         ],
       ),
-      body: RefreshIndicator(
+      body: PageWidth(
+          child: RefreshIndicator(
         onRefresh: () async {
           ref.invalidate(followStatsProvider(userId));
           ref.invalidate(memberPostsProvider(userId));
@@ -100,7 +102,7 @@ class CommunityMemberScreen extends ConsumerWidget {
             ..._buildPosts(context, ref, name),
           ],
         ),
-      ),
+      )),
     );
   }
 

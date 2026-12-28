@@ -18,9 +18,10 @@ abstract class AppRadius {
 
 /// Fixed sizes for icons and controls.
 abstract class AppSizes {
-  // A browser window wider than this shows the app in a phone-sized frame.
-  static const phoneFrameBreakpoint = 600.0;
-  static const phoneFrameWidth = 430.0;
+  // Tablets, browsers and phones held sideways.
+  static const wideWindow = 600.0; // from here the tabs move to the side
+  static const twoPanels = 720.0; // from here a page is split in two
+  static const widePageWidth = 1040.0; // widest a page with a grid gets
 
   static const buttonHeight = 48.0;
   static const spinner = 20.0;
@@ -28,7 +29,8 @@ abstract class AppSizes {
   static const gridCardWidth = 220.0; // widest a grid card can be
   static const gridCardRatio = 0.75; // card width divided by height
   static const menuHeight = 320.0; // long dropdown lists scroll
-  static const pageWidth = 600.0; // widest the browse page gets
+  static const pageWidth = 600.0; // widest a form or a reading page gets
+  static const gridTileWidth = 200.0; // about this wide, 2 or more in a row
   static const listingCardHeight = 264.0;
   static const tallCardHeight = 288.0; // the staggered marketplace grid
   static const shortCardHeight = 228.0;

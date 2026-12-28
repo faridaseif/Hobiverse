@@ -2,6 +2,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/widgets/page_width.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/empty_state.dart';
@@ -9,6 +10,7 @@ import '../../../../core/widgets/error_state.dart';
 import '../../../../core/widgets/loading_state.dart';
 import '../../../../core/widgets/theme_toggle_button.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../data/models/event.dart';
 import '../providers/events_provider.dart';
 import '../widgets/event_card.dart';
 import '../widgets/events_filter_bar.dart';
@@ -60,20 +62,45 @@ class EventsScreen extends ConsumerWidget {
         ),
       ];
     }
+    // Two tickets beside each other in a wide window.
+    if (MediaQuery.sizeOf(context).width >= AppSizes.twoPanels) {
+      return [
+        _buildCard(context, items.first, big: true),
+        for (var i = 1; i < items.length; i += 2)
+          Row(
+            key: ValueKey(items[i].id),
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: _buildCard(context, items[i])),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: i + 1 < items.length
+                    ? _buildCard(context, items[i + 1])
+                    : const SizedBox(),
+              ),
+            ],
+          ),
+      ];
+    }
     return [
       for (final event in items)
-        Padding(
-          key: ValueKey(event.id),
-          padding: const EdgeInsets.only(bottom: AppSpacing.md),
-          child: EventCard(
-            big: event == items.first, // the next one gets the photo
-            event: event,
-            onTap: () => Navigator.of(context).push(MaterialPageRoute(
-              builder: (_) => EventDetailsScreen(eventId: event.id),
-            )),
-          ),
-        ),
+        _buildCard(context, event, big: event == items.first),
     ];
+  }
+
+  // One event. The next one is [big]: it gets the photo.
+  Widget _buildCard(BuildContext context, Event event, {bool big = false}) {
+    return Padding(
+      key: ValueKey(event.id),
+      padding: const EdgeInsets.only(bottom: AppSpacing.md),
+      child: EventCard(
+        big: big,
+        event: event,
+        onTap: () => Navigator.of(context).push(MaterialPageRoute(
+          builder: (_) => EventDetailsScreen(eventId: event.id),
+        )),
+      ),
+    );
   }
 
   /// Draws the filters, the list and the "Create event" button.
@@ -89,23 +116,25 @@ class EventsScreen extends ConsumerWidget {
           SizedBox(width: AppSpacing.sm),
         ],
       ),
-      body: RefreshIndicator(
-        onRefresh: () => _refresh(ref),
-        child: ListView(
-          // Room under the last card for the "Create event" button.
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.md,
-            AppSpacing.md,
-            AppSpacing.md,
-            AppSizes.fabClearance,
-          ),
-          children: [
-            const EventsFilterBar(),
-            const SizedBox(height: AppSpacing.md),
-            ..._buildList(context, ref),
-          ],
-        ),
-      ),
+      body: PageWidth(
+          wide: true,
+          child: RefreshIndicator(
+            onRefresh: () => _refresh(ref),
+            child: ListView(
+              // Room under the last card for the "Create event" button.
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.md,
+                AppSpacing.md,
+                AppSpacing.md,
+                AppSizes.fabClearance,
+              ),
+              children: [
+                const EventsFilterBar(),
+                const SizedBox(height: AppSpacing.md),
+                ..._buildList(context, ref),
+              ],
+            ),
+          )),
       floatingActionButton: SizedBox(
         height: AppSizes.smallFabHeight,
         child: FloatingActionButton.extended(

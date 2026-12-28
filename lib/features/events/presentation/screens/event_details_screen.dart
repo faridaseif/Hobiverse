@@ -2,6 +2,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/widgets/page_width.dart';
 import '../../../../core/constants/enums.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/app_button.dart';
@@ -158,7 +159,8 @@ class _EventDetailsScreenState extends ConsumerState<EventDetailsScreen> {
           ),
         ],
       ),
-      body: RefreshIndicator(
+      body: PageWidth(
+          child: RefreshIndicator(
         onRefresh: () async {
           ref.invalidate(eventAttendeesProvider(widget.eventId));
           ref.invalidate(eventDetailsProvider(widget.eventId));
@@ -179,11 +181,20 @@ class _EventDetailsScreenState extends ConsumerState<EventDetailsScreen> {
             ..._buildAttendees(l10n),
           ],
         ),
-      ),
+      )),
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(AppSpacing.md),
-          child: _buildRsvpButton(l10n, event),
+          child: Center(
+            heightFactor: 1,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: AppSizes.pageWidth),
+              child: SizedBox(
+                width: double.infinity,
+                child: _buildRsvpButton(l10n, event),
+              ),
+            ),
+          ),
         ),
       ),
     );

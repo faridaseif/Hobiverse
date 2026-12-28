@@ -2,10 +2,12 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/utils/responsive.dart';
 import '../../data/models/listing.dart';
 import 'marketplace_card.dart';
 
-/// The "Fresh listings" cards: two columns, or a list of wide cards.
+/// The "Fresh listings" cards: two columns or more, or a
+/// list of wide cards.
 class ListingGrid extends StatelessWidget {
   /// Creates the grid. It does not scroll by itself.
   const ListingGrid({super.key, required this.items, required this.asList});
@@ -13,9 +15,19 @@ class ListingGrid extends StatelessWidget {
   final List<Listing> items;
   final bool asList;
 
-  /// Builds the list or the grid.
+  /// Builds the list or the grid, with as many columns as fit.
   @override
   Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, box) => _buildCards(
+        context,
+        columnsFor(box.maxWidth, AppSizes.gridTileWidth, least: 2),
+      ),
+    );
+  }
+
+  // The list, or [columns] columns beside each other.
+  Widget _buildCards(BuildContext context, int columns) {
     if (asList) {
       return ListView.builder(
         shrinkWrap: true,
@@ -38,24 +50,25 @@ class ListingGrid extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Expanded(child: _buildColumn(context, 0)),
-        const SizedBox(width: AppSpacing.md),
-        Expanded(child: _buildColumn(context, 1)),
+        for (var column = 0; column < columns; column++) ...[
+          if (column > 0) const SizedBox(width: AppSpacing.md),
+          Expanded(child: _buildColumn(context, column, columns)),
+        ],
       ],
     );
   }
 
-  // Every second item, tall and short in turn, so the columns are staggered.
-  Widget _buildColumn(BuildContext context, int first) {
+  // Every [columns]th item, tall and short in turn, so they are staggered.
+  Widget _buildColumn(BuildContext context, int first, int columns) {
     final scaler = MediaQuery.textScalerOf(context);
     return Column(
       children: [
-        for (var i = first; i < items.length; i += 2)
+        for (var i = first; i < items.length; i += columns)
           Padding(
             padding: const EdgeInsets.only(bottom: AppSpacing.md),
             child: SizedBox(
               height: scaler.scale(
-                (i ~/ 2 + first).isEven
+                (i ~/ columns + first).isEven
                     ? AppSizes.tallCardHeight
                     : AppSizes.shortCardHeight,
               ),

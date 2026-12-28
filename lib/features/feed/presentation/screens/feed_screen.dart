@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/router/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/widgets/page_width.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../community/presentation/screens/community_screen.dart';
 import '../../../discovery/data/models/hobby.dart';
@@ -80,6 +81,89 @@ class FeedScreen extends ConsumerWidget {
     );
     const gap = SizedBox(height: AppSpacing.lg);
 
+    final clubs = CommunityRow(
+      title: l10n.feedCommunities,
+      hobbies: communities,
+      onEdit: () => _editHobbies(context),
+      onOpen: (hobby) => openAboveTabs(
+        context,
+        CommunityScreen(hobbyId: hobby.id),
+      ),
+    );
+    final forYou = ListingRow(
+      title: l10n.feedForYou,
+      listings: ref.watch(forYouListingsProvider),
+      emptyMessage: l10n.feedNoListings,
+      heroGroup: 'feed-for-you',
+      trailing: TextButton(
+        onPressed: () => context.go(Routes.marketplace),
+        child: Text(l10n.seeAll),
+      ),
+    );
+    final nearby = ListingRow(
+      title: l10n.nearbyIn(_placeName(context, ref)),
+      listings: ref.watch(nearbyFeedListingsProvider),
+      emptyMessage: l10n.nothingNearby,
+      heroGroup: 'feed-nearby',
+    );
+    final pickHobbies = [
+      PickHobbiesCard(onPick: () => _editHobbies(context)),
+      gap,
+      discover,
+      gap,
+    ];
+
+    // Phone: everything in one column.
+    final phone = [
+      if (hasNoHobbies) ...pickHobbies,
+      if (communities.isNotEmpty) ...[clubs, gap],
+      const EventsSection(),
+      gap,
+      const PostsSection.first(2),
+      gap,
+      forYou,
+      gap,
+      const PostsSection.rest(2),
+      gap,
+      if (!hasNoHobbies) ...[discover, gap],
+      nearby,
+    ];
+
+    // Wide window: posts and events first, items and clubs beside them.
+    final tablet = Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Expanded(
+          flex: 3,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              EventsSection(),
+              gap,
+              PostsSection.first(2),
+              SizedBox(height: AppSpacing.md),
+              PostsSection.rest(2),
+            ],
+          ),
+        ),
+        const SizedBox(width: AppSpacing.lg),
+        Expanded(
+          flex: 2,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (hasNoHobbies) ...pickHobbies,
+              if (communities.isNotEmpty) ...[clubs, gap],
+              forYou,
+              gap,
+              nearby,
+              if (!hasNoHobbies) ...[gap, discover],
+            ],
+          ),
+        ),
+      ],
+    );
+
     return Scaffold(
       body: SafeArea(
         child: RefreshIndicator(
@@ -87,59 +171,18 @@ class FeedScreen extends ConsumerWidget {
           child: SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
             padding: const EdgeInsets.all(AppSpacing.md),
-            // Keeps the page phone-shaped on tablets and in the browser.
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(
-                  maxWidth: AppSizes.pageWidth,
-                ),
-                child: Column(
+            child: PageWidth(
+              wide: true,
+              child: LayoutBuilder(
+                builder: (context, box) => Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     const FeedTopBar(),
                     gap,
-                    if (hasNoHobbies) ...[
-                      PickHobbiesCard(onPick: () => _editHobbies(context)),
-                      gap,
-                      discover,
-                      gap,
-                    ],
-                    if (communities.isNotEmpty) ...[
-                      CommunityRow(
-                        title: l10n.feedCommunities,
-                        hobbies: communities,
-                        onEdit: () => _editHobbies(context),
-                        onOpen: (hobby) => openAboveTabs(
-                          context,
-                          CommunityScreen(hobbyId: hobby.id),
-                        ),
-                      ),
-                      gap,
-                    ],
-                    const EventsSection(),
-                    gap,
-                    const PostsSection.first(2),
-                    gap,
-                    ListingRow(
-                      title: l10n.feedForYou,
-                      listings: ref.watch(forYouListingsProvider),
-                      emptyMessage: l10n.feedNoListings,
-                      heroGroup: 'feed-for-you',
-                      trailing: TextButton(
-                        onPressed: () => context.go(Routes.marketplace),
-                        child: Text(l10n.seeAll),
-                      ),
-                    ),
-                    gap,
-                    const PostsSection.rest(2),
-                    gap,
-                    if (!hasNoHobbies) ...[discover, gap],
-                    ListingRow(
-                      title: l10n.nearbyIn(_placeName(context, ref)),
-                      listings: ref.watch(nearbyFeedListingsProvider),
-                      emptyMessage: l10n.nothingNearby,
-                      heroGroup: 'feed-nearby',
-                    ),
+                    if (box.maxWidth >= AppSizes.twoPanels)
+                      tablet
+                    else
+                      ...phone,
                   ],
                 ),
               ),

@@ -29,7 +29,7 @@ import 'package:hobiverse/features/profile/presentation/screens/profile_screen.d
 import 'package:hobiverse/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Every main screen fits a narrow phone in both languages, both themes and
+/// Every main screen fits phones and tablets in both languages, both themes and
 /// with large text. An overflow anywhere makes these tests fail.
 void main() {
   final screens = <String, Widget>{
@@ -69,35 +69,45 @@ void main() {
     'starter kit': const StarterKitScreen(),
   };
 
-  for (final name in screens.keys) {
-    testWidgets('$name fits a small phone', (tester) async {
-      tester.view.physicalSize = const Size(320, 2400);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.reset);
-      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+  // A phone held upright and sideways, and a tablet both ways.
+  const windows = {
+    'a small phone': Size(320, 2400),
+    'a phone held sideways': Size(740, 340),
+    'a tablet': Size(800, 1280),
+    'a tablet held sideways': Size(1280, 800),
+  };
 
-      for (final language in ['en', 'ar']) {
-        for (final scale in [1.0, 1.5]) {
-          tester.platformDispatcher.textScaleFactorTestValue = scale;
-          await tester.pumpWidget(ProviderScope(
-            key: UniqueKey(),
-            child: MaterialApp(
-              // Light with normal text, dark with large text.
-              theme: scale == 1 ? AppTheme.light : AppTheme.dark,
-              locale: Locale(language),
-              localizationsDelegates: appDelegates,
-              supportedLocales: AppLocalizations.supportedLocales,
-              home: screens[name],
-            ),
-          ));
-          await tester.pumpAndSettle();
-          expect(
-            tester.takeException(),
-            isNull,
-            reason: '$name overflows in $language at $scale',
-          );
+  for (final name in screens.keys) {
+    for (final window in windows.keys) {
+      testWidgets('$name fits $window', (tester) async {
+        tester.view.physicalSize = windows[window]!;
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+
+        for (final language in ['en', 'ar']) {
+          for (final scale in [1.0, 1.5]) {
+            tester.platformDispatcher.textScaleFactorTestValue = scale;
+            await tester.pumpWidget(ProviderScope(
+              key: UniqueKey(),
+              child: MaterialApp(
+                // Light with normal text, dark with large text.
+                theme: scale == 1 ? AppTheme.light : AppTheme.dark,
+                locale: Locale(language),
+                localizationsDelegates: appDelegates,
+                supportedLocales: AppLocalizations.supportedLocales,
+                home: screens[name],
+              ),
+            ));
+            await tester.pumpAndSettle();
+            expect(
+              tester.takeException(),
+              isNull,
+              reason: '$name overflows on $window in $language at $scale',
+            );
+          }
         }
-      }
-    });
+      });
+    }
   }
 }

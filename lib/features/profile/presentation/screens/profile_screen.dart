@@ -94,9 +94,25 @@ class ProfileScreen extends ConsumerWidget {
         child: ListView(
           padding: const EdgeInsets.all(AppSpacing.md),
           children: [
-            ProfileHeader(profile: loaded),
-            const SizedBox(height: AppSpacing.md),
-            ProfileMenu(onLogOut: () => _logOut(context, ref)),
+            LayoutBuilder(
+              builder: (context, box) {
+                final header = ProfileHeader(profile: loaded);
+                final menu = ProfileMenu(onLogOut: () => _logOut(context, ref));
+                const gap = SizedBox.square(dimension: AppSpacing.md);
+                // The menu moves beside the header in a wide window.
+                if (box.maxWidth < AppSizes.twoPanels) {
+                  return Column(children: [header, gap, menu]);
+                }
+                return Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(child: header),
+                    gap,
+                    Expanded(child: menu),
+                  ],
+                );
+              },
+            ),
           ],
         ),
       );
@@ -106,7 +122,7 @@ class ProfileScreen extends ConsumerWidget {
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: AppSizes.pageWidth),
+            constraints: const BoxConstraints(maxWidth: AppSizes.widePageWidth),
             child: Column(
               children: [
                 Padding(

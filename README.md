@@ -15,7 +15,7 @@ the core setup and empty feature modules, ready for the 4 members to work in par
 ## Everyday commands
 | Command | What it does |
 |---|---|
-| `dart tool/dev.dart chrome` | Runs the app in Chrome, phone-sized. `r` reloads, `R` restarts, `q` quits |
+| `dart tool/dev.dart chrome` | Runs the app in Chrome. Narrow the window for the phone layout, widen it for the tablet one. `r` reloads, `R` restarts, `q` quits |
 | `dart tool/dev.dart serve` | For any browser, at http://localhost:5050. Wait for "is being served"; restart it to see changes |
 | `dart tool/dev.dart l10n` | Regenerates the texts after you edit an `.arb` file |
 | `dart tool/dev.dart check` | Format, analyze and test: run it before you share |

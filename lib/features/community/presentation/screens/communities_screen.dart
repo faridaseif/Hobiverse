@@ -2,6 +2,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/utils/responsive.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/error_state.dart';
@@ -135,30 +136,32 @@ class _CommunitiesScreenState extends ConsumerState<CommunitiesScreen> {
       );
     }
 
-    return GridView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      padding: EdgeInsets.zero,
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        // Taller when the reader uses large text.
-        mainAxisExtent:
-            MediaQuery.textScalerOf(context).scale(AppSizes.listingCardHeight),
-        mainAxisSpacing: AppSpacing.md,
-        crossAxisSpacing: AppSpacing.md,
-      ),
-      itemCount: items.length,
-      itemBuilder: (context, index) {
-        final community = items[index];
-        return CommunityCard(
-          key: ValueKey(community.hobbyId),
-          community: community,
-          isBusy: _busy.contains(community.hobbyId),
-          onTap: () => _open(community),
-          onJoinTap: () => _toggleJoin(community),
-        );
-      },
-    );
+    return LayoutBuilder(
+        builder: (context, box) => GridView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              padding: EdgeInsets.zero,
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount:
+                    columnsFor(box.maxWidth, AppSizes.gridTileWidth, least: 2),
+                // Taller when the reader uses large text.
+                mainAxisExtent: MediaQuery.textScalerOf(context)
+                    .scale(AppSizes.listingCardHeight),
+                mainAxisSpacing: AppSpacing.md,
+                crossAxisSpacing: AppSpacing.md,
+              ),
+              itemCount: items.length,
+              itemBuilder: (context, index) {
+                final community = items[index];
+                return CommunityCard(
+                  key: ValueKey(community.hobbyId),
+                  community: community,
+                  isBusy: _busy.contains(community.hobbyId),
+                  onTap: () => _open(community),
+                  onJoinTap: () => _toggleJoin(community),
+                );
+              },
+            ));
   }
 
   /// Draws the page. Everything scrolls together.
@@ -174,10 +177,11 @@ class _CommunitiesScreenState extends ConsumerState<CommunitiesScreen> {
           child: SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
             padding: const EdgeInsets.all(AppSpacing.md),
-            // Keeps the page phone-shaped on tablets and in the browser.
+            // Keeps the page from stretching across a wide window.
             child: Center(
               child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: AppSizes.pageWidth),
+                constraints:
+                    const BoxConstraints(maxWidth: AppSizes.widePageWidth),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [

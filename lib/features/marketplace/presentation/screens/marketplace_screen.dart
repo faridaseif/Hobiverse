@@ -126,11 +126,11 @@ class _MarketplaceScreenState extends ConsumerState<MarketplaceScreen> {
               AppSpacing.md,
               AppSizes.fabClearance,
             ),
-            // Keeps the page phone-shaped on tablets and in the browser.
+            // Keeps the page from stretching across a wide window.
             child: Center(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(
-                  maxWidth: AppSizes.pageWidth,
+                  maxWidth: AppSizes.widePageWidth,
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,

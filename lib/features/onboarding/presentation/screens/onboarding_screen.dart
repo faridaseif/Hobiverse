@@ -2,6 +2,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/utils/responsive.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/empty_state.dart';
@@ -83,25 +84,28 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     if (items == null) return const LoadingState();
     if (items.isEmpty) return EmptyState(message: l10n.noHobbies);
 
-    return GridView.builder(
-      padding: const EdgeInsets.all(AppSpacing.md),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 3,
-        childAspectRatio: AppSizes.categoryTileRatio,
-        mainAxisSpacing: AppSpacing.sm,
-        crossAxisSpacing: AppSpacing.sm,
-      ),
-      itemCount: items.length,
-      itemBuilder: (context, index) {
-        final Hobby hobby = items[index];
-        return HobbyPickTile(
-          key: ValueKey(hobby.id),
-          hobby: hobby,
-          selected: _picked.contains(hobby.id),
-          onTap: () => _toggle(hobby.id),
-        );
-      },
-    );
+    return LayoutBuilder(
+        builder: (context, box) => GridView.builder(
+              padding: const EdgeInsets.all(AppSpacing.md),
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: columnsFor(
+                    box.maxWidth, AppSizes.categoryTileWidth,
+                    least: 3),
+                childAspectRatio: AppSizes.categoryTileRatio,
+                mainAxisSpacing: AppSpacing.sm,
+                crossAxisSpacing: AppSpacing.sm,
+              ),
+              itemCount: items.length,
+              itemBuilder: (context, index) {
+                final Hobby hobby = items[index];
+                return HobbyPickTile(
+                  key: ValueKey(hobby.id),
+                  hobby: hobby,
+                  selected: _picked.contains(hobby.id),
+                  onTap: () => _toggle(hobby.id),
+                );
+              },
+            ));
   }
 
   @override

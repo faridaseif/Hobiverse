@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart' as intl;
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/widgets/page_width.dart';
 import '../../../../core/constants/enums.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/app_button.dart';
@@ -408,7 +409,8 @@ class _CreateEventScreenState extends ConsumerState<CreateEventScreen> {
               DraftButton(onPressed: _saving ? null : _saveDraft),
           ]),
       body: SafeArea(
-        child: Form(
+        child: PageWidth(
+            child: Form(
           key: _formKey,
           child: ListView(
             padding: const EdgeInsets.all(AppSpacing.md),
@@ -566,7 +568,7 @@ class _CreateEventScreenState extends ConsumerState<CreateEventScreen> {
               ),
             ],
           ),
-        ),
+        )),
       ),
     );
   }

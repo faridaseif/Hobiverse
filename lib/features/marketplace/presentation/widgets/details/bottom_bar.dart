@@ -29,7 +29,13 @@ class BottomBar extends StatelessWidget {
         top: false,
         child: Padding(
           padding: const EdgeInsets.all(AppSpacing.md),
-          child: Row(children: children),
+          child: Center(
+            heightFactor: 1,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: AppSizes.pageWidth),
+              child: Row(children: children),
+            ),
+          ),
         ),
       ),
     );

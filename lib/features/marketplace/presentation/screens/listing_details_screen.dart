@@ -65,20 +65,24 @@ class ListingDetailsScreen extends ConsumerWidget {
       bar = isOwner ? OwnerBar(listing: item) : BuyerBar(listing: item);
     }
 
+    final wide = MediaQuery.sizeOf(context).width >= AppSizes.twoPanels;
     return Scaffold(
       body: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: AppSizes.pageWidth),
-          child: _buildPage(context, ref, item, isOwner),
+          constraints: BoxConstraints(
+            maxWidth: wide ? AppSizes.widePageWidth : AppSizes.pageWidth,
+          ),
+          child: _buildPage(context, ref, item, isOwner, wide),
         ),
       ),
       bottomNavigationBar: bar,
     );
   }
 
-  // The photos, with the cream sheet sliding over their bottom edge.
-  Widget _buildPage(
-      BuildContext context, WidgetRef ref, Listing item, bool isOwner) {
+  // The photos, with the cream sheet sliding over their bottom edge, or
+  // beside them when [wide].
+  Widget _buildPage(BuildContext context, WidgetRef ref, Listing item,
+      bool isOwner, bool wide) {
     final photoHeight =
         MediaQuery.sizeOf(context).height * DetailsSizes.photoFraction;
     final repository = ref.read(marketplaceRepositoryProvider);
@@ -97,65 +101,77 @@ class ListingDetailsScreen extends ConsumerWidget {
       }
     }
 
+    final photos = Stack(
+      fit: StackFit.expand,
+      children: [
+        PhotoGallery(
+          heroTag: heroTag,
+          hobbySlug: hobbySlug,
+          paths: [
+            for (final image in item.images) repository.getImageUrl(image.path),
+          ],
+        ),
+        if (item.status != ListingStatus.active)
+          Center(
+            child: Stamp(
+              label: item.status == ListingStatus.reserved
+                  ? AppLocalizations.of(context)!.statusReserved
+                  : AppLocalizations.of(context)!.dealDone,
+              color: AppColors.terracottaDark,
+            ),
+          ),
+        Positioned(
+          top: 0,
+          left: 0,
+          right: 0,
+          child: PhotoButtons(listing: item),
+        ),
+      ],
+    );
+    final sections = [
+      DetailsHeader(
+        listing: item,
+        placeName: placeName,
+        isOwner: isOwner,
+      ),
+      SellerCard(sellerId: item.sellerId, showFollow: !isOwner),
+      if (item.type == ListingType.swap && (item.swapFor ?? '').isNotEmpty)
+        SwapWantedBox(swapFor: item.swapFor!),
+      ItemDetailsCard(
+        listing: item,
+        hobbyName: hobbyName,
+        hobbySlug: hobbySlug,
+        placeName: placeName,
+      ),
+      SimilarListings(listing: item),
+    ];
+
+    // Beside each other on a tablet or a phone held sideways.
+    if (wide) {
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(child: photos),
+          Expanded(
+            child: SafeArea(
+              child: SingleChildScrollView(
+                child: _buildSheet(context, children: sections),
+              ),
+            ),
+          ),
+        ],
+      );
+    }
+
     return SingleChildScrollView(
       child: Stack(
         children: [
-          SizedBox(
-            height: photoHeight,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                PhotoGallery(
-                  heroTag: heroTag,
-                  hobbySlug: hobbySlug,
-                  paths: [
-                    for (final image in item.images)
-                      repository.getImageUrl(image.path),
-                  ],
-                ),
-                if (item.status != ListingStatus.active)
-                  Center(
-                    child: Stamp(
-                      label: item.status == ListingStatus.reserved
-                          ? AppLocalizations.of(context)!.statusReserved
-                          : AppLocalizations.of(context)!.dealDone,
-                      color: AppColors.terracottaDark,
-                    ),
-                  ),
-                Positioned(
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  child: PhotoButtons(listing: item),
-                ),
-              ],
-            ),
-          ),
+          SizedBox(height: photoHeight, child: photos),
           Padding(
             padding: EdgeInsets.only(
               top: photoHeight - DetailsSizes.sheetRadius,
             ),
-            child: _buildSheet(
-              context,
-              children: [
-                DetailsHeader(
-                  listing: item,
-                  placeName: placeName,
-                  isOwner: isOwner,
-                ),
-                SellerCard(sellerId: item.sellerId, showFollow: !isOwner),
-                if (item.type == ListingType.swap &&
-                    (item.swapFor ?? '').isNotEmpty)
-                  SwapWantedBox(swapFor: item.swapFor!),
-                ItemDetailsCard(
-                  listing: item,
-                  hobbyName: hobbyName,
-                  hobbySlug: hobbySlug,
-                  placeName: placeName,
-                ),
-                SimilarListings(listing: item),
-              ],
-            ),
+            child: _buildSheet(context, children: sections),
           ),
         ],
       ),
