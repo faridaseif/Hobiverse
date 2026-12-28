@@ -71,11 +71,13 @@ class CommunityCard extends StatelessWidget {
                       padding: const EdgeInsetsDirectional.only(
                         end: AppSizes.patchSmall,
                       ),
-                      child: Text(
-                        community.name(language),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: text.titleLarge!.copyWith(color: look.ink),
+                      // Long names shrink instead of being cut.
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          community.name(language),
+                          style: text.titleLarge!.copyWith(color: look.ink),
+                        ),
                       ),
                     ),
                     Text(

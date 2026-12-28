@@ -99,6 +99,11 @@ void main() {
     await tester.tap(find.text('Profile').last);
     await tester.pumpAndSettle();
     final logOut = find.widgetWithText(ListTile, 'Log out');
+    await tester.scrollUntilVisible(
+      logOut,
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
     await tester.ensureVisible(logOut);
     await tester.pumpAndSettle();
     await tester.tap(logOut);

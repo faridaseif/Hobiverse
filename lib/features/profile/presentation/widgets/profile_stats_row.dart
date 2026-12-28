@@ -8,7 +8,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../data/models/profile.dart';
 import '../providers/profile_providers.dart';
 
-/// Three small cards: listings, rating and the year the user joined.
+/// Three numbers: listings, rating and the year the user joined.
 /// Shows "–" while the numbers load or if they fail.
 class ProfileStatsRow extends ConsumerWidget {
   /// Creates the row for [profile].
@@ -16,34 +16,32 @@ class ProfileStatsRow extends ConsumerWidget {
 
   final Profile profile;
 
-  // One card: a big value over a small label.
+  // One of them: a big value over a small label.
   Widget _stat(BuildContext context, String value, String label) {
     final text = Theme.of(context).textTheme;
     return Expanded(
-      child: Card(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            vertical: AppSpacing.md,
-            horizontal: AppSpacing.xs,
-          ),
-          child: Column(
-            children: [
-              Text(value, style: text.titleLarge),
-              const SizedBox(height: AppSpacing.xs),
-              Text(
-                label,
-                style: text.bodySmall,
-                textAlign: TextAlign.center,
-                maxLines: 2,
-              ),
-            ],
-          ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          vertical: AppSpacing.md,
+          horizontal: AppSpacing.xs,
+        ),
+        child: Column(
+          children: [
+            Text(value, style: text.headlineSmall),
+            const SizedBox(height: AppSpacing.xs),
+            Text(
+              label,
+              style: text.bodySmall,
+              textAlign: TextAlign.center,
+              maxLines: 2,
+            ),
+          ],
         ),
       ),
     );
   }
 
-  /// Draws the three cards.
+  /// Draws the three numbers side by side.
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;

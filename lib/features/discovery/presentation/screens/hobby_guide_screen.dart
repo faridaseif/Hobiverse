@@ -3,11 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/theme/hobby_look.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/error_state.dart';
-import '../../../../core/widgets/hobby_image.dart';
+import '../../../../core/widgets/hobby_patch.dart';
 import '../../../../core/widgets/loading_state.dart';
+import '../../../../core/widgets/pattern_box.dart';
 import '../../../../core/widgets/section_header.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../community/presentation/screens/community_screen.dart';
@@ -45,32 +47,48 @@ class HobbyGuideScreen extends ConsumerWidget {
   Widget _buildGuide(BuildContext context, HobbyGuide guide) {
     final l10n = AppLocalizations.of(context)!;
     final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+    final look = hobbyLook(hobby.slug);
     const gap = SizedBox(height: AppSpacing.lg);
 
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.md),
       children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(AppRadius.card),
-          child: SizedBox(
-            height: AppSizes.bannerHeight,
-            child: Hero(
-              tag: 'guide-${hobby.id}',
-              child: HobbyImage(path: hobby.imagePath, hobbySlug: hobby.slug),
+        Card(
+          margin: EdgeInsets.zero,
+          child: PatternBox(
+            look: look,
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.md),
+              child: Row(
+                children: [
+                  Hero(
+                    tag: 'guide-${hobby.id}',
+                    child: PhotoPatch(
+                      slug: hobby.slug,
+                      size: AppSizes.patchLarge,
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.md),
+                  Expanded(
+                    child: Text(
+                      guide.title(isArabic),
+                      style: Theme.of(context)
+                          .textTheme
+                          .headlineSmall!
+                          .copyWith(color: look.ink),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
-        ),
-        const SizedBox(height: AppSpacing.md),
-        Text(
-          guide.title(isArabic),
-          style: Theme.of(context).textTheme.headlineSmall,
         ),
         const SizedBox(height: AppSpacing.md),
         GuideInfoRow(guide: guide),
         gap,
         SectionHeader(title: l10n.guideFirstSteps),
         const SizedBox(height: AppSpacing.sm),
-        FirstStepsList(steps: guide.steps(isArabic)),
+        FirstStepsList(steps: guide.steps(isArabic), look: look),
         gap,
         SectionHeader(title: l10n.guideWhatYouNeed),
         const SizedBox(height: AppSpacing.sm),
@@ -83,10 +101,6 @@ class HobbyGuideScreen extends ConsumerWidget {
         ),
         const SizedBox(height: AppSpacing.sm),
         OutlinedButton.icon(
-          style: OutlinedButton.styleFrom(
-            minimumSize: const Size(0, AppSizes.buttonHeight),
-            shape: const StadiumBorder(),
-          ),
           icon: const Icon(Icons.groups_outlined),
           label: Text(l10n.visitCommunity),
           onPressed: () => _openCommunity(context),

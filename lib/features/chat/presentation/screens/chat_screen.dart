@@ -8,10 +8,11 @@ import '../../../../core/widgets/error_state.dart';
 import '../../../../core/widgets/loading_state.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../auth/presentation/providers/auth_provider.dart';
-import '../../../marketplace/presentation/providers/listing_details_provider.dart';
+import '../../../community/presentation/screens/community_member_screen.dart';
 import '../../../profile/presentation/providers/profile_providers.dart';
 import '../../../profile/presentation/widgets/profile_avatar.dart';
 import '../providers/chat_providers.dart';
+import '../widgets/listing_strip.dart';
 import '../widgets/message_bubble.dart';
 import '../widgets/message_input.dart';
 
@@ -69,34 +70,22 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   Widget _buildTitle(AppLocalizations l10n) {
     final person = ref.watch(profileByIdProvider(widget.otherUserId)).value;
     final name = person?.displayName ?? l10n.hobiverseUser;
-    final listingId = widget.listingId;
-    final listing = listingId == null
-        ? null
-        : ref.watch(listingDetailsProvider(listingId)).value;
-    return Row(
-      children: [
-        ProfileAvatar(
-          url: person?.avatarUrl,
-          name: name,
-          radius: AppSizes.avatarRadius * 2,
-        ),
-        const SizedBox(width: AppSpacing.sm),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(name, maxLines: 1, overflow: TextOverflow.ellipsis),
-              if (listing != null)
-                Text(
-                  l10n.aboutListing(listing.title),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-            ],
+    return InkWell(
+      borderRadius: BorderRadius.circular(AppRadius.md),
+      onTap: () => openMemberPage(context, widget.otherUserId),
+      child: Row(
+        children: [
+          ProfileAvatar(
+            url: person?.avatarUrl,
+            name: name,
+            radius: AppSizes.avatarRadius * 2,
           ),
-        ),
-      ],
+          const SizedBox(width: AppSpacing.sm),
+          Expanded(
+            child: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis),
+          ),
+        ],
+      ),
     );
   }
 
@@ -142,6 +131,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
           constraints: const BoxConstraints(maxWidth: AppSizes.pageWidth),
           child: Column(
             children: [
+              if (widget.listingId != null)
+                ListingStrip(listingId: widget.listingId!),
               Expanded(child: body),
               MessageInput(onSend: _send),
             ],

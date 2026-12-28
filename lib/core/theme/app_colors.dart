@@ -5,6 +5,7 @@ abstract class AppColors {
   // Brand accents, the same in light and dark mode.
   static const terracotta = Color(0xFFC47C5A); // primary
   static const sage = Color(0xFF637A59); // secondary
+  static const sageLight = Color(0xFFA9BF9C); // sage on dark backgrounds
   static const sand = Color(0xFFE5C598); // tertiary
 
   // Darker terracotta behind white text, so it is easy to read (4.6:1).

@@ -1,13 +1,14 @@
 // Owner: M3.
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/widgets/hobby_image.dart';
+import '../../../../core/theme/hobby_look.dart';
+import '../../../../core/widgets/hobby_patch.dart';
+import '../../../../core/widgets/pattern_box.dart';
+import '../../../../core/widgets/tap_scale.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/models/hobby.dart';
 import '../../data/models/hobby_guide.dart';
-import 'difficulty_badge.dart';
 import 'discovery_format.dart';
 
 /// A wide white card: the hobby photo beside its name, guide title,
@@ -29,73 +30,56 @@ class GuideCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
+    final text = Theme.of(context).textTheme;
+    final look = hobbyLook(hobby.slug);
     final isArabic = Localizations.localeOf(context).languageCode == 'ar';
 
     return Card(
       margin: EdgeInsets.zero,
-      elevation: AppSizes.cardElevation,
-      shadowColor: AppColors.darkBrown.withValues(alpha: 0.25),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppRadius.card),
-      ),
-      child: InkWell(
+      child: TapScale(
         onTap: onTap,
-        child: SizedBox(
-          height: AppSizes.wideCardHeight,
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              SizedBox(
-                width: AppSizes.wideCardPhoto,
-                child: Hero(
+        child: PatternBox(
+          look: look,
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            child: Row(
+              children: [
+                Hero(
                   tag: 'guide-${hobby.id}',
-                  child: HobbyImage(
-                    path: hobby.imagePath,
-                    hobbySlug: hobby.slug,
+                  child: PhotoPatch(
+                    slug: hobby.slug,
+                    size: AppSizes.patchLarge,
                   ),
                 ),
-              ),
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.all(AppSpacing.md),
+                const SizedBox(width: AppSpacing.md),
+                Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
                         hobby.name(isArabic),
-                        style: theme.textTheme.titleMedium,
+                        style: text.titleLarge!.copyWith(color: look.ink),
                       ),
                       Text(
                         guide.title(isArabic),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.bodySmall,
+                        style: text.bodyMedium!.copyWith(color: look.ink),
                       ),
-                      const SizedBox(height: AppSpacing.sm),
-                      Row(
-                        children: [
-                          DifficultyBadge(difficulty: guide.difficulty),
-                          const SizedBox(width: AppSpacing.sm),
-                          Expanded(
-                            child: Text(
-                              costRangeText(l10n, guide),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: theme.textTheme.labelMedium!.copyWith(
-                                color: theme.colorScheme.primary,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ),
-                        ],
+                      const SizedBox(height: AppSpacing.xs),
+                      Text(
+                        '${difficultyText(l10n, guide.difficulty)} · '
+                        '${costRangeText(l10n, guide)}',
+                        style: text.labelLarge!.copyWith(
+                          color: look.ink,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ],
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

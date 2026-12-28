@@ -77,6 +77,7 @@ class _StarterKitScreenState extends ConsumerState<StarterKitScreen> {
         children: [
           DropdownButtonFormField<String>(
             initialValue: _hobbyId,
+            isExpanded: true,
             decoration: InputDecoration(labelText: l10n.kitHobby),
             items: [
               for (final hobby in hobbies)

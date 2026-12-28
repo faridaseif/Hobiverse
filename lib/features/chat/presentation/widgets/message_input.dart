@@ -1,6 +1,7 @@
 // Owner: M4.
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 
@@ -70,6 +71,10 @@ class _MessageInputState extends State<MessageInput> {
             const SizedBox(width: AppSpacing.sm),
             IconButton.filled(
               tooltip: l10n.sendMessage,
+              style: IconButton.styleFrom(
+                backgroundColor: AppColors.terracottaDark,
+                foregroundColor: AppColors.white,
+              ),
               onPressed: _isSending ? null : _send,
               icon: const Icon(Icons.send),
             ),

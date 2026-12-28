@@ -32,11 +32,15 @@ class AddPhotoTile extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               const Icon(Icons.add, color: AppColors.terracotta),
-              Text(
-                AppLocalizations.of(context)!.addPhotos,
-                textAlign: TextAlign.center,
-                style: theme.textTheme.labelSmall,
-              ),
+              // Shrinks instead of overflowing with large text.
+              Flexible(
+                  child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        AppLocalizations.of(context)!.addPhotos,
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.labelSmall,
+                      ))),
             ],
           ),
         ),

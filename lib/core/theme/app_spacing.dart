@@ -25,7 +25,6 @@ abstract class AppSizes {
   static const buttonHeight = 48.0;
   static const spinner = 20.0;
   static const spinnerStroke = 2.0;
-  static const stateIcon = 64.0;
   static const gridCardWidth = 220.0; // widest a grid card can be
   static const gridCardRatio = 0.75; // card width divided by height
   static const menuHeight = 320.0; // long dropdown lists scroll
@@ -39,6 +38,7 @@ abstract class AppSizes {
   static const categoryTileRatio = 0.82; // tile width divided by height
   static const heartButton = 32.0;
   static const roundButton = 40.0; // the light and dark toggle
+  static const badgeIcon = 12.0; // inside a tiny round badge
   static const smallIcon = 18.0;
   static const avatarRadius = 10.0;
   static const replyAvatar = 16.0;

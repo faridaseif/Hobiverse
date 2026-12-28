@@ -129,7 +129,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(l10n.onboardingTitle, style: text.headlineSmall),
+                      Text(l10n.onboardingTitle, style: text.headlineMedium),
                       const SizedBox(height: AppSpacing.xs),
                       Text(l10n.onboardingSubtitle, style: text.bodyMedium),
                     ],
@@ -138,26 +138,29 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 Expanded(child: _buildGrid(l10n)),
                 Padding(
                   padding: const EdgeInsets.all(AppSpacing.md),
-                  child: Row(
+                  child: Column(
                     children: [
-                      TextButton(
-                        onPressed: _saving ? null : _finish,
-                        child: Text(l10n.onboardingSkip),
+                      Text(
+                        l10n.onboardingSelected(_picked.length),
+                        style: text.labelLarge,
                       ),
-                      const SizedBox(width: AppSpacing.sm),
-                      Expanded(
-                        child: Text(
-                          l10n.onboardingSelected(_picked.length),
-                          textAlign: TextAlign.center,
-                          style: text.labelLarge,
-                        ),
-                      ),
-                      const SizedBox(width: AppSpacing.sm),
-                      AppButton(
-                        label: l10n.onboardingNext,
-                        icon: Icons.arrow_forward,
-                        isLoading: _saving,
-                        onPressed: _picked.isEmpty ? null : _save,
+                      const SizedBox(height: AppSpacing.sm),
+                      Row(
+                        children: [
+                          TextButton(
+                            onPressed: _saving ? null : _finish,
+                            child: Text(l10n.onboardingSkip),
+                          ),
+                          const SizedBox(width: AppSpacing.sm),
+                          Expanded(
+                            child: AppButton(
+                              label: l10n.onboardingNext,
+                              icon: Icons.arrow_forward,
+                              isLoading: _saving,
+                              onPressed: _picked.isEmpty ? null : _save,
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),

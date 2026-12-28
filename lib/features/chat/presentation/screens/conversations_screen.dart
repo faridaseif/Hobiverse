@@ -74,7 +74,7 @@ class ConversationsScreen extends ConsumerWidget {
                       Expanded(
                         child: Text(
                           l10n.messagesTitle,
-                          style: Theme.of(context).textTheme.headlineSmall,
+                          style: Theme.of(context).textTheme.headlineMedium,
                         ),
                       ),
                       const NotificationsBell(),

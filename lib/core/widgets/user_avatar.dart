@@ -51,16 +51,17 @@ class UserAvatar extends StatelessWidget {
     final isDark =
         ThemeData.estimateBrightnessForColor(color) == Brightness.dark;
     final ink = isDark ? AppColors.white : AppColors.darkBrown;
+    final text = Theme.of(context).textTheme;
+    var style = text.titleSmall!;
+    if (radius <= AppSizes.avatarRadius) style = text.labelSmall!;
+    if (radius >= AppSizes.profileAvatarRadius) style = text.headlineMedium!;
     return CircleAvatar(
       radius: radius,
       backgroundColor: color,
       foregroundColor: ink,
       child: Text(
         name.isEmpty ? '' : name.substring(0, 1).toUpperCase(),
-        style: (radius > AppSizes.avatarRadius
-                ? Theme.of(context).textTheme.titleSmall!
-                : Theme.of(context).textTheme.labelSmall!)
-            .copyWith(color: ink),
+        style: style.copyWith(color: ink),
       ),
     );
   }

@@ -27,6 +27,12 @@ void main() {
       MockMarketplaceRepository(),
       const ProfileScreen(),
     );
+    await tester.scrollUntilVisible(
+      find.text('My listings'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
     await tester.tap(find.text('My listings'));
     await tester.pumpAndSettle();
     expect(find.byType(MyListingsScreen), findsOneWidget);

@@ -152,9 +152,11 @@ class NotificationsScreen extends ConsumerWidget {
         title: Text(l10n.notificationsTitle),
         actions: [
           if (hasUnread)
-            TextButton(
-              onPressed: () => _markAll(context, ref),
-              child: Text(l10n.markAllRead),
+            Flexible(
+              child: TextButton(
+                onPressed: () => _markAll(context, ref),
+                child: Text(l10n.markAllRead, textAlign: TextAlign.end),
+              ),
             ),
         ],
       ),

@@ -9,7 +9,7 @@ abstract class AppTheme {
   /// Cream background, white cards, dark brown text.
   static ThemeData get light => _build(
         const ColorScheme.light(
-          primary: AppColors.terracotta,
+          primary: AppColors.terracottaDark, // readable as small text
           onPrimary: AppColors.white,
           secondary: AppColors.sage,
           onSecondary: AppColors.white,
@@ -29,10 +29,10 @@ abstract class AppTheme {
   /// Dark brown background, cream text, same accents.
   static ThemeData get dark => _build(
         const ColorScheme.dark(
-          primary: AppColors.terracotta,
-          onPrimary: AppColors.white,
-          secondary: AppColors.sage,
-          onSecondary: AppColors.white,
+          primary: AppColors.apricot, // lighter, to be readable on brown
+          onPrimary: AppColors.darkBrown,
+          secondary: AppColors.sageLight,
+          onSecondary: AppColors.darkBrown,
           tertiary: AppColors.sand,
           onTertiary: AppColors.darkBrown,
           surface: AppColors.night,
@@ -78,7 +78,7 @@ abstract class AppTheme {
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.terracottaDark,
-          foregroundColor: colors.onPrimary,
+          foregroundColor: AppColors.white,
           elevation: 0,
           minimumSize: const Size(0, AppSizes.buttonHeight),
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
@@ -106,7 +106,7 @@ abstract class AppTheme {
         ),
         labelStyle: text.labelLarge, // unselected label
         secondaryLabelStyle: text.labelLarge!.copyWith(
-          color: colors.onPrimary, // selected label
+          color: AppColors.white, // selected label
         ),
         showCheckmark: false,
         side: BorderSide.none,

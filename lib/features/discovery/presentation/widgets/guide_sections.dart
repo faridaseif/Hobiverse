@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/theme/hobby_look.dart';
+import '../../../../core/widgets/stitches.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/models/starter_item.dart';
 import 'discovery_format.dart';
@@ -10,29 +12,49 @@ import 'discovery_format.dart';
 /// The first steps as numbered cards.
 class FirstStepsList extends StatelessWidget {
   /// Creates the list.
-  const FirstStepsList({super.key, required this.steps});
+  const FirstStepsList({super.key, required this.steps, required this.look});
 
   final List<String> steps;
+  final HobbyLook look;
 
   /// Draws one card per step, with its number in a terracotta circle.
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final text = Theme.of(context).textTheme;
     return Column(
       children: [
         for (var i = 0; i < steps.length; i++)
-          Padding(
-            padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-            child: Card(
-              margin: EdgeInsets.zero,
-              child: ListTile(
-                leading: CircleAvatar(
-                  backgroundColor: AppColors.terracottaDark,
-                  foregroundColor: AppColors.white,
-                  child: Text('${i + 1}'),
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Column(
+                  children: [
+                    CircleAvatar(
+                      backgroundColor: look.color,
+                      foregroundColor: look.ink,
+                      child: Text(
+                        '${i + 1}',
+                        style: text.titleMedium!.copyWith(color: look.ink),
+                      ),
+                    ),
+                    if (i < steps.length - 1)
+                      Expanded(
+                        child: Stitches(color: look.color, axis: Axis.vertical),
+                      ),
+                  ],
                 ),
-                title: Text(steps[i], style: theme.textTheme.bodyMedium),
-              ),
+                const SizedBox(width: AppSpacing.md),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.only(
+                      top: AppSpacing.sm,
+                      bottom: AppSpacing.lg,
+                    ),
+                    child: Text(steps[i], style: text.bodyLarge),
+                  ),
+                ),
+              ],
             ),
           ),
       ],

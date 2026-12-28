@@ -152,11 +152,22 @@ class _OfferCardState extends ConsumerState<OfferCard> {
         UserAvatar(name: name),
         const SizedBox(width: AppSpacing.sm),
         Expanded(
-          child: Text(name, style: Theme.of(context).textTheme.titleSmall),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(name, style: Theme.of(context).textTheme.titleSmall),
+              const SizedBox(height: AppSpacing.xs),
+              Wrap(
+                spacing: AppSpacing.xs,
+                runSpacing: AppSpacing.xs,
+                children: [
+                  OfferTypeLabel(type: widget.offer.type),
+                  StatusPill(status: widget.offer.status),
+                ],
+              ),
+            ],
+          ),
         ),
-        OfferTypeLabel(type: widget.offer.type),
-        const SizedBox(width: AppSpacing.xs),
-        StatusPill(status: widget.offer.status),
       ],
     );
   }

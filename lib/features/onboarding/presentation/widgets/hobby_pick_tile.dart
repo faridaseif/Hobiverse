@@ -44,8 +44,8 @@ class HobbyPickTile extends StatelessWidget {
               end: AppSpacing.sm,
               child: CircleAvatar(
                 radius: AppSizes.avatarRadius,
-                backgroundColor: AppColors.terracotta,
-                foregroundColor: AppColors.white,
+                backgroundColor: AppColors.darkBrown,
+                foregroundColor: AppColors.cream,
                 child: Icon(Icons.check, size: AppSizes.smallIcon * 0.8),
               ),
             ),

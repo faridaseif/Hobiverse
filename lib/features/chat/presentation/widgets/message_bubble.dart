@@ -1,6 +1,7 @@
 // Owner: M4.
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/models/message.dart';
@@ -21,8 +22,9 @@ class MessageBubble extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
     final l10n = AppLocalizations.of(context)!;
-    final background = isMine ? colors.primary : colors.surfaceContainerLowest;
-    final foreground = isMine ? colors.onPrimary : colors.onSurface;
+    final background =
+        isMine ? AppColors.terracottaDark : colors.surfaceContainerLowest;
+    final foreground = isMine ? AppColors.white : colors.onSurface;
     const corner = Radius.circular(AppRadius.lg);
     const tail = Radius.circular(AppRadius.sm);
 

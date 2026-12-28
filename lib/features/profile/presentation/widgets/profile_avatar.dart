@@ -5,8 +5,8 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/widgets/user_avatar.dart';
 
 /// A round photo, or the first letter of the name when there is none.
 class ProfileAvatar extends StatelessWidget {
@@ -34,19 +34,7 @@ class ProfileAvatar extends StatelessWidget {
     } else if (link != null) {
       image = FileImage(File(link));
     }
-    return CircleAvatar(
-      radius: radius,
-      backgroundColor: AppColors.sand,
-      foregroundColor: AppColors.darkBrown,
-      backgroundImage: image,
-      child: image == null
-          ? Text(
-              name.isEmpty ? '?' : name.substring(0, 1).toUpperCase(),
-              style: radius < AppSizes.profileAvatarRadius
-                  ? Theme.of(context).textTheme.titleMedium
-                  : Theme.of(context).textTheme.headlineMedium,
-            )
-          : null,
-    );
+    if (image == null) return UserAvatar(name: name, radius: radius);
+    return CircleAvatar(radius: radius, backgroundImage: image);
   }
 }
