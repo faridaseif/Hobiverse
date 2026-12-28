@@ -1,11 +1,11 @@
 // The AI features of the app: translation, hobby finder and kit planner.
-// The Anthropic key stays here; the app only sends what the person chose.
+// The Groq key stays here; the app only sends what the person chose.
 //
 // Each request: check who is asking, check the input, read the real content
-// from the database, count the request, ask Claude, check the answer.
-import Anthropic from "npm:@anthropic-ai/sdk@^1.25.0";
+// from the database, count the request, ask the AI, check the answer.
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@^2";
 
+import { ask } from "./groq.ts";
 import { discoverPrompt, planPrompt, translatePrompt } from "./prompts.ts";
 import {
   AiError,
@@ -20,8 +20,7 @@ import {
   translationSchema,
 } from "./rules.ts";
 
-const MODEL = "claude-haiku-5-5";
-const APP_LIMIT = 1000; // requests a day for everyone together
+const APP_LIMIT = 100; // requests a day for everyone together: all that Groq gives for free
 const USER_LIMITS = { translate: 60, discover: 10, plan: 10 }; // a day per person
 
 const CORS = {
@@ -45,8 +44,6 @@ interface Caller {
   asUser: SupabaseClient; // sees what this person may see
   asServer: SupabaseClient; // only for the cache and the counter
 }
-
-const claude = new Anthropic({ timeout: 45_000, maxRetries: 1 }); // reads ANTHROPIC_API_KEY
 
 function reply(status: number, body: unknown): Response {
   return new Response(JSON.stringify(body), {
@@ -81,22 +78,6 @@ async function takeTurn(caller: Caller, kind: Kind) {
   });
   if (error) throw error;
   if (data !== true) throw new AiError("limit", 429);
-}
-
-/** Asks Claude for JSON that follows [schema]. */
-async function ask(system: string, data: unknown, schema: Row, effort: "low" | "medium") {
-  const message = await claude.messages.create({
-    model: MODEL,
-    max_tokens: 16000,
-    system,
-    messages: [{ role: "user", content: JSON.stringify(data) }],
-    output_config: { effort, format: { type: "json_schema", schema } },
-  });
-  if (message.stop_reason === "refusal") throw new AiError("refused", 422);
-  if (message.stop_reason !== "end_turn") throw new AiError("unavailable", 502);
-  const answer = message.content.findLast((block) => block.type === "text");
-  if (answer?.type !== "text") throw new AiError("unavailable", 502);
-  return JSON.parse(answer.text) as Row;
 }
 
 async function sha256(text: string): Promise<string> {
@@ -134,7 +115,14 @@ async function translate(caller: Caller, body: Row) {
   if (saved.data?.source_hash === hash) return saved.data.texts;
 
   await takeTurn(caller, "translate");
-  const answer = await ask(translatePrompt(language), original, translationSchema, "low");
+  const answer = await ask({
+    system: translatePrompt(language),
+    data: original,
+    schemaName: "translation",
+    schema: translationSchema,
+    effort: "low",
+    maxAnswer: 5000,
+  });
   const texts = checkTranslation(answer, original);
   // A failure to save costs a second translation later, nothing more.
   await caller.asServer.from("translations").upsert({
@@ -157,12 +145,14 @@ async function discover(caller: Caller, body: Row) {
   const slugs = hobbies.map((hobby) => hobby.slug as string);
 
   await takeTurn(caller, "discover");
-  const answer = await ask(
-    discoverPrompt(language),
-    { person, hobbies: hobbies.map(({ slug, name_en }) => ({ slug, name: name_en })) },
-    discoverSchema(slugs),
-    "medium",
-  );
+  const answer = await ask({
+    system: discoverPrompt(language),
+    data: { person, hobbies: hobbies.map(({ slug, name_en }) => ({ slug, name: name_en })) },
+    schemaName: "hobbies",
+    schema: discoverSchema(slugs),
+    effort: "medium",
+    maxAnswer: 3000,
+  });
   return {
     matches: checkMatches(answer, slugs).map(({ hobby, ...rest }) => ({
       hobby_id: hobbies.find((row) => row.slug === hobby)!.id,
@@ -182,27 +172,40 @@ async function plan(caller: Caller, body: Row) {
       .in("type", ["sell", "giveaway"])
       .neq("seller_id", caller.userId)
       .lte("price", person.budget)
-      .order("created_at", { ascending: false }).limit(60),
+      .order("created_at", { ascending: false }).limit(25),
   ]);
   if (hobby.error || listings.error) throw hobby.error ?? listings.error;
   if (!hobby.data) throw new AiError("not_found", 404);
 
+  // Short ids ("L1") cost far less than the real ones and are harder to garble.
+  const realIds = new Map(listings.data.map((row, i) => [`L${i + 1}`, row.id as string]));
+
   await takeTurn(caller, "plan");
-  const answer = await ask(
-    planPrompt(language),
-    {
+  const answer = await ask({
+    system: planPrompt(language),
+    data: {
       hobby: hobby.data.name_en,
       person,
       guide_items: (guides.data ?? []).flatMap((guide) => guide.starter_items ?? []),
-      listings: listings.data.map((row) => ({
+      listings: listings.data.map((row, i) => ({
         ...row,
-        description: String(row.description ?? "").slice(0, 200),
+        id: `L${i + 1}`,
+        description: String(row.description ?? "").slice(0, 120),
       })),
     },
-    planSchema,
-    "medium",
-  );
-  return checkPlan(answer, listings.data.map((row) => row.id as string));
+    schemaName: "kit",
+    schema: planSchema,
+    effort: "medium",
+    maxAnswer: 4500,
+  });
+  const kit = checkPlan(answer, [...realIds.keys()]);
+  return {
+    ...kit,
+    items: kit.items.map((item) => ({
+      ...item,
+      listing_ids: item.listing_ids.map((id) => realIds.get(id)!),
+    })),
+  };
 }
 
 Deno.serve(async (req) => {

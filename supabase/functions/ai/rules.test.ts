@@ -60,3 +60,22 @@ test("a translation must have every text the original has", () => {
   assert.throws(() => rules.checkTranslation({ title: "أهلا", body: "" }, original), /unavailable/);
   assert.equal(rules.checkTranslation({ title: "made up", body: "نص" }, { title: "", body: "Text" }).title, "");
 });
+
+test("leaves room for the answer in one free minute", () => {
+  assert.equal(rules.answerRoom("short", 5000), 5000);
+  // The longest post, in either language, still gets a full answer.
+  assert.ok(rules.answerRoom("a".repeat(5200 + 1500), 5000) >= 5000);
+  assert.ok(rules.answerRoom("ا".repeat(5200) + "a".repeat(1500), 5000) >= 4500);
+  assert.equal(rules.answerRoom("ا".repeat(90000), 5000), 1000);
+});
+
+test("every field is required, as strict mode needs", () => {
+  const check = (schema: Record<string, any>) => {
+    if (schema.type === "array") return check(schema.items);
+    if (schema.type !== "object") return;
+    assert.deepEqual([...schema.required].sort(), Object.keys(schema.properties).sort());
+    assert.equal(schema.additionalProperties, false);
+    Object.values(schema.properties).forEach((child) => check(child as Record<string, any>));
+  };
+  [rules.translationSchema, rules.planSchema, rules.discoverSchema(["art"])].forEach(check);
+});

@@ -7,7 +7,8 @@ const DATA_ONLY =
 
 const ARABIC =
   "Write in Egyptian Arabic, the everyday dialect people in Egypt use online, not formal " +
-  "Modern Standard Arabic. Use Arabic letters.";
+  "Modern Standard Arabic. Use Arabic letters. Say عايز, إزاي, مش, دلوقتي, ده, دي and علشان, never " +
+  "يريد, كيف, ليس, الآن, هذا, هذه or لأن.";
 
 const languageRule = (language: string) =>
   language === "ar" ? ARABIC : "Write in clear, friendly English.";

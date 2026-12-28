@@ -11,14 +11,18 @@ Commands need the Supabase CLI, signed in by someone with access to the project
 ## 1. AI: translation, hobby finder, kit planner
 1. Done: `supabase/migrations/20261229000000_ai_features.sql` is applied and recorded in the
    migration history. Don't run it again.
-2. Make an Anthropic key in its own workspace with a small monthly limit. **Secret.**
-   Store it in the dashboard: Edge Functions > Secrets, name `ANTHROPIC_API_KEY`. Typing it
-   in a terminal would leave it in the command history.
-3. `npx supabase functions deploy ai --project-ref REF --use-api`
+2. At https://console.groq.com make a free account and an API key. Stay on the **Free** plan:
+   no payment method. **Secret.** Store it in the dashboard: Edge Functions > Secrets, name
+   `GROQ_API_KEY`. Typing it in a terminal would leave it in the command history.
+3. `npx.cmd supabase functions deploy ai --project-ref REF --use-api`
+4. Check it with real answers, in both languages: `flutter test --no-pub test_live_ai`
+   (uses about 6 of the day's requests).
 
-Limits are at the top of `supabase/functions/ai/index.ts`: per person and day 60 new
-translations, 10 hobby searches and 10 kits, and 1000 requests for everyone together. A
-translation is saved, so a text is paid for once per language until it is edited.
+The model is `openai/gpt-oss-120b`, set in `supabase/functions/ai/groq.ts`. Groq gives about 10
+requests and 8,000 tokens a minute, and 100 requests a day, for the whole app; past that the
+app says to try later. Our own limits are at the top of `supabase/functions/ai/index.ts`: per
+person and day 60 new translations, 10 hobby searches and 10 kits, and 100 requests for everyone
+together. A saved translation costs nothing until its text is edited.
 
 ## 2. Confirmation page
 1. `dart tool/confirm_page.dart` writes `build/confirm_page`.

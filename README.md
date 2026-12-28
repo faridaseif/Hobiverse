@@ -20,6 +20,7 @@ the core setup and empty feature modules, ready for the 4 members to work in par
 | `dart tool/dev.dart l10n` | Regenerates the texts after you edit an `.arb` file |
 | `dart tool/dev.dart check` | Format, analyze and test: run it before you share |
 | `flutter test --no-pub test_live` | Tests the real database with tester1 and tester2 (needs `.env.seed`), then cleans up |
+| `flutter test --no-pub test_live_ai` | Asks the real AI in both languages; uses some of the day's free requests |
 | `dart tool/seed.dart` | Shows which sample data is missing in Supabase; `--apply` adds it (needs `.env.seed`) |
 | `dart tool/dev.dart phone` | Runs on a connected Android phone (see below) |
 | `dart tool/dev.dart apk` | Builds `build/app/outputs/flutter-apk/app-debug.apk` to install by hand |

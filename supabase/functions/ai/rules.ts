@@ -90,6 +90,18 @@ export function readPlan(body: Row) {
   };
 }
 
+const MINUTE = 7800; // Groq's free tokens a minute, with a little to spare
+
+/**
+ * How long an answer may be, in tokens, so that the request and its answer fit
+ * in one free minute. Arabic takes about one token for every two letters.
+ */
+export function answerRoom(request: string, most: number): number {
+  const latin = request.replace(/[^\x00-\x7f]/g, "").length;
+  const asked = Math.ceil(latin / 3.5 + (request.length - latin) / 2);
+  return Math.max(1000, Math.min(most, MINUTE - asked));
+}
+
 const string = { type: "string" };
 
 export const translationSchema = {
