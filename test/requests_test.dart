@@ -4,7 +4,7 @@ import 'package:hobiverse/core/constants/enums.dart';
 import 'package:hobiverse/features/marketplace/data/models/offer.dart';
 import 'package:hobiverse/features/marketplace/data/repositories/mock_marketplace_data.dart';
 import 'package:hobiverse/features/marketplace/data/repositories/mock_marketplace_repository.dart';
-import 'package:hobiverse/features/marketplace/presentation/providers/mock_user_provider.dart';
+import 'package:hobiverse/features/auth/presentation/providers/auth_provider.dart';
 import 'package:hobiverse/features/marketplace/presentation/screens/my_offers_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -21,8 +21,8 @@ MockMarketplaceRepository _repository(String user) {
 Future<void> _switchTo(WidgetTester tester, String user) async {
   _user = user;
   ProviderScope.containerOf(tester.element(find.byType(MaterialApp)))
-      .read(mockUserProvider.notifier)
-      .select(user);
+      .read(authProvider.notifier)
+      .testAs(user);
   await tester.pumpAndSettle();
 }
 

@@ -11,7 +11,9 @@
   "priceEgp": "EGP {price}",
   "@priceEgp": {
     "placeholders": {
-      "price": { "type": "String" }
+      "price": {
+        "type": "String"
+      }
     }
   },
   "marketplace": "Marketplace",
@@ -33,7 +35,9 @@
   "heroSubtitle": "Starter kits from {price}",
   "@heroSubtitle": {
     "placeholders": {
-      "price": { "type": "String" }
+      "price": {
+        "type": "String"
+      }
     }
   },
   "explore": "Explore →",
@@ -44,7 +48,9 @@
   "nearbyIn": "Nearby in {place} 📍",
   "@nearbyIn": {
     "placeholders": {
-      "place": { "type": "String" }
+      "place": {
+        "type": "String"
+      }
     }
   },
   "nothingNearby": "Nothing nearby yet.",
@@ -65,21 +71,29 @@
   "postedAgo": "{days, plural, =0{Posted today} =1{Posted yesterday} other{Posted {days} days ago}}",
   "@postedAgo": {
     "placeholders": {
-      "days": { "type": "int" }
+      "days": {
+        "type": "int"
+      }
     }
   },
   "noReviews": "No reviews yet",
   "ratingSummary": "{count, plural, =1{{rating} (1 review)} other{{rating} ({count} reviews)}}",
   "@ratingSummary": {
     "placeholders": {
-      "count": { "type": "int" },
-      "rating": { "type": "String" }
+      "count": {
+        "type": "int"
+      },
+      "rating": {
+        "type": "String"
+      }
     }
   },
   "reviewsOf": "Reviews of {name}",
   "@reviewsOf": {
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
   },
   "follow": "Follow",
@@ -119,13 +133,6 @@
   "you": "You",
   "yourListing": "Your listing",
   "yourReviews": "Your reviews",
-  "testAs": "Test as",
-  "nowTestingAs": "Now testing as {name}",
-  "@nowTestingAs": {
-    "placeholders": {
-      "name": { "type": "String" }
-    }
-  },
   "darkMode": "Dark mode",
   "lightMode": "Light mode",
   "myListings": "My listings",
@@ -187,13 +194,25 @@
   "outsideHobiverse": "Someone outside Hobiverse",
   "noOneAsked": "No one has messaged you about this item yet.",
   "rateName": "Rate {name}",
-  "@rateName": {"placeholders": {"name": {"type": "String"}}},
+  "@rateName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "leaveReview": "Leave a review",
   "reviewComment": "Comment (optional)",
   "submitReview": "Submit review",
   "reviewSent": "Review sent. Thank you!",
   "starCount": "{count, plural, =1{1 star} other{{count} stars}}",
-  "@starCount": {"placeholders": {"count": {"type": "int"}}},
+  "@starCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "memberFallback": "Hobiverse member",
   "myPurchases": "My purchases",
   "noPurchases": "Nothing bought yet",
@@ -205,6 +224,237 @@
   "acceptRequestQuestion": "Accept this request?",
   "acceptRequestWarning": "The item will be reserved for this person. Other pending requests on it will be declined.",
   "reservedForYou": "Reserved for you, not handed over yet",
+  "onboardingTitle": "What do you love?",
+  "onboardingSubtitle": "Pick a few hobbies and we'll fill your feed with things you'll like.",
+  "onboardingSelected": "{count, plural, =0{Nothing picked yet} =1{1 hobby picked} other{{count} hobbies picked}}",
+  "@onboardingSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingSkip": "Skip",
+  "onboardingNext": "Next",
+  "onboardingSaved": "Your hobbies are saved.",
+  "noHobbies": "No hobbies to show yet.",
+  "discoverTitle": "Discover a hobby",
+  "discoverSubtitle": "Beginner guides with first steps and real costs.",
+  "difficultyEasy": "Easy",
+  "difficultyMedium": "Medium",
+  "difficultyHard": "Hard",
+  "costRange": "{min} – {max}",
+  "@costRange": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "noGuides": "No guides at this level yet.",
+  "noGuideYet": "There is no guide for this hobby yet.",
+  "guideFirstSteps": "First steps",
+  "guideWhatYouNeed": "What you need",
+  "guideLevel": "Level",
+  "guideCost": "Starting cost",
+  "guideItems": "Items",
+  "essential": "Essential",
+  "niceToHave": "Nice to have",
+  "aboutPrice": "about {price}",
+  "@aboutPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "buildStarterKit": "Build a starter kit",
+  "visitCommunity": "Visit the community",
+  "starterKitTitle": "Starter kit",
+  "starterKitIntro": "Pick a hobby and a budget. We'll build a kit from real items on the marketplace.",
+  "kitHobby": "Hobby",
+  "kitHobbyRequired": "Pick a hobby",
+  "kitBudget": "Budget (EGP)",
+  "kitBudgetInvalid": "Enter a budget above 0",
+  "kitBuild": "Build my kit",
+  "kitTotal": "{total} of {budget}",
+  "@kitTotal": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "kitLeft": "{amount} left",
+  "@kitLeft": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kitFound": "Found on the marketplace",
+  "kitStillNeeded": "Still needed",
+  "kitNotListed": "Not on the marketplace within your budget yet",
+  "kitNothingFits": "Nothing on the marketplace fits this budget yet. Try a higher budget.",
+  "kitNoItems": "This hobby has no starter list yet.",
+  "kitStartHint": "Your kit will appear here.",
+  "feedEditHobbies": "Edit my hobbies",
+  "feedPickTitle": "Tell us what you love",
+  "feedPickBody": "Pick your hobbies to get items, communities and events made for you.",
+  "feedPickButton": "Pick hobbies",
+  "feedDiscoverBody": "Guides for beginners",
+  "feedKitBody": "Start on a budget",
+  "feedForYou": "For you",
+  "feedNoListings": "No items for your hobbies yet.",
+  "feedCommunities": "Your communities",
+  "feedUpcomingEvents": "Upcoming events",
+  "feedNoEvents": "No upcoming events yet.",
+  "feedFromCommunity": "From the community",
+  "feedNoPosts": "No posts yet.",
+  "eventWorkshop": "Workshop",
+  "eventMeetup": "Meetup",
+  "eventSpotsLeft": "{count, plural, =0{Full} =1{1 spot left} other{{count} spots left}}",
+  "@eventSpotsLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "logIn": "Log in",
+  "signUp": "Create account",
+  "logOut": "Log out",
+  "welcomeBack": "Welcome back",
+  "joinHobiverse": "Join Hobiverse",
+  "email": "Email",
+  "password": "Password",
+  "confirmPassword": "Confirm password",
+  "fullName": "Full name",
+  "username": "Username",
+  "noAccountYet": "New here? Create an account",
+  "haveAccount": "Already have an account? Log in",
+  "enterValidEmail": "Enter a valid email",
+  "passwordTooShort": "Use at least 6 characters",
+  "passwordsDontMatch": "The passwords don't match",
+  "enterYourName": "Enter your name",
+  "usernameRule": "3–20 letters, numbers or _",
+  "confirmEmailSent": "Check your email to confirm your account, then log in.",
+  "logOutQuestion": "Log out of Hobiverse?",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "profileTitle": "Profile",
+  "editProfile": "Edit profile",
+  "bio": "About you",
+  "bioTooLong": "Keep it under 160 characters",
+  "changePhoto": "Change photo",
+  "profileSaved": "Profile saved",
+  "profileNotFound": "We couldn't find your profile.",
+  "notSet": "Not set",
+  "statListings": "Listings",
+  "statRating": "Rating",
+  "statReviews": "{count, plural, =0{No reviews yet} =1{1 review} other{{count} reviews}}",
+  "@statReviews": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "memberSince": "Member since",
+  "useMyLocation": "Use my location",
+  "locationOff": "Turn on location on your phone, then try again.",
+  "locationDenied": "Allow Hobiverse to use your location in your phone settings.",
+  "locationFound": "Found you in {place}",
+  "@locationFound": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "messagesTitle": "Messages",
+  "noChatsYet": "No chats yet. Tap Message on a listing to start one.",
+  "sayHello": "No messages yet. Say hello!",
+  "typeMessage": "Write a message…",
+  "sendMessage": "Send",
+  "aboutListing": "About: {title}",
+  "@aboutListing": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "hobiverseUser": "Hobiverse user",
+  "noMessagesInChat": "New chat",
+  "notificationsTitle": "Notifications",
+  "markAllRead": "Mark all read",
+  "noNotifications": "No notifications yet.",
+  "notificationDeleted": "Notification deleted",
+  "openSoon": "This opens once that part of the app is ready.",
+  "notifMessage": "{name} sent you a message",
+  "@notifMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifOffer": "Offer update from {name}",
+  "@notifOffer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifComment": "{name} commented on your post",
+  "@notifComment": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifLike": "{name} liked your post",
+  "@notifLike": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifFollow": "{name} started following you",
+  "@notifFollow": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifRsvp": "{name} is going to your event",
+  "@notifRsvp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifReview": "{name} left you a review",
+  "@notifReview": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "communitiesTitle": "Communities",
   "communitySearchHint": "Search communities…",
   "communityFilterAll": "All",
@@ -215,13 +465,17 @@
   "communityMemberCount": "{count, plural, =0{No members} =1{1 member} other{{count} members}}",
   "@communityMemberCount": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "communityPostCount": "{count, plural, =0{No posts} =1{1 post} other{{count} posts}}",
   "@communityPostCount": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "communityTabPosts": "Posts",
@@ -236,13 +490,17 @@
   "communityJoinedMessage": "You joined {name}.",
   "@communityJoinedMessage": {
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
   },
   "communityLeftMessage": "You left {name}.",
   "@communityLeftMessage": {
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
   },
   "communitySignInNeeded": "Sign in to do this.",
@@ -252,13 +510,17 @@
   "communityLikeCount": "{count, plural, =1{1 like} other{{count} likes}}",
   "@communityLikeCount": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "communityCommentCount": "{count, plural, =1{1 comment} other{{count} comments}}",
   "@communityCommentCount": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "communityNewPost": "New post",
@@ -271,13 +533,17 @@
   "communityTextTooLong": "Too long: {max} characters at most.",
   "@communityTextTooLong": {
     "placeholders": {
-      "max": { "type": "int" }
+      "max": {
+        "type": "int"
+      }
     }
   },
   "communityPhotoLimit": "You can add up to {count} photos.",
   "@communityPhotoLimit": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "communityPhotosLocked": "Photos can't be changed after posting.",
@@ -301,7 +567,9 @@
   "communityReplyingTo": "Replying to {name}",
   "@communityReplyingTo": {
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
   },
   "communityCancelReply": "Cancel reply",
@@ -321,13 +589,17 @@
   "communityFollowerCount": "{count, plural, =1{1 follower} other{{count} followers}}",
   "@communityFollowerCount": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "communityFollowingCount": "{count} following",
   "@communityFollowingCount": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "communityNoFollowers": "No followers yet.",
@@ -335,19 +607,25 @@
   "communityNowFollowing": "You're following {name}.",
   "@communityNowFollowing": {
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
   },
   "communityUnfollowed": "You unfollowed {name}.",
   "@communityUnfollowed": {
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
   },
   "communityNoMemberPosts": "{name} hasn't posted yet.",
   "@communityNoMemberPosts": {
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
   },
   "communityMyPage": "My community page",
@@ -365,13 +643,9 @@
   "eventGoingCount": "{count} going",
   "@eventGoingCount": {
     "placeholders": {
-      "count": { "type": "int" }
-    }
-  },
-  "eventSpotsLeft": "{count, plural, =1{1 spot left} other{{count} spots left}}",
-  "@eventSpotsLeft": {
-    "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "eventFull": "Full",
@@ -384,7 +658,9 @@
   "eventOrganizedBy": "Organized by {name}",
   "@eventOrganizedBy": {
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
   },
   "eventWhen": "When",
@@ -395,8 +671,12 @@
   "eventCapacityLine": "{going} of {capacity} places taken",
   "@eventCapacityLine": {
     "placeholders": {
-      "going": { "type": "int" },
-      "capacity": { "type": "int" }
+      "going": {
+        "type": "int"
+      },
+      "capacity": {
+        "type": "int"
+      }
     }
   },
   "eventAbout": "About",
@@ -410,8 +690,12 @@
   "eventTimeRange": "{start} – {end}",
   "@eventTimeRange": {
     "placeholders": {
-      "start": { "type": "String" },
-      "end": { "type": "String" }
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
     }
   },
   "eventFormType": "Type",

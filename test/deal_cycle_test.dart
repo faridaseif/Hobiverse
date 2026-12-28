@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hobiverse/core/constants/enums.dart';
 import 'package:hobiverse/features/marketplace/data/repositories/mock_marketplace_data.dart';
 import 'package:hobiverse/features/marketplace/data/repositories/mock_marketplace_repository.dart';
-import 'package:hobiverse/features/marketplace/presentation/providers/mock_user_provider.dart';
+import 'package:hobiverse/features/auth/presentation/providers/auth_provider.dart';
 import 'package:hobiverse/features/marketplace/presentation/screens/listing_details_screen.dart';
 import 'package:hobiverse/features/marketplace/presentation/screens/my_listings_screen.dart';
 import 'package:hobiverse/features/marketplace/presentation/screens/my_purchases_screen.dart';
@@ -24,8 +24,8 @@ MockMarketplaceRepository _repository() {
 Future<void> _switchTo(WidgetTester tester, String user) async {
   _user = user;
   ProviderScope.containerOf(tester.element(find.byType(MaterialApp)))
-      .read(mockUserProvider.notifier)
-      .select(user);
+      .read(authProvider.notifier)
+      .testAs(user);
   await tester.pumpAndSettle();
 }
 

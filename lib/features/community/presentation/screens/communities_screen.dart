@@ -12,7 +12,6 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../events/presentation/screens/events_screen.dart';
 import '../../data/models/community.dart';
 import '../providers/communities_provider.dart';
-import '../providers/community_repository_providers.dart';
 import '../providers/community_session_provider.dart';
 import '../widgets/community_card.dart';
 import '../widgets/community_messages.dart';
@@ -116,7 +115,6 @@ class _CommunitiesScreenState extends ConsumerState<CommunitiesScreen> {
           ),
         ),
         // DEV ONLY: remove when login is ready
-        if (useMockCommunity) const DevUserSwitcher(),
         const ThemeToggleButton(),
       ],
     );

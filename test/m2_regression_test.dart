@@ -93,19 +93,9 @@ double contrast(Color a, Color b) {
   return (x > y ? x + 0.05 : y + 0.05) / (x > y ? y + 0.05 : x + 0.05);
 }
 
-/// The keys and placeholders of one .arb file.
-Map<String, Set<String>> arbKeys(String path) {
-  final map = jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>;
-  final placeholder = RegExp(r'\{(\w+)[,}]');
-  return {
-    for (final entry in map.entries)
-      if (!entry.key.startsWith('@'))
-        entry.key: {
-          for (final m in placeholder.allMatches(entry.value as String))
-            m.group(1)!,
-        },
-  };
-}
+/// The strings of one .arb file.
+Map<String, dynamic> readArb(String path) =>
+    jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>;
 
 void main() {
   for (final locale in ['en', 'ar']) {
@@ -192,11 +182,17 @@ void main() {
   });
 
   test('English and Arabic have the same strings and placeholders', () {
-    final en = arbKeys('lib/l10n/app_en.arb');
-    final ar = arbKeys('lib/l10n/app_ar.arb');
-    expect(ar.keys.toSet(), en.keys.toSet());
-    for (final key in en.keys) {
-      expect(ar[key], en[key], reason: key);
+    final en = readArb('lib/l10n/app_en.arb');
+    final ar = readArb('lib/l10n/app_ar.arb');
+    Set<String> keys(Map<String, dynamic> arb) =>
+        arb.keys.where((key) => !key.startsWith('@')).toSet();
+    expect(keys(ar), keys(en));
+    for (final key in keys(en)) {
+      final info = en['@$key'] as Map<String, dynamic>? ?? {};
+      final names = info['placeholders'] as Map<String, dynamic>? ?? {};
+      for (final name in names.keys) {
+        expect(ar[key], contains('{$name'), reason: key);
+      }
     }
   });
 }

@@ -623,18 +623,6 @@ abstract class AppLocalizations {
   /// **'Your reviews'**
   String get yourReviews;
 
-  /// No description provided for @testAs.
-  ///
-  /// In en, this message translates to:
-  /// **'Test as'**
-  String get testAs;
-
-  /// No description provided for @nowTestingAs.
-  ///
-  /// In en, this message translates to:
-  /// **'Now testing as {name}'**
-  String nowTestingAs(String name);
-
   /// No description provided for @darkMode.
   ///
   /// In en, this message translates to:
@@ -1096,6 +1084,684 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reserved for you, not handed over yet'**
   String get reservedForYou;
+
+  /// No description provided for @onboardingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you love?'**
+  String get onboardingTitle;
+
+  /// No description provided for @onboardingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a few hobbies and we\'ll fill your feed with things you\'ll like.'**
+  String get onboardingSubtitle;
+
+  /// No description provided for @onboardingSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing picked yet} =1{1 hobby picked} other{{count} hobbies picked}}'**
+  String onboardingSelected(int count);
+
+  /// No description provided for @onboardingSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onboardingSkip;
+
+  /// No description provided for @onboardingNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get onboardingNext;
+
+  /// No description provided for @onboardingSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your hobbies are saved.'**
+  String get onboardingSaved;
+
+  /// No description provided for @noHobbies.
+  ///
+  /// In en, this message translates to:
+  /// **'No hobbies to show yet.'**
+  String get noHobbies;
+
+  /// No description provided for @discoverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover a hobby'**
+  String get discoverTitle;
+
+  /// No description provided for @discoverSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Beginner guides with first steps and real costs.'**
+  String get discoverSubtitle;
+
+  /// No description provided for @difficultyEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy'**
+  String get difficultyEasy;
+
+  /// No description provided for @difficultyMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get difficultyMedium;
+
+  /// No description provided for @difficultyHard.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard'**
+  String get difficultyHard;
+
+  /// No description provided for @costRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{min} – {max}'**
+  String costRange(String min, String max);
+
+  /// No description provided for @noGuides.
+  ///
+  /// In en, this message translates to:
+  /// **'No guides at this level yet.'**
+  String get noGuides;
+
+  /// No description provided for @noGuideYet.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no guide for this hobby yet.'**
+  String get noGuideYet;
+
+  /// No description provided for @guideFirstSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'First steps'**
+  String get guideFirstSteps;
+
+  /// No description provided for @guideWhatYouNeed.
+  ///
+  /// In en, this message translates to:
+  /// **'What you need'**
+  String get guideWhatYouNeed;
+
+  /// No description provided for @guideLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get guideLevel;
+
+  /// No description provided for @guideCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting cost'**
+  String get guideCost;
+
+  /// No description provided for @guideItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Items'**
+  String get guideItems;
+
+  /// No description provided for @essential.
+  ///
+  /// In en, this message translates to:
+  /// **'Essential'**
+  String get essential;
+
+  /// No description provided for @niceToHave.
+  ///
+  /// In en, this message translates to:
+  /// **'Nice to have'**
+  String get niceToHave;
+
+  /// No description provided for @aboutPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'about {price}'**
+  String aboutPrice(String price);
+
+  /// No description provided for @buildStarterKit.
+  ///
+  /// In en, this message translates to:
+  /// **'Build a starter kit'**
+  String get buildStarterKit;
+
+  /// No description provided for @visitCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit the community'**
+  String get visitCommunity;
+
+  /// No description provided for @starterKitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Starter kit'**
+  String get starterKitTitle;
+
+  /// No description provided for @starterKitIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a hobby and a budget. We\'ll build a kit from real items on the marketplace.'**
+  String get starterKitIntro;
+
+  /// No description provided for @kitHobby.
+  ///
+  /// In en, this message translates to:
+  /// **'Hobby'**
+  String get kitHobby;
+
+  /// No description provided for @kitHobbyRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a hobby'**
+  String get kitHobbyRequired;
+
+  /// No description provided for @kitBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget (EGP)'**
+  String get kitBudget;
+
+  /// No description provided for @kitBudgetInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a budget above 0'**
+  String get kitBudgetInvalid;
+
+  /// No description provided for @kitBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Build my kit'**
+  String get kitBuild;
+
+  /// No description provided for @kitTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{total} of {budget}'**
+  String kitTotal(String total, String budget);
+
+  /// No description provided for @kitLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left'**
+  String kitLeft(String amount);
+
+  /// No description provided for @kitFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Found on the marketplace'**
+  String get kitFound;
+
+  /// No description provided for @kitStillNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Still needed'**
+  String get kitStillNeeded;
+
+  /// No description provided for @kitNotListed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not on the marketplace within your budget yet'**
+  String get kitNotListed;
+
+  /// No description provided for @kitNothingFits.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing on the marketplace fits this budget yet. Try a higher budget.'**
+  String get kitNothingFits;
+
+  /// No description provided for @kitNoItems.
+  ///
+  /// In en, this message translates to:
+  /// **'This hobby has no starter list yet.'**
+  String get kitNoItems;
+
+  /// No description provided for @kitStartHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your kit will appear here.'**
+  String get kitStartHint;
+
+  /// No description provided for @feedEditHobbies.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit my hobbies'**
+  String get feedEditHobbies;
+
+  /// No description provided for @feedPickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what you love'**
+  String get feedPickTitle;
+
+  /// No description provided for @feedPickBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your hobbies to get items, communities and events made for you.'**
+  String get feedPickBody;
+
+  /// No description provided for @feedPickButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick hobbies'**
+  String get feedPickButton;
+
+  /// No description provided for @feedDiscoverBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Guides for beginners'**
+  String get feedDiscoverBody;
+
+  /// No description provided for @feedKitBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Start on a budget'**
+  String get feedKitBody;
+
+  /// No description provided for @feedForYou.
+  ///
+  /// In en, this message translates to:
+  /// **'For you'**
+  String get feedForYou;
+
+  /// No description provided for @feedNoListings.
+  ///
+  /// In en, this message translates to:
+  /// **'No items for your hobbies yet.'**
+  String get feedNoListings;
+
+  /// No description provided for @feedCommunities.
+  ///
+  /// In en, this message translates to:
+  /// **'Your communities'**
+  String get feedCommunities;
+
+  /// No description provided for @feedUpcomingEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming events'**
+  String get feedUpcomingEvents;
+
+  /// No description provided for @feedNoEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'No upcoming events yet.'**
+  String get feedNoEvents;
+
+  /// No description provided for @feedFromCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'From the community'**
+  String get feedFromCommunity;
+
+  /// No description provided for @feedNoPosts.
+  ///
+  /// In en, this message translates to:
+  /// **'No posts yet.'**
+  String get feedNoPosts;
+
+  /// No description provided for @eventWorkshop.
+  ///
+  /// In en, this message translates to:
+  /// **'Workshop'**
+  String get eventWorkshop;
+
+  /// No description provided for @eventMeetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Meetup'**
+  String get eventMeetup;
+
+  /// No description provided for @eventSpotsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Full} =1{1 spot left} other{{count} spots left}}'**
+  String eventSpotsLeft(int count);
+
+  /// No description provided for @logIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in'**
+  String get logIn;
+
+  /// No description provided for @signUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get signUp;
+
+  /// No description provided for @logOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out'**
+  String get logOut;
+
+  /// No description provided for @welcomeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get welcomeBack;
+
+  /// No description provided for @joinHobiverse.
+  ///
+  /// In en, this message translates to:
+  /// **'Join Hobiverse'**
+  String get joinHobiverse;
+
+  /// No description provided for @email.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get email;
+
+  /// No description provided for @password.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get password;
+
+  /// No description provided for @confirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get confirmPassword;
+
+  /// No description provided for @fullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get fullName;
+
+  /// No description provided for @username.
+  ///
+  /// In en, this message translates to:
+  /// **'Username'**
+  String get username;
+
+  /// No description provided for @noAccountYet.
+  ///
+  /// In en, this message translates to:
+  /// **'New here? Create an account'**
+  String get noAccountYet;
+
+  /// No description provided for @haveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? Log in'**
+  String get haveAccount;
+
+  /// No description provided for @enterValidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email'**
+  String get enterValidEmail;
+
+  /// No description provided for @passwordTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 6 characters'**
+  String get passwordTooShort;
+
+  /// No description provided for @passwordsDontMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The passwords don\'t match'**
+  String get passwordsDontMatch;
+
+  /// No description provided for @enterYourName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your name'**
+  String get enterYourName;
+
+  /// No description provided for @usernameRule.
+  ///
+  /// In en, this message translates to:
+  /// **'3–20 letters, numbers or _'**
+  String get usernameRule;
+
+  /// No description provided for @confirmEmailSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email to confirm your account, then log in.'**
+  String get confirmEmailSent;
+
+  /// No description provided for @logOutQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out of Hobiverse?'**
+  String get logOutQuestion;
+
+  /// No description provided for @showPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get showPassword;
+
+  /// No description provided for @hidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get hidePassword;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profileTitle;
+
+  /// No description provided for @editProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get editProfile;
+
+  /// No description provided for @bio.
+  ///
+  /// In en, this message translates to:
+  /// **'About you'**
+  String get bio;
+
+  /// No description provided for @bioTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it under 160 characters'**
+  String get bioTooLong;
+
+  /// No description provided for @changePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Change photo'**
+  String get changePhoto;
+
+  /// No description provided for @profileSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile saved'**
+  String get profileSaved;
+
+  /// No description provided for @profileNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find your profile.'**
+  String get profileNotFound;
+
+  /// No description provided for @notSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get notSet;
+
+  /// No description provided for @statListings.
+  ///
+  /// In en, this message translates to:
+  /// **'Listings'**
+  String get statListings;
+
+  /// No description provided for @statRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get statRating;
+
+  /// No description provided for @statReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No reviews yet} =1{1 review} other{{count} reviews}}'**
+  String statReviews(int count);
+
+  /// No description provided for @memberSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Member since'**
+  String get memberSince;
+
+  /// No description provided for @useMyLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my location'**
+  String get useMyLocation;
+
+  /// No description provided for @locationOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on location on your phone, then try again.'**
+  String get locationOff;
+
+  /// No description provided for @locationDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow Hobiverse to use your location in your phone settings.'**
+  String get locationDenied;
+
+  /// No description provided for @locationFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Found you in {place}'**
+  String locationFound(String place);
+
+  /// No description provided for @messagesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get messagesTitle;
+
+  /// No description provided for @noChatsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No chats yet. Tap Message on a listing to start one.'**
+  String get noChatsYet;
+
+  /// No description provided for @sayHello.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet. Say hello!'**
+  String get sayHello;
+
+  /// No description provided for @typeMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a message…'**
+  String get typeMessage;
+
+  /// No description provided for @sendMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get sendMessage;
+
+  /// No description provided for @aboutListing.
+  ///
+  /// In en, this message translates to:
+  /// **'About: {title}'**
+  String aboutListing(String title);
+
+  /// No description provided for @hobiverseUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Hobiverse user'**
+  String get hobiverseUser;
+
+  /// No description provided for @noMessagesInChat.
+  ///
+  /// In en, this message translates to:
+  /// **'New chat'**
+  String get noMessagesInChat;
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationsTitle;
+
+  /// No description provided for @markAllRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all read'**
+  String get markAllRead;
+
+  /// No description provided for @noNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications yet.'**
+  String get noNotifications;
+
+  /// No description provided for @notificationDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification deleted'**
+  String get notificationDeleted;
+
+  /// No description provided for @openSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'This opens once that part of the app is ready.'**
+  String get openSoon;
+
+  /// No description provided for @notifMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} sent you a message'**
+  String notifMessage(String name);
+
+  /// No description provided for @notifOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer update from {name}'**
+  String notifOffer(String name);
+
+  /// No description provided for @notifComment.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} commented on your post'**
+  String notifComment(String name);
+
+  /// No description provided for @notifLike.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} liked your post'**
+  String notifLike(String name);
+
+  /// No description provided for @notifFollow.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} started following you'**
+  String notifFollow(String name);
+
+  /// No description provided for @notifRsvp.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is going to your event'**
+  String notifRsvp(String name);
+
+  /// No description provided for @notifReview.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} left you a review'**
+  String notifReview(String name);
 
   /// No description provided for @communitiesTitle.
   ///
@@ -1624,12 +2290,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} going'**
   String eventGoingCount(int count);
-
-  /// No description provided for @eventSpotsLeft.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 spot left} other{{count} spots left}}'**
-  String eventSpotsLeft(int count);
 
   /// No description provided for @eventFull.
   ///

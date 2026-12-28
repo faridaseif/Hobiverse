@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hobiverse/features/auth/presentation/providers/auth_provider.dart';
 import 'package:hobiverse/features/marketplace/data/repositories/mock_marketplace_repository.dart';
 import 'package:hobiverse/features/marketplace/presentation/providers/marketplace_repository_provider.dart';
 import 'package:hobiverse/features/marketplace/presentation/providers/saved_listings_provider.dart';
@@ -91,7 +92,7 @@ void main() {
     expect(find.text('Follow'), findsOneWidget);
   });
 
-  testWidgets('"Test as" changes who owns what', (tester) async {
+  testWidgets('switching user changes who owns what', (tester) async {
     tester.view.physicalSize = const Size(360, 720);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -114,12 +115,9 @@ void main() {
     expect(repository.currentUserId, 'user-farida');
     expect(find.text('Stand mixer, 5 litre bowl'), findsNothing); // her own
 
-    await tester.tap(find.byTooltip('Test as'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(ListTile, 'Omar'));
+    container.read(authProvider.notifier).testAs('user-omar');
     await tester.pumpAndSettle();
 
-    expect(find.text('Now testing as Omar'), findsOneWidget);
     expect(repository.currentUserId, 'user-omar');
     expect(container.read(marketplaceRepositoryProvider), same(repository));
     expect(find.text('Stand mixer, 5 litre bowl'), findsWidgets);

@@ -299,14 +299,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get yourReviews => 'Your reviews';
 
   @override
-  String get testAs => 'Test as';
-
-  @override
-  String nowTestingAs(String name) {
-    return 'Now testing as $name';
-  }
-
-  @override
   String get darkMode => 'Dark mode';
 
   @override
@@ -548,6 +540,406 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reservedForYou => 'Reserved for you, not handed over yet';
+
+  @override
+  String get onboardingTitle => 'What do you love?';
+
+  @override
+  String get onboardingSubtitle =>
+      'Pick a few hobbies and we\'ll fill your feed with things you\'ll like.';
+
+  @override
+  String onboardingSelected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hobbies picked',
+      one: '1 hobby picked',
+      zero: 'Nothing picked yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onboardingSkip => 'Skip';
+
+  @override
+  String get onboardingNext => 'Next';
+
+  @override
+  String get onboardingSaved => 'Your hobbies are saved.';
+
+  @override
+  String get noHobbies => 'No hobbies to show yet.';
+
+  @override
+  String get discoverTitle => 'Discover a hobby';
+
+  @override
+  String get discoverSubtitle =>
+      'Beginner guides with first steps and real costs.';
+
+  @override
+  String get difficultyEasy => 'Easy';
+
+  @override
+  String get difficultyMedium => 'Medium';
+
+  @override
+  String get difficultyHard => 'Hard';
+
+  @override
+  String costRange(String min, String max) {
+    return '$min – $max';
+  }
+
+  @override
+  String get noGuides => 'No guides at this level yet.';
+
+  @override
+  String get noGuideYet => 'There is no guide for this hobby yet.';
+
+  @override
+  String get guideFirstSteps => 'First steps';
+
+  @override
+  String get guideWhatYouNeed => 'What you need';
+
+  @override
+  String get guideLevel => 'Level';
+
+  @override
+  String get guideCost => 'Starting cost';
+
+  @override
+  String get guideItems => 'Items';
+
+  @override
+  String get essential => 'Essential';
+
+  @override
+  String get niceToHave => 'Nice to have';
+
+  @override
+  String aboutPrice(String price) {
+    return 'about $price';
+  }
+
+  @override
+  String get buildStarterKit => 'Build a starter kit';
+
+  @override
+  String get visitCommunity => 'Visit the community';
+
+  @override
+  String get starterKitTitle => 'Starter kit';
+
+  @override
+  String get starterKitIntro =>
+      'Pick a hobby and a budget. We\'ll build a kit from real items on the marketplace.';
+
+  @override
+  String get kitHobby => 'Hobby';
+
+  @override
+  String get kitHobbyRequired => 'Pick a hobby';
+
+  @override
+  String get kitBudget => 'Budget (EGP)';
+
+  @override
+  String get kitBudgetInvalid => 'Enter a budget above 0';
+
+  @override
+  String get kitBuild => 'Build my kit';
+
+  @override
+  String kitTotal(String total, String budget) {
+    return '$total of $budget';
+  }
+
+  @override
+  String kitLeft(String amount) {
+    return '$amount left';
+  }
+
+  @override
+  String get kitFound => 'Found on the marketplace';
+
+  @override
+  String get kitStillNeeded => 'Still needed';
+
+  @override
+  String get kitNotListed => 'Not on the marketplace within your budget yet';
+
+  @override
+  String get kitNothingFits =>
+      'Nothing on the marketplace fits this budget yet. Try a higher budget.';
+
+  @override
+  String get kitNoItems => 'This hobby has no starter list yet.';
+
+  @override
+  String get kitStartHint => 'Your kit will appear here.';
+
+  @override
+  String get feedEditHobbies => 'Edit my hobbies';
+
+  @override
+  String get feedPickTitle => 'Tell us what you love';
+
+  @override
+  String get feedPickBody =>
+      'Pick your hobbies to get items, communities and events made for you.';
+
+  @override
+  String get feedPickButton => 'Pick hobbies';
+
+  @override
+  String get feedDiscoverBody => 'Guides for beginners';
+
+  @override
+  String get feedKitBody => 'Start on a budget';
+
+  @override
+  String get feedForYou => 'For you';
+
+  @override
+  String get feedNoListings => 'No items for your hobbies yet.';
+
+  @override
+  String get feedCommunities => 'Your communities';
+
+  @override
+  String get feedUpcomingEvents => 'Upcoming events';
+
+  @override
+  String get feedNoEvents => 'No upcoming events yet.';
+
+  @override
+  String get feedFromCommunity => 'From the community';
+
+  @override
+  String get feedNoPosts => 'No posts yet.';
+
+  @override
+  String get eventWorkshop => 'Workshop';
+
+  @override
+  String get eventMeetup => 'Meetup';
+
+  @override
+  String eventSpotsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count spots left',
+      one: '1 spot left',
+      zero: 'Full',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get logIn => 'Log in';
+
+  @override
+  String get signUp => 'Create account';
+
+  @override
+  String get logOut => 'Log out';
+
+  @override
+  String get welcomeBack => 'Welcome back';
+
+  @override
+  String get joinHobiverse => 'Join Hobiverse';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get confirmPassword => 'Confirm password';
+
+  @override
+  String get fullName => 'Full name';
+
+  @override
+  String get username => 'Username';
+
+  @override
+  String get noAccountYet => 'New here? Create an account';
+
+  @override
+  String get haveAccount => 'Already have an account? Log in';
+
+  @override
+  String get enterValidEmail => 'Enter a valid email';
+
+  @override
+  String get passwordTooShort => 'Use at least 6 characters';
+
+  @override
+  String get passwordsDontMatch => 'The passwords don\'t match';
+
+  @override
+  String get enterYourName => 'Enter your name';
+
+  @override
+  String get usernameRule => '3–20 letters, numbers or _';
+
+  @override
+  String get confirmEmailSent =>
+      'Check your email to confirm your account, then log in.';
+
+  @override
+  String get logOutQuestion => 'Log out of Hobiverse?';
+
+  @override
+  String get showPassword => 'Show password';
+
+  @override
+  String get hidePassword => 'Hide password';
+
+  @override
+  String get profileTitle => 'Profile';
+
+  @override
+  String get editProfile => 'Edit profile';
+
+  @override
+  String get bio => 'About you';
+
+  @override
+  String get bioTooLong => 'Keep it under 160 characters';
+
+  @override
+  String get changePhoto => 'Change photo';
+
+  @override
+  String get profileSaved => 'Profile saved';
+
+  @override
+  String get profileNotFound => 'We couldn\'t find your profile.';
+
+  @override
+  String get notSet => 'Not set';
+
+  @override
+  String get statListings => 'Listings';
+
+  @override
+  String get statRating => 'Rating';
+
+  @override
+  String statReviews(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reviews',
+      one: '1 review',
+      zero: 'No reviews yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get memberSince => 'Member since';
+
+  @override
+  String get useMyLocation => 'Use my location';
+
+  @override
+  String get locationOff => 'Turn on location on your phone, then try again.';
+
+  @override
+  String get locationDenied =>
+      'Allow Hobiverse to use your location in your phone settings.';
+
+  @override
+  String locationFound(String place) {
+    return 'Found you in $place';
+  }
+
+  @override
+  String get messagesTitle => 'Messages';
+
+  @override
+  String get noChatsYet =>
+      'No chats yet. Tap Message on a listing to start one.';
+
+  @override
+  String get sayHello => 'No messages yet. Say hello!';
+
+  @override
+  String get typeMessage => 'Write a message…';
+
+  @override
+  String get sendMessage => 'Send';
+
+  @override
+  String aboutListing(String title) {
+    return 'About: $title';
+  }
+
+  @override
+  String get hobiverseUser => 'Hobiverse user';
+
+  @override
+  String get noMessagesInChat => 'New chat';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get markAllRead => 'Mark all read';
+
+  @override
+  String get noNotifications => 'No notifications yet.';
+
+  @override
+  String get notificationDeleted => 'Notification deleted';
+
+  @override
+  String get openSoon => 'This opens once that part of the app is ready.';
+
+  @override
+  String notifMessage(String name) {
+    return '$name sent you a message';
+  }
+
+  @override
+  String notifOffer(String name) {
+    return 'Offer update from $name';
+  }
+
+  @override
+  String notifComment(String name) {
+    return '$name commented on your post';
+  }
+
+  @override
+  String notifLike(String name) {
+    return '$name liked your post';
+  }
+
+  @override
+  String notifFollow(String name) {
+    return '$name started following you';
+  }
+
+  @override
+  String notifRsvp(String name) {
+    return '$name is going to your event';
+  }
+
+  @override
+  String notifReview(String name) {
+    return '$name left you a review';
+  }
 
   @override
   String get communitiesTitle => 'Communities';
@@ -877,17 +1269,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String eventGoingCount(int count) {
     return '$count going';
-  }
-
-  @override
-  String eventSpotsLeft(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count spots left',
-      one: '1 spot left',
-    );
-    return '$_temp0';
   }
 
   @override

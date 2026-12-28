@@ -4,7 +4,7 @@ import 'package:hobiverse/core/constants/enums.dart';
 import 'package:hobiverse/features/marketplace/data/models/offer.dart';
 import 'package:hobiverse/features/marketplace/data/repositories/mock_marketplace_data.dart';
 import 'package:hobiverse/features/marketplace/data/repositories/mock_marketplace_repository.dart';
-import 'package:hobiverse/features/marketplace/presentation/providers/mock_user_provider.dart';
+import 'package:hobiverse/features/auth/presentation/providers/auth_provider.dart';
 import 'package:hobiverse/features/marketplace/presentation/screens/listing_details_screen.dart';
 import 'package:hobiverse/features/marketplace/presentation/screens/my_offers_screen.dart';
 import 'package:material_ui/material_ui.dart';
@@ -112,8 +112,8 @@ void main() {
     // What "Test as" does.
     _user = mockSalma;
     ProviderScope.containerOf(tester.element(find.byType(MyOffersScreen)))
-        .read(mockUserProvider.notifier)
-        .select(mockSalma);
+        .read(authProvider.notifier)
+        .testAs(mockSalma);
     await tester.pumpAndSettle();
 
     expect(find.text('Youssef'), findsNothing);

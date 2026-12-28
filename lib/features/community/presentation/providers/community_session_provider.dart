@@ -8,10 +8,6 @@ import '../../../marketplace/presentation/providers/current_user_provider.dart';
 import '../../../marketplace/presentation/providers/governorate_options_provider.dart';
 import '../../../marketplace/presentation/providers/hobby_options_provider.dart';
 
-/// The "Test as" button. TEMPORARY: M1's widget until M4's login is ready.
-export '../../../marketplace/presentation/widgets/dev_user_switcher.dart'
-    show DevUserSwitcher;
-
 /// Picks compressed photos (imageQuality 70, maxWidth 1080).
 /// TEMPORARY: M1's picker; tests replace it with a fake.
 export '../../../marketplace/presentation/providers/photo_picker_provider.dart'
@@ -24,7 +20,7 @@ export '../../../marketplace/data/models/governorate_option.dart'
 export '../../../marketplace/data/models/hobby_option.dart' show HobbyOption;
 
 /// The signed-in user's id ('' when nobody is signed in).
-/// TEMPORARY: comes from M1's "Test as" user until M4's AuthRepository is ready.
+/// Follows M4's sign-in (through M1's provider).
 final communityCurrentUserProvider = Provider<String>((ref) {
   return ref.watch(currentUserIdProvider);
 });
