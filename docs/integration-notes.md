@@ -32,7 +32,8 @@ migration, policy or Edge Function was changed.
 - The profile has My events, My community page and a language switch. Theme and language are remembered (`shared_preferences`, already used by Supabase, is now a direct dependency).
 - A chat shows the item it is about, and tapping the name opens the member's page.
 - Tab names are translated. The Android release build has the internet permission.
-- `useMockCommunity` and `useMockEvents` follow `useMockData` in `lib/core/config/app_mode.dart`.
+- `useMockCommunity` and `useMockEvents` follow `useMockData` in `lib/core/config/app_mode.dart`. It is false in the app and true only in automated tests.
+- `EventsRepository.updateEvent` lets the organizer change an event.
 
 ## The look: a hobby club
 Each hobby is a club with its own color, icon and pattern. Get them with
@@ -52,3 +53,9 @@ Each hobby is a club with its own color, icon and pattern. Get them with
 - Use `colorScheme.primary` for small accent text. `AppColors.terracotta` is too light for it.
 - Headings use Baloo Bhaijaan 2 and body text uses Cairo. Both cover Arabic.
 - New screens go in `test/screens_fit_test.dart`. It checks a 320 px phone in both languages, both themes and with large text.
+
+## Real backend
+- M1: `ListingsRepository.getListings` has an `offset`, and the marketplace has "Show more".
+- M4: `ChatRepository` has `sendPhoto` and `getPhotoLink` (private bucket, one-day signed links). The inbox updates when a message arrives, and messages that arrive in an open chat are marked read.
+- M4: `SessionScope` (lib/core/widgets) rebuilds all state after signing out, so one account's data, filters and searches never show to the next.
+- Sample data is in Supabase (`docs/seed-data.md`). `tool/seed.dart` never edits or deletes existing rows.

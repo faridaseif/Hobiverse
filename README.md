@@ -8,8 +8,8 @@ the core setup and empty feature modules, ready for the 4 members to work in par
 ## First-time setup
 1. Install Flutter 3.47 or newer (stable).
 2. Copy `.env.example` to `.env` and fill in the Supabase URL and publishable key.
-   While `useMockData` is true (lib/core/config/app_mode.dart) the app shows sample
-   data and never contacts Supabase.
+   The app always uses the real database. Only the automated tests use the in-memory
+   sample data (test/flutter_test_config.dart).
 3. Install the packages: `dart tool/dev.dart setup`
 
 ## Everyday commands
@@ -19,6 +19,8 @@ the core setup and empty feature modules, ready for the 4 members to work in par
 | `dart tool/dev.dart serve` | For any browser, at http://localhost:5050. Wait for "is being served"; restart it to see changes |
 | `dart tool/dev.dart l10n` | Regenerates the texts after you edit an `.arb` file |
 | `dart tool/dev.dart check` | Format, analyze and test: run it before you share |
+| `flutter test --no-pub test_live` | Tests the real database with tester1 and tester2 (needs `.env.seed`), then cleans up |
+| `dart tool/seed.dart` | Shows which sample data is missing in Supabase; `--apply` adds it (needs `.env.seed`) |
 | `flutter run` | Runs on a connected Android phone |
 
 Use these instead of plain `flutter pub get` or `flutter gen-l10n`: some Flutter
