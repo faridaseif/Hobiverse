@@ -10,7 +10,9 @@ import '../../data/repositories/supabase_auth_repository.dart';
 /// The auth repository: the mock one in mock mode, else Supabase.
 final authRepositoryProvider = Provider<AuthRepository>((ref) {
   if (useMockData) return MockAuthRepository();
-  return SupabaseAuthRepository(ref.watch(supabaseProvider));
+  final repository = SupabaseAuthRepository(ref.watch(supabaseProvider));
+  ref.onDispose(repository.dispose);
+  return repository;
 });
 
 /// The signed-in user's id, or null when nobody is signed in.
@@ -53,6 +55,11 @@ class AuthNotifier extends Notifier<String?> {
     state = repository.currentUserId;
     return signedIn;
   }
+
+  /// Emails a new confirmation link. Throws an Exception with a message when
+  /// it fails.
+  Future<void> resendConfirmation(String email) =>
+      ref.read(authRepositoryProvider).resendConfirmation(email);
 
   /// Signs out. The router then shows the login screen.
   Future<void> signOut() async {

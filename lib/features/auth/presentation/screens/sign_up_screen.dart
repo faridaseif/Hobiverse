@@ -9,6 +9,7 @@ import '../providers/auth_provider.dart';
 import '../widgets/auth_header.dart';
 import '../widgets/auth_helpers.dart';
 import '../widgets/password_field.dart';
+import 'confirm_email_screen.dart';
 
 /// Creates an account. The database trigger makes the profile row from
 /// the name and username given here.
@@ -40,7 +41,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
   }
 
   // Checks the form, then creates the account. When Supabase asks for an
-  // email confirmation first, says so and goes back to the login screen.
+  // email confirmation first, the "Check your email" screen takes over.
   Future<void> _signUp() async {
     if (!_formKey.currentState!.validate()) return;
     final messenger = ScaffoldMessenger.of(context);
@@ -56,8 +57,14 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
           );
       // When signed in, the router replaces this screen with the app.
       if (!signedIn) {
-        messenger.showSnackBar(SnackBar(content: Text(l10n.confirmEmailSent)));
-        navigator.pop();
+        navigator.pushReplacement(
+          MaterialPageRoute(
+            builder: (_) => ConfirmEmailScreen(
+              email: _email.text.trim(),
+              justSent: true,
+            ),
+          ),
+        );
       }
     } catch (e) {
       messenger.showSnackBar(SnackBar(content: Text(authErrorText(l10n, e))));

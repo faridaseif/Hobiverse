@@ -8,6 +8,7 @@ import '../../features/chat/presentation/screens/conversations_screen.dart';
 import '../../features/community/presentation/screens/communities_screen.dart';
 import '../../features/feed/presentation/screens/feed_screen.dart';
 import '../../features/marketplace/presentation/screens/marketplace_screen.dart';
+import '../../features/onboarding/presentation/widgets/onboarding_gate.dart';
 import '../../features/profile/presentation/screens/profile_screen.dart';
 import 'routes.dart';
 import 'scaffold_with_nav_bar.dart';
@@ -30,13 +31,18 @@ final routerProvider = Provider<GoRouter>((ref) {
       if (signedIn && atLogin) return Routes.feed;
       return null;
     },
+    // An address the app doesn't have, for example the one an expired email
+    // link leaves behind, opens the feed (or the login screen).
+    onException: (_, __, router) => router.go(Routes.feed),
     routes: [
       GoRoute(path: Routes.login, builder: (_, __) => const LoginScreen()),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => ScaffoldWithNavBar(shell: shell),
         branches: [
           StatefulShellBranch(routes: [
-            GoRoute(path: Routes.feed, builder: (_, __) => const FeedScreen())
+            GoRoute(
+                path: Routes.feed,
+                builder: (_, __) => const OnboardingGate(child: FeedScreen()))
           ]),
           StatefulShellBranch(routes: [
             GoRoute(

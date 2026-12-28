@@ -7,10 +7,13 @@ import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/language_button.dart';
 import '../../../../core/widgets/theme_toggle_button.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../providers/auth_notice_provider.dart';
 import '../providers/auth_provider.dart';
 import '../widgets/auth_header.dart';
 import '../widgets/auth_helpers.dart';
+import '../widgets/auth_notice_card.dart';
 import '../widgets/password_field.dart';
+import 'confirm_email_screen.dart';
 import 'sign_up_screen.dart';
 
 /// Email and password login. The router opens the app once signed in.
@@ -35,6 +38,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     super.dispose();
   }
 
+  // Opens the screen that sends the confirmation link again.
+  void _openConfirmEmail() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => ConfirmEmailScreen(email: _email.text.trim()),
+      ),
+    );
+  }
+
   // Checks the form, then signs in. Errors show in a SnackBar.
   Future<void> _logIn() async {
     if (!_formKey.currentState!.validate()) return;
@@ -45,6 +58,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       await ref.read(authProvider.notifier).signIn(_email.text, _password.text);
     } catch (e) {
       messenger.showSnackBar(SnackBar(content: Text(authErrorText(l10n, e))));
+      if (mounted && isEmailNotConfirmed(e)) _openConfirmEmail();
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
@@ -54,6 +68,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final notice = ref.watch(authNoticeProvider);
     return Scaffold(
       body: SafeArea(
         child: Center(
@@ -73,6 +88,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     const SizedBox(height: AppSpacing.sm),
                     AuthHeader(title: l10n.welcomeBack),
                     const SizedBox(height: AppSpacing.md),
+                    if (notice != null)
+                      AuthNoticeCard(
+                        notice: notice,
+                        onNewLink: _openConfirmEmail,
+                      ),
                     TextFormField(
                       controller: _email,
                       keyboardType: TextInputType.emailAddress,

@@ -79,9 +79,7 @@ void main() {
     await type(tester, 'Password', 'secret12');
     await type(tester, 'Confirm password', 'secret12');
     await tap(tester, find.text('Create account').last);
-    expect(find.byType(FeedScreen), findsOneWidget);
-
-    await tap(tester, find.text('Pick hobbies'));
+    // The hobby picker opens by itself for a new account.
     await tap(tester, find.text('LEGO'));
     await tap(tester, find.text('Next'));
     expect(find.text('Your communities'), findsOneWidget);

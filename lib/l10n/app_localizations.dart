@@ -1511,8 +1511,68 @@ abstract class AppLocalizations {
   /// No description provided for @confirmEmailSent.
   ///
   /// In en, this message translates to:
-  /// **'Check your email to confirm your account, then log in.'**
+  /// **'We sent you a link. Open it on this device to confirm your email. Nothing there? Look in the spam folder too.'**
   String get confirmEmailSent;
+
+  /// No description provided for @confirmEmailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email'**
+  String get confirmEmailTitle;
+
+  /// No description provided for @confirmEmailHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the email you signed up with and we\'ll send a new link. If you already confirmed it, just log in.'**
+  String get confirmEmailHelp;
+
+  /// No description provided for @sendNewLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a new link'**
+  String get sendNewLink;
+
+  /// No description provided for @sendAgainIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Send again in {seconds} s'**
+  String sendAgainIn(int seconds);
+
+  /// No description provided for @newLinkSent.
+  ///
+  /// In en, this message translates to:
+  /// **'If this account still needs confirming, a new link is on its way.'**
+  String get newLinkSent;
+
+  /// No description provided for @backToLogIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to log in'**
+  String get backToLogIn;
+
+  /// No description provided for @linkExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This confirmation link has expired or was already used. If you confirmed your email before, just log in.'**
+  String get linkExpired;
+
+  /// No description provided for @emailConfirmedLogIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your email is confirmed. Log in to continue.'**
+  String get emailConfirmedLogIn;
+
+  /// No description provided for @emailConfirmedWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Your email is confirmed. Welcome to Hobiverse!'**
+  String get emailConfirmedWelcome;
+
+  /// No description provided for @sessionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has ended. Log in again to continue.'**
+  String get sessionExpired;
 
   /// No description provided for @logOutQuestion.
   ///
@@ -2659,6 +2719,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Confirm your email first. Check your inbox.'**
   String get errorEmailNotConfirmed;
+
+  /// No description provided for @errorTooManyEmails.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many tries. Wait a while and try again.'**
+  String get errorTooManyEmails;
+
+  /// No description provided for @errorEmailRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'We can\'t send emails to this address.'**
+  String get errorEmailRefused;
+
+  /// No description provided for @errorNoConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Check your internet and try again.'**
+  String get errorNoConnection;
 
   /// No description provided for @errorUsernameTaken.
   ///

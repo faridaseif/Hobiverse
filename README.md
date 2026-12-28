@@ -28,6 +28,17 @@ versions rewrite `app_localizations.dart` and `analysis_options.yaml`, and this
 puts them back. In widget tests use `appDelegates` (lib/core/config), not
 `AppLocalizations.localizationsDelegates`.
 
+## Confirming an email
+New accounts must open the link in the confirmation email before they can log in.
+- **Keep the app running** when you open the link, on the same address you signed up on
+  (use `serve`, http://localhost:5050, and sign up in your normal browser). If the page
+  can't be reached, the email is still confirmed: start the app and log in.
+- A link works **once**, and only the newest one works. The app explains an old or used
+  link and can send a new one.
+- In another browser the link confirms the email, but you log in yourself.
+- On phones the link is `com.hobiverse.hobiverse://confirm`. It only works when that is in
+  Supabase under Authentication > URL Configuration > Redirect URLs.
+
 ## Folder structure
 ```
 lib/

@@ -14,6 +14,12 @@ String localizedError(AppLocalizations l10n, Object error) {
       return l10n.errorEmailUsed;
     case 'Email not confirmed': // Supabase
       return l10n.errorEmailNotConfirmed;
+    case 'Too many emails':
+      return l10n.errorTooManyEmails;
+    case 'This email cannot be used':
+      return l10n.errorEmailRefused;
+    case 'No connection':
+      return l10n.errorNoConnection;
     case 'This username is taken':
       return l10n.errorUsernameTaken;
     case 'Please sign in first':

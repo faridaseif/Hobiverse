@@ -12,6 +12,9 @@ import 'core/widgets/phone_frame.dart';
 import 'core/widgets/session_scope.dart';
 import 'features/auth/presentation/providers/auth_provider.dart';
 
+/// Lets main() show a message before any screen is known.
+final messengerKey = GlobalKey<ScaffoldMessengerState>();
+
 /// The root widget: themes, languages and the router.
 class HobiverseApp extends ConsumerWidget {
   const HobiverseApp({super.key});
@@ -26,6 +29,7 @@ class HobiverseApp extends ConsumerWidget {
     return MaterialApp.router(
       title: 'Hobiverse',
       debugShowCheckedModeBanner: false,
+      scaffoldMessengerKey: messengerKey,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: ref.watch(themeModeProvider),

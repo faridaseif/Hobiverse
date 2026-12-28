@@ -795,7 +795,41 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get confirmEmailSent =>
-      'شوف إيميلك عشان تأكد حسابك، وبعدين سجّل دخول.';
+      'بعتنالك لينك. افتحه من نفس الجهاز عشان تأكد إيميلك. مش لاقيه؟ بص في الـ Spam كمان.';
+
+  @override
+  String get confirmEmailTitle => 'شوف إيميلك';
+
+  @override
+  String get confirmEmailHelp =>
+      'اكتب الإيميل اللي سجّلت بيه وهنبعتلك لينك جديد. لو أكدته قبل كده، سجّل دخول على طول.';
+
+  @override
+  String get sendNewLink => 'ابعت لينك جديد';
+
+  @override
+  String sendAgainIn(int seconds) {
+    return 'ابعت تاني بعد $seconds ث';
+  }
+
+  @override
+  String get newLinkSent => 'لو الحساب ده لسه محتاج تأكيد، هيوصلك لينك جديد.';
+
+  @override
+  String get backToLogIn => 'ارجع لتسجيل الدخول';
+
+  @override
+  String get linkExpired =>
+      'لينك التأكيد ده انتهى أو اتستخدم قبل كده. لو أكدت إيميلك قبل كده، سجّل دخول على طول.';
+
+  @override
+  String get emailConfirmedLogIn => 'إيميلك اتأكد. سجّل دخول عشان تكمّل.';
+
+  @override
+  String get emailConfirmedWelcome => 'إيميلك اتأكد. أهلاً بيك في Hobiverse!';
+
+  @override
+  String get sessionExpired => 'جلستك انتهت. سجّل دخول تاني عشان تكمّل.';
 
   @override
   String get logOutQuestion => 'عايز تسجّل خروج من هوبيفيرس؟';
@@ -1491,6 +1525,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get errorEmailNotConfirmed => 'أكد إيميلك الأول. بص على الإنبوكس.';
+
+  @override
+  String get errorTooManyEmails => 'محاولات كتير. استنى شوية وجرّب تاني.';
+
+  @override
+  String get errorEmailRefused => 'مش قادرين نبعت إيميلات للعنوان ده.';
+
+  @override
+  String get errorNoConnection => 'مفيش اتصال. اتأكد من النت وجرّب تاني.';
 
   @override
   String get errorUsernameTaken => 'اسم المستخدم ده محجوز.';

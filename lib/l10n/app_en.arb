@@ -342,7 +342,24 @@
   "passwordsDontMatch": "The passwords don't match",
   "enterYourName": "Enter your name",
   "usernameRule": "3–20 letters, numbers or _",
-  "confirmEmailSent": "Check your email to confirm your account, then log in.",
+  "confirmEmailSent": "We sent you a link. Open it on this device to confirm your email. Nothing there? Look in the spam folder too.",
+  "confirmEmailTitle": "Check your email",
+  "confirmEmailHelp": "Enter the email you signed up with and we'll send a new link. If you already confirmed it, just log in.",
+  "sendNewLink": "Send a new link",
+  "sendAgainIn": "Send again in {seconds} s",
+  "@sendAgainIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "newLinkSent": "If this account still needs confirming, a new link is on its way.",
+  "backToLogIn": "Back to log in",
+  "linkExpired": "This confirmation link has expired or was already used. If you confirmed your email before, just log in.",
+  "emailConfirmedLogIn": "Your email is confirmed. Log in to continue.",
+  "emailConfirmedWelcome": "Your email is confirmed. Welcome to Hobiverse!",
+  "sessionExpired": "Your session has ended. Log in again to continue.",
   "logOutQuestion": "Log out of Hobiverse?",
   "showPassword": "Show password",
   "hidePassword": "Hide password",
@@ -736,6 +753,9 @@
   "errorWrongLogin": "Wrong email or password.",
   "errorEmailUsed": "This email already has an account.",
   "errorEmailNotConfirmed": "Confirm your email first. Check your inbox.",
+  "errorTooManyEmails": "Too many tries. Wait a while and try again.",
+  "errorEmailRefused": "We can't send emails to this address.",
+  "errorNoConnection": "No connection. Check your internet and try again.",
   "errorUsernameTaken": "This username is taken.",
   "errorSignInFirst": "Please sign in first.",
   "errorOfferPending": "You already have a pending offer on this listing.",

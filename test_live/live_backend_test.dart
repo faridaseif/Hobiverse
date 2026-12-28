@@ -10,6 +10,8 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hobiverse/core/constants/enums.dart';
+import 'package:hobiverse/features/auth/data/repositories/auth_repository.dart';
+import 'package:hobiverse/features/auth/data/repositories/supabase_auth_repository.dart';
 import 'package:hobiverse/features/chat/data/models/message.dart';
 import 'package:hobiverse/features/chat/data/repositories/supabase_chat_repository.dart';
 import 'package:hobiverse/features/community/data/models/community_exception.dart';
@@ -544,6 +546,46 @@ void main() {
             .from('listing-images')
             .uploadBinary('${a.id}/x.jpg', bytes),
         throwsA(isA<StorageException>()));
+  });
+
+  test('sessions: switch account, renew, end, and a used email', () async {
+    final db = client();
+    final auth = SupabaseAuthRepository(db);
+    final password = env['SEED_USER_PASSWORD']!;
+    await auth.signIn(email: 'tester1@hobiverse.test', password: password);
+    expect(auth.currentUserId, a.id);
+    await auth.signOut();
+    expect(auth.currentUserId, isNull);
+    await auth.signIn(email: 'tester2@hobiverse.test', password: password);
+    expect(auth.currentUserId, b.id);
+    expect((await db.from('profiles').select('id').eq('id', b.id)).length, 1);
+
+    // Renewing keeps the account and gives a new token.
+    final oldToken = db.auth.currentSession!.refreshToken;
+    await db.auth.refreshSession();
+    expect(auth.currentUserId, b.id);
+    expect(db.auth.currentSession!.refreshToken, isNot(oldToken));
+
+    // A token the server does not know ends the session and says why.
+    await expectLater(
+        db.auth.refreshSession('not-a-token'), throwsA(isA<AuthException>()));
+    await pumpEventQueue();
+    expect(auth.currentUserId, isNull);
+    expect(auth.notice, AuthNotice.sessionExpired);
+
+    // tester1's email is confirmed, so this sends no email and adds nothing.
+    await expectLater(
+      auth.signUp(
+        email: 'tester1@hobiverse.test',
+        password: password,
+        username: 'tester1',
+        fullName: 'Tester One',
+      ),
+      throwsA(predicate((e) => '$e'.contains('already has an account'))),
+    );
+    expect(auth.currentUserId, isNull);
+    auth.dispose();
+    await db.dispose();
   });
 
   test('a new sign-in still sees everything; signing out ends it', () async {

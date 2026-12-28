@@ -14,6 +14,10 @@ String? validatePassword(AppLocalizations l10n, String? value) {
   return (value ?? '').length >= 6 ? null : l10n.passwordTooShort;
 }
 
+/// Whether signing in failed because the email is not confirmed yet.
+bool isEmailNotConfirmed(Object error) =>
+    error.toString().contains('Email not confirmed');
+
 /// The error as a message in the user's language.
 String authErrorText(AppLocalizations l10n, Object error) =>
     localizedError(l10n, error);

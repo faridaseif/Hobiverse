@@ -138,6 +138,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(container.read(authProvider), 'user-laila');
     expect(find.byType(SignUpScreen), findsNothing);
+    await tester.tap(find.text('Skip')); // the hobby picker, for a new account
+    await tester.pumpAndSettle();
     expect(find.byType(NavigationBar), findsOneWidget);
   });
 

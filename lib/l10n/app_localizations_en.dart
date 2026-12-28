@@ -784,7 +784,45 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get confirmEmailSent =>
-      'Check your email to confirm your account, then log in.';
+      'We sent you a link. Open it on this device to confirm your email. Nothing there? Look in the spam folder too.';
+
+  @override
+  String get confirmEmailTitle => 'Check your email';
+
+  @override
+  String get confirmEmailHelp =>
+      'Enter the email you signed up with and we\'ll send a new link. If you already confirmed it, just log in.';
+
+  @override
+  String get sendNewLink => 'Send a new link';
+
+  @override
+  String sendAgainIn(int seconds) {
+    return 'Send again in $seconds s';
+  }
+
+  @override
+  String get newLinkSent =>
+      'If this account still needs confirming, a new link is on its way.';
+
+  @override
+  String get backToLogIn => 'Back to log in';
+
+  @override
+  String get linkExpired =>
+      'This confirmation link has expired or was already used. If you confirmed your email before, just log in.';
+
+  @override
+  String get emailConfirmedLogIn =>
+      'Your email is confirmed. Log in to continue.';
+
+  @override
+  String get emailConfirmedWelcome =>
+      'Your email is confirmed. Welcome to Hobiverse!';
+
+  @override
+  String get sessionExpired =>
+      'Your session has ended. Log in again to continue.';
 
   @override
   String get logOutQuestion => 'Log out of Hobiverse?';
@@ -1464,6 +1502,17 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errorEmailNotConfirmed =>
       'Confirm your email first. Check your inbox.';
+
+  @override
+  String get errorTooManyEmails =>
+      'Too many tries. Wait a while and try again.';
+
+  @override
+  String get errorEmailRefused => 'We can\'t send emails to this address.';
+
+  @override
+  String get errorNoConnection =>
+      'No connection. Check your internet and try again.';
 
   @override
   String get errorUsernameTaken => 'This username is taken.';
