@@ -39,6 +39,9 @@ class NotificationIcon extends StatelessWidget {
       case NotificationType.review:
         icon = Icons.star_rounded;
         color = AppColors.olive;
+      case NotificationType.eventReminder:
+        icon = Icons.alarm_rounded;
+        color = AppColors.plum;
     }
     return CircleAvatar(
       radius: AppSizes.avatarRadius,

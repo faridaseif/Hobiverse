@@ -13,6 +13,7 @@ import '../../../community/presentation/screens/community_member_screen.dart';
 import '../../../drafts/presentation/screens/drafts_screen.dart';
 import '../../../events/presentation/screens/my_events_screen.dart';
 import '../../../marketplace/presentation/screens/marketplace_profile_entry.dart';
+import '../../../notifications/presentation/screens/notification_settings_screen.dart';
 
 /// Your listings, events, posts, drafts and checklists as tiles, then the language and log out.
 class ProfileMenu extends ConsumerWidget {
@@ -108,6 +109,16 @@ class ProfileMenu extends ConsumerWidget {
                 leading: const Icon(Icons.language),
                 title: Text(l10n.language),
                 trailing: const LanguageButton(),
+              ),
+              ListTile(
+                leading: const Icon(Icons.notifications_outlined),
+                title: Text(l10n.notifSettingsTitle),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const NotificationSettingsScreen(),
+                  ),
+                ),
               ),
               ListTile(
                 leading: Icon(Icons.logout, color: error),

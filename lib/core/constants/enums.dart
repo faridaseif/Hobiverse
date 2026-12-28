@@ -16,7 +16,8 @@ enum NotificationType {
   like,
   follow,
   rsvp,
-  review
+  review,
+  eventReminder,
 }
 
 enum OfferType { buy, swap, free }

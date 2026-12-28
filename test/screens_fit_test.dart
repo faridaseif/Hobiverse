@@ -27,6 +27,7 @@ import 'package:hobiverse/features/marketplace/presentation/screens/create_listi
 import 'package:hobiverse/features/marketplace/presentation/screens/marketplace_screen.dart';
 import 'package:hobiverse/features/marketplace/presentation/screens/my_listings_screen.dart';
 import 'package:hobiverse/features/marketplace/presentation/screens/my_offers_screen.dart';
+import 'package:hobiverse/features/notifications/presentation/screens/notification_settings_screen.dart';
 import 'package:hobiverse/features/notifications/presentation/screens/notifications_screen.dart';
 import 'package:hobiverse/features/onboarding/presentation/screens/onboarding_screen.dart';
 import 'package:hobiverse/features/profile/presentation/screens/profile_screen.dart';
@@ -60,6 +61,7 @@ void main() {
       listingId: 'listing-1',
     ),
     'notifications': const NotificationsScreen(),
+    'notification settings': const NotificationSettingsScreen(),
     'profile': const ProfileScreen(),
     'drafts': const DraftsScreen(),
     'checklists': const ChecklistsScreen(),

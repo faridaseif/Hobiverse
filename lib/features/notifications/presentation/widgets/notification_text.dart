@@ -20,5 +20,7 @@ String notificationText(
       return l10n.notifRsvp(name);
     case NotificationType.review:
       return l10n.notifReview(name);
+    case NotificationType.eventReminder:
+      return l10n.notifEventReminder(name);
   }
 }

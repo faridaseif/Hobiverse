@@ -428,7 +428,7 @@
       }
     }
   },
-  "notifComment": "{name} commented on your post",
+  "notifComment": "{name} left you a comment",
   "@notifComment": {
     "placeholders": {
       "name": {
@@ -954,5 +954,16 @@
   "plannerEstimates": "Prices with “about” are AI estimates. Prices on marketplace items are the sellers' own.",
   "plannerNotListed": "Not matched to a listing yet",
   "finderHoursCount": "{count, plural, =1{1 hour} other{{count} hours}}",
-  "@finderHoursCount": {"placeholders":{"count":{"type":"int"}}}
+  "@finderHoursCount": {"placeholders":{"count":{"type":"int"}}},
+  "notificationOpen": "Open",
+  "notifEventReminder": "{name}'s event is less than a day away",
+  "@notifEventReminder": {"placeholders":{"name":{"type":"String"}}},
+  "notifSettingsTitle": "Notification settings",
+  "notifSettingsIntro": "Choose what your phone tells you about. The list in the app always shows everything.",
+  "notifSettingsMessages": "Messages",
+  "notifSettingsOffers": "Offers and reviews",
+  "notifSettingsCommunity": "Comments, likes and followers",
+  "notifSettingsEvents": "Events and reminders",
+  "notifSettingsOnlyPhone": "These are used by the Hobiverse app on Android phones.",
+  "notifSettingsBlocked": "Notifications are off for Hobiverse on this phone. Turn them on in your phone's settings, under Apps."
 }

@@ -1775,7 +1775,7 @@ abstract class AppLocalizations {
   /// No description provided for @notifComment.
   ///
   /// In en, this message translates to:
-  /// **'{name} commented on your post'**
+  /// **'{name} left you a comment'**
   String notifComment(String name);
 
   /// No description provided for @notifLike.
@@ -3517,6 +3517,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 hour} other{{count} hours}}'**
   String finderHoursCount(int count);
+
+  /// No description provided for @notificationOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get notificationOpen;
+
+  /// No description provided for @notifEventReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s event is less than a day away'**
+  String notifEventReminder(String name);
+
+  /// No description provided for @notifSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification settings'**
+  String get notifSettingsTitle;
+
+  /// No description provided for @notifSettingsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what your phone tells you about. The list in the app always shows everything.'**
+  String get notifSettingsIntro;
+
+  /// No description provided for @notifSettingsMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get notifSettingsMessages;
+
+  /// No description provided for @notifSettingsOffers.
+  ///
+  /// In en, this message translates to:
+  /// **'Offers and reviews'**
+  String get notifSettingsOffers;
+
+  /// No description provided for @notifSettingsCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Comments, likes and followers'**
+  String get notifSettingsCommunity;
+
+  /// No description provided for @notifSettingsEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Events and reminders'**
+  String get notifSettingsEvents;
+
+  /// No description provided for @notifSettingsOnlyPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'These are used by the Hobiverse app on Android phones.'**
+  String get notifSettingsOnlyPhone;
+
+  /// No description provided for @notifSettingsBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off for Hobiverse on this phone. Turn them on in your phone\'s settings, under Apps.'**
+  String get notifSettingsBlocked;
 }
 
 class _AppLocalizationsDelegate

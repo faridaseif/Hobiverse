@@ -18,7 +18,7 @@ class AppNotification {
   final String actorId; // who did it
   final NotificationType type;
   // What to open: message -> chat, swapOffer -> offer, comment/like -> post,
-  // rsvp -> event, review -> review, follow -> null (the actor's profile).
+  // rsvp and eventReminder -> event, review -> review, follow -> null (the actor's profile).
   final String? entityId;
   final DateTime? readAt;
   final DateTime createdAt;
@@ -26,14 +26,38 @@ class AppNotification {
   /// True once the user has opened or marked it.
   bool get isRead => readAt != null;
 
-  // 'swap_offer' in the database is swapOffer in Dart.
-  static NotificationType _typeFrom(String value) {
+  // 'swap_offer' in the database is swapOffer in Dart. Null for a type that
+  // only a newer version of the app knows.
+  static NotificationType? _typeFrom(String? value) {
     if (value == 'swap_offer') return NotificationType.swapOffer;
-    return NotificationType.values.byName(value);
+    if (value == 'event_reminder') return NotificationType.eventReminder;
+    return NotificationType.values.asNameMap()[value];
+  }
+
+  /// False for a row with a type this version of the app doesn't know.
+  static bool isKnown(Map<String, dynamic> map) =>
+      _typeFrom(map['type'] as String?) != null;
+
+  /// Reads the data of a push, or gives null when it isn't one of ours.
+  static AppNotification? fromPush(Map<String, dynamic> data) {
+    final type = _typeFrom(data['type'] as String?);
+    final id = data['id'] as String?;
+    final actorId = data['actor_id'] as String?;
+    if (type == null || id == null || actorId == null) return null;
+    final entityId = data['entity_id'] as String? ?? '';
+    return AppNotification(
+      id: id,
+      actorId: actorId,
+      type: type,
+      entityId: entityId.isEmpty ? null : entityId,
+      readAt: null,
+      createdAt: DateTime.now(),
+    );
   }
 
   // The database spelling of a type.
   static String _typeTo(NotificationType type) {
+    if (type == NotificationType.eventReminder) return 'event_reminder';
     return type == NotificationType.swapOffer ? 'swap_offer' : type.name;
   }
 
@@ -43,7 +67,7 @@ class AppNotification {
     return AppNotification(
       id: map['id'] as String,
       actorId: map['actor_id'] as String,
-      type: _typeFrom(map['type'] as String),
+      type: _typeFrom(map['type'] as String)!,
       entityId: map['entity_id'] as String?,
       readAt: read == null ? null : DateTime.parse(read).toLocal(),
       createdAt: DateTime.parse(map['created_at'] as String).toLocal(),

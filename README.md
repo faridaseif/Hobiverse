@@ -53,6 +53,10 @@ New accounts must open the link in the confirmation email before they can log in
 - On phones the link is `com.hobiverse.hobiverse://confirm`. It only works when that is in
   Supabase under Authentication > URL Configuration > Redirect URLs.
 
+## AI, push and the confirmation page
+These need outside accounts and a database change. The steps are in
+[docs/services-setup.md](docs/services-setup.md); the app works without them.
+
 ## Folder structure
 ```
 lib/

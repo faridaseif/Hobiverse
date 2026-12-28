@@ -954,7 +954,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String notifComment(String name) {
-    return '$name علّق على البوست بتاعك';
+    return '$name سابلك تعليق';
   }
 
   @override
@@ -2013,4 +2013,39 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get notificationOpen => 'افتح';
+
+  @override
+  String notifEventReminder(String name) {
+    return 'فاضل أقل من يوم على إيفنت $name';
+  }
+
+  @override
+  String get notifSettingsTitle => 'إعدادات الإشعارات';
+
+  @override
+  String get notifSettingsIntro =>
+      'اختار الموبايل يبلغك بإيه. القايمة اللي جوه التطبيق بتعرض كل حاجة.';
+
+  @override
+  String get notifSettingsMessages => 'الرسايل';
+
+  @override
+  String get notifSettingsOffers => 'العروض والتقييمات';
+
+  @override
+  String get notifSettingsCommunity => 'التعليقات واللايكات والمتابعين';
+
+  @override
+  String get notifSettingsEvents => 'الإيفنتات والتذكيرات';
+
+  @override
+  String get notifSettingsOnlyPhone =>
+      'الإعدادات دي بيستخدمها تطبيق Hobiverse على موبايلات أندرويد.';
+
+  @override
+  String get notifSettingsBlocked =>
+      'الإشعارات مقفولة لـ Hobiverse على الموبايل ده. افتحها من إعدادات الموبايل، من التطبيقات.';
 }

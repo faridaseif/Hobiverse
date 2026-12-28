@@ -29,7 +29,10 @@ class SupabaseNotificationsRepository implements NotificationsRepository {
         .eq('user_id', _me)
         .order('created_at', ascending: false)
         .limit(50);
-    return [for (final row in rows) AppNotification.fromMap(row)];
+    return [
+      for (final row in rows)
+        if (AppNotification.isKnown(row)) AppNotification.fromMap(row),
+    ];
   }
 
   @override
@@ -46,8 +49,10 @@ class SupabaseNotificationsRepository implements NotificationsRepository {
             column: 'user_id',
             value: _me,
           ),
-          callback: (payload) =>
-              controller.add(AppNotification.fromMap(payload.newRecord)),
+          callback: (payload) {
+            if (!AppNotification.isKnown(payload.newRecord)) return;
+            controller.add(AppNotification.fromMap(payload.newRecord));
+          },
         )
         .subscribe();
     controller.onCancel = () => _client.removeChannel(channel);

@@ -944,7 +944,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String notifComment(String name) {
-    return '$name commented on your post';
+    return '$name left you a comment';
   }
 
   @override
@@ -1983,4 +1983,39 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get notificationOpen => 'Open';
+
+  @override
+  String notifEventReminder(String name) {
+    return '$name\'s event is less than a day away';
+  }
+
+  @override
+  String get notifSettingsTitle => 'Notification settings';
+
+  @override
+  String get notifSettingsIntro =>
+      'Choose what your phone tells you about. The list in the app always shows everything.';
+
+  @override
+  String get notifSettingsMessages => 'Messages';
+
+  @override
+  String get notifSettingsOffers => 'Offers and reviews';
+
+  @override
+  String get notifSettingsCommunity => 'Comments, likes and followers';
+
+  @override
+  String get notifSettingsEvents => 'Events and reminders';
+
+  @override
+  String get notifSettingsOnlyPhone =>
+      'These are used by the Hobiverse app on Android phones.';
+
+  @override
+  String get notifSettingsBlocked =>
+      'Notifications are off for Hobiverse on this phone. Turn them on in your phone\'s settings, under Apps.';
 }

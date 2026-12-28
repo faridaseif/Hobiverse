@@ -4,6 +4,18 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// Firebase is only used for push. Its four public values come from .env, which
+// isn't in git; without them the app builds and runs without push.
+val dotEnv = rootProject.file("../.env").takeIf { it.exists() }?.readLines().orEmpty()
+    .filter { it.contains("=") && !it.trim().startsWith("#") }
+    .associate { it.substringBefore("=").trim() to it.substringAfter("=").trim() }
+val firebaseNames = mapOf(
+    "google_app_id" to "FIREBASE_APP_ID",
+    "google_api_key" to "FIREBASE_API_KEY",
+    "gcm_defaultSenderId" to "FIREBASE_SENDER_ID",
+    "project_id" to "FIREBASE_PROJECT_ID",
+)
+
 android {
     namespace = "com.hobiverse.hobiverse"
     compileSdk = flutter.compileSdkVersion
@@ -14,7 +26,14 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    buildFeatures {
+        resValues = true
+    }
+
     defaultConfig {
+        for ((resource, name) in firebaseNames) {
+            dotEnv[name]?.takeIf { it.isNotEmpty() }?.let { resValue("string", resource, it) }
+        }
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "com.hobiverse.hobiverse"
         // You can update the following values to match your application needs.

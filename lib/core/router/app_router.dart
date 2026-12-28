@@ -8,6 +8,7 @@ import '../../features/chat/presentation/screens/conversations_screen.dart';
 import '../../features/community/presentation/screens/communities_screen.dart';
 import '../../features/feed/presentation/screens/feed_screen.dart';
 import '../../features/marketplace/presentation/screens/marketplace_screen.dart';
+import '../../features/notifications/presentation/widgets/push_listener.dart';
 import '../../features/onboarding/presentation/widgets/onboarding_gate.dart';
 import '../../features/profile/presentation/screens/profile_screen.dart';
 import 'routes.dart';
@@ -37,7 +38,8 @@ final routerProvider = Provider<GoRouter>((ref) {
     routes: [
       GoRoute(path: Routes.login, builder: (_, __) => const LoginScreen()),
       StatefulShellRoute.indexedStack(
-        builder: (context, state, shell) => ScaffoldWithNavBar(shell: shell),
+        builder: (context, state, shell) =>
+            PushListener(child: ScaffoldWithNavBar(shell: shell)),
         branches: [
           StatefulShellBranch(routes: [
             GoRoute(

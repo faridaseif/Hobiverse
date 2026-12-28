@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/config/app_mode.dart';
 import '../../../../core/supabase/supabase_provider.dart';
+import '../../../notifications/presentation/providers/push_providers.dart';
 import '../../data/repositories/auth_repository.dart';
 import '../../data/repositories/mock_auth_repository.dart';
 import '../../data/repositories/supabase_auth_repository.dart';
@@ -63,6 +64,7 @@ class AuthNotifier extends Notifier<String?> {
 
   /// Signs out. The router then shows the login screen.
   Future<void> signOut() async {
+    await ref.read(stopPushProvider)();
     await ref.read(authRepositoryProvider).signOut();
     if (ref.mounted) state = null;
   }

@@ -279,7 +279,7 @@
   "notificationDeleted": "الإشعار اتمسح",
   "notifMessage": "{name} بعتلك رسالة",
   "notifOffer": "تحديث على عرض من {name}",
-  "notifComment": "{name} علّق على البوست بتاعك",
+  "notifComment": "{name} سابلك تعليق",
   "notifLike": "{name} عمل لايك على البوست بتاعك",
   "notifFollow": "{name} بدأ يتابعك",
   "notifRsvp": "{name} هيحضر الإيفنت بتاعك",
@@ -569,5 +569,15 @@
   "plannerEssentialCost": "الأساسيات تكلف حوالي {amount} لو اشتريتها كلها جديدة",
   "plannerEstimates": "الأسعار اللي قبلها «حوالي» تقديرات من الذكاء الاصطناعي. أسعار السوق من البايعين نفسهم.",
   "plannerNotListed": "لسه مفيش إعلان مناسب",
-  "finderHoursCount": "{count, plural, =1{ساعة} =2{ساعتين} few{{count} ساعات} other{{count} ساعة}}"
+  "finderHoursCount": "{count, plural, =1{ساعة} =2{ساعتين} few{{count} ساعات} other{{count} ساعة}}",
+  "notificationOpen": "افتح",
+  "notifEventReminder": "فاضل أقل من يوم على إيفنت {name}",
+  "notifSettingsTitle": "إعدادات الإشعارات",
+  "notifSettingsIntro": "اختار الموبايل يبلغك بإيه. القايمة اللي جوه التطبيق بتعرض كل حاجة.",
+  "notifSettingsMessages": "الرسايل",
+  "notifSettingsOffers": "العروض والتقييمات",
+  "notifSettingsCommunity": "التعليقات واللايكات والمتابعين",
+  "notifSettingsEvents": "الإيفنتات والتذكيرات",
+  "notifSettingsOnlyPhone": "الإعدادات دي بيستخدمها تطبيق Hobiverse على موبايلات أندرويد.",
+  "notifSettingsBlocked": "الإشعارات مقفولة لـ Hobiverse على الموبايل ده. افتحها من إعدادات الموبايل، من التطبيقات."
 }

@@ -1,23 +1,17 @@
 // Owner: M4.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/constants/enums.dart';
-import '../../../../core/router/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/error_state.dart';
 import '../../../../core/widgets/loading_state.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../community/presentation/screens/community_member_screen.dart';
-import '../../../community/presentation/screens/post_details_screen.dart';
-import '../../../events/presentation/screens/event_details_screen.dart';
-import '../../../chat/presentation/screens/chat_screen.dart';
-import '../../../marketplace/presentation/screens/marketplace_profile_entry.dart';
 import '../../data/models/app_notification.dart';
 import '../providers/notifications_providers.dart';
+import '../widgets/notification_open.dart';
 import '../widgets/notification_tile.dart';
+import 'notification_settings_screen.dart';
 
 /// Your notifications, newest first. Tap one to open what it's about,
 /// swipe it away to delete it, or mark them all as read.
@@ -25,8 +19,7 @@ class NotificationsScreen extends ConsumerWidget {
   /// Creates the screen.
   const NotificationsScreen({super.key});
 
-  // Marks it read, then opens its target. M2's post and event screens say so
-  // themselves when the target was deleted.
+  // Marks it read, then opens its target.
   Future<void> _open(
       BuildContext context, WidgetRef ref, AppNotification n) async {
     try {
@@ -35,39 +28,7 @@ class NotificationsScreen extends ConsumerWidget {
       // Opening still works; it will show as unread next time.
     }
     if (!context.mounted) return;
-    final entity = n.entityId;
-    switch (n.type) {
-      case NotificationType.message:
-        if (entity == null) return;
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (_) =>
-                ChatScreen(conversationId: entity, otherUserId: n.actorId),
-          ),
-        );
-      case NotificationType.swapOffer:
-        openMyOffers(context);
-      case NotificationType.review:
-        context.go(Routes.profile); // your rating is on your profile
-      case NotificationType.comment:
-      case NotificationType.like:
-        if (entity == null) return;
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (_) => PostDetailsScreen(postId: entity)),
-        );
-      case NotificationType.rsvp:
-        if (entity == null) return;
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (_) => EventDetailsScreen(eventId: entity),
-          ),
-        );
-      case NotificationType.follow:
-        openMemberPage(context, n.actorId);
-    }
+    openNotification(context, n);
   }
 
   // Deletes one after a swipe, showing a message.
@@ -158,6 +119,16 @@ class NotificationsScreen extends ConsumerWidget {
                 child: Text(l10n.markAllRead, textAlign: TextAlign.end),
               ),
             ),
+          IconButton(
+            tooltip: l10n.notifSettingsTitle,
+            icon: const Icon(Icons.settings_outlined),
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => const NotificationSettingsScreen(),
+              ),
+            ),
+          ),
         ],
       ),
       body: Center(
