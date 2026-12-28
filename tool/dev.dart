@@ -3,6 +3,8 @@
 //   dart tool/dev.dart setup    install the exact locked packages
 //   dart tool/dev.dart chrome   run the app in Chrome (r = reload, q = quit)
 //   dart tool/dev.dart serve    for any browser, at localhost:5050 (no reload)
+//   dart tool/dev.dart phone    run on a connected Android phone
+//   dart tool/dev.dart apk      build a file to install on Android phones
 //   dart tool/dev.dart l10n     regenerate texts after editing an .arb file
 //   dart tool/dev.dart check    format, analyze and test
 //
@@ -42,6 +44,18 @@ Future<void> main(List<String> args) async {
         '--web-port=5050',
         ...extra
       ]);
+    case 'phone':
+      code = await _run('flutter', ['run', '--no-pub', ...extra]);
+    case 'apk':
+      code = await _run('flutter', [
+        'build',
+        'apk',
+        '--debug',
+        '--no-pub',
+        '--target-platform',
+        'android-arm64',
+        ...extra
+      ]);
     case 'l10n':
       code = await _run('flutter', ['gen-l10n']);
     case 'check':
@@ -51,7 +65,8 @@ Future<void> main(List<String> args) async {
         code = await _run('flutter', ['test', '--no-pub', ...extra]);
       }
     default:
-      stdout.writeln('Use: dart tool/dev.dart setup|chrome|serve|l10n|check');
+      stdout.writeln(
+          'Use: dart tool/dev.dart setup|chrome|serve|phone|apk|l10n|check');
       code = 64;
   }
   before.forEach((path, text) {
@@ -63,11 +78,21 @@ Future<void> main(List<String> args) async {
   exit(code);
 }
 
+// Some antivirus programs check https with their own certificate, which only
+// Windows knows. This lets the Android build trust what Windows trusts; the
+// certificates are still checked.
+final _environment = {
+  if (Platform.isWindows)
+    'JAVA_TOOL_OPTIONS': '-Djavax.net.ssl.trustStoreType=Windows-ROOT',
+};
+
 // Runs a program in this terminal and waits for it.
 Future<int> _run(String program, List<String> args) async {
   stdout.writeln('> $program ${args.join(' ')}');
   final process = await Process.start(program, args,
-      runInShell: true, mode: ProcessStartMode.inheritStdio);
+      runInShell: true,
+      environment: _environment,
+      mode: ProcessStartMode.inheritStdio);
   return process.exitCode;
 }
 

@@ -21,12 +21,26 @@ the core setup and empty feature modules, ready for the 4 members to work in par
 | `dart tool/dev.dart check` | Format, analyze and test: run it before you share |
 | `flutter test --no-pub test_live` | Tests the real database with tester1 and tester2 (needs `.env.seed`), then cleans up |
 | `dart tool/seed.dart` | Shows which sample data is missing in Supabase; `--apply` adds it (needs `.env.seed`) |
-| `flutter run` | Runs on a connected Android phone |
+| `dart tool/dev.dart phone` | Runs on a connected Android phone (see below) |
+| `dart tool/dev.dart apk` | Builds `build/app/outputs/flutter-apk/app-debug.apk` to install by hand |
 
 Use these instead of plain `flutter pub get` or `flutter gen-l10n`: some Flutter
 versions rewrite `app_localizations.dart` and `analysis_options.yaml`, and this
 puts them back. In widget tests use `appDelegates` (lib/core/config), not
 `AppLocalizations.localizationsDelegates`.
+
+## Running on an Android phone (USB debugging)
+1. On the phone: Settings > About phone > tap **Build number** seven times. Then
+   Settings > System > Developer options > turn on **USB debugging**. On Xiaomi also turn on
+   **Install via USB**.
+2. Connect it with a data cable, unlock it, and accept **Allow USB debugging**.
+3. `flutter devices` should list the phone. If it doesn't, set the USB mode to *File transfer*.
+4. `dart tool/dev.dart phone`. The first build downloads the Android tools and takes long;
+   later ones are much faster. `r` reloads, `q` quits.
+
+If the build says *"did not install NDK 30.0.16248370"*, install it once with
+`android sdk install ndk/30.0.16248370` (in `Android/Sdk/cmdline-tools/latest/bin`) or in
+Android Studio > SDK Manager > SDK Tools > NDK (Side by side).
 
 ## Confirming an email
 New accounts must open the link in the confirmation email before they can log in.
