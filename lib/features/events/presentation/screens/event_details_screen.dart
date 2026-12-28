@@ -1,5 +1,6 @@
 // Owner: M2.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_map/flutter_map.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/widgets/page_width.dart';
@@ -15,11 +16,13 @@ import '../../../community/presentation/providers/community_session_provider.dar
 import '../../../community/presentation/widgets/community_dialogs.dart';
 import '../../../community/presentation/widgets/person_row.dart';
 import '../../../community/presentation/widgets/report_dialog.dart';
+import '../../../location/presentation/widgets/app_map.dart';
 import '../../data/models/event.dart';
 import '../providers/event_details_provider.dart';
 import '../widgets/event_details_ticket.dart';
 import '../widgets/event_text.dart';
 import 'create_event_screen.dart';
+import 'events_map_screen.dart';
 
 /// One event: when, where, price, places, who is going, and the RSVP button.
 class EventDetailsScreen extends ConsumerStatefulWidget {
@@ -175,6 +178,40 @@ class _EventDetailsScreenState extends ConsumerState<EventDetailsScreen> {
               SectionHeader(title: l10n.eventAbout),
               const SizedBox(height: AppSpacing.xs),
               Text(event.description, style: theme.textTheme.bodyLarge),
+            ],
+            if (event.point != null) ...[
+              const SizedBox(height: AppSpacing.md),
+              SizedBox(
+                height: AppSizes.smallMap,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(AppRadius.card),
+                  child: AppMap(
+                    key: ValueKey('${event.lat},${event.lng}'),
+                    center: event.point!,
+                    zoom: 15,
+                    interactive: false,
+                    layers: [
+                      MarkerLayer(
+                        markers: [
+                          mapPin(context, event.point!, selected: true)
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton.icon(
+                  icon: const Icon(Icons.map_outlined),
+                  label: Text(l10n.eventOpenMap),
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => EventsMapScreen(focus: event),
+                    ),
+                  ),
+                ),
+              ),
             ],
             const SizedBox(height: AppSpacing.lg),
             SectionHeader(title: l10n.eventAttendees),

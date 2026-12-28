@@ -1,5 +1,6 @@
 // Owner: M2.
 import '../../../../core/constants/enums.dart';
+import '../../../location/data/models/geo_point.dart';
 
 /// A workshop or meetup (a row of the events table), with its RSVP counts.
 /// Local hobby groups are meetups; there is no separate groups table.
@@ -40,7 +41,7 @@ class Event {
   final String? imagePath; // object path in the post-images bucket
   final int governorateId;
   final String venue; // the exact address, meant to be found
-  final double? lat;
+  final double? lat; // the pin on the map, null without one
   final double? lng;
   final DateTime startsAt;
   final DateTime? endsAt; // after startsAt when given
@@ -49,6 +50,10 @@ class Event {
   final DateTime createdAt;
   final int goingCount; // counted from event_rsvps
   final bool isGoing; // the signed-in user RSVP'd
+
+  /// The pin on the map, or null when the organizer didn't set one.
+  GeoPoint? get point =>
+      lat == null || lng == null ? null : GeoPoint(lat: lat!, lng: lng!);
 
   /// True when every place is taken.
   bool get isFull => capacity != null && goingCount >= capacity!;

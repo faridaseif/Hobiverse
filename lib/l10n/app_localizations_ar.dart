@@ -1795,4 +1795,222 @@ class AppLocalizationsAr extends AppLocalizations {
   String kitChecklistTitle(String hobby) {
     return 'طقم بداية: $hobby';
   }
+
+  @override
+  String get mapCredit => '© المساهمون في OpenStreetMap';
+
+  @override
+  String get locationNotFound =>
+      'لم نتمكن من تحديد موقعك. اختر المحافظة بدلًا من ذلك.';
+
+  @override
+  String get eventPinAdd => 'حدد المكان على الخريطة (اختياري)';
+
+  @override
+  String get eventPinSet => 'المكان محدد على الخريطة';
+
+  @override
+  String get eventPinHelp => 'يراه الجميع. اختر مكانًا عامًا وليس منزلك.';
+
+  @override
+  String get eventPinRemove => 'إزالة العلامة';
+
+  @override
+  String get pickPlaceTitle => 'أين المكان؟';
+
+  @override
+  String get pickPlaceHint => 'اضغط على الخريطة لوضع العلامة.';
+
+  @override
+  String get pickPlaceDone => 'استخدم هذا المكان';
+
+  @override
+  String get eventsMap => 'فعاليات بالقرب منك';
+
+  @override
+  String get eventOpenMap => 'اعرضه على الخريطة';
+
+  @override
+  String get mapAround => 'حول';
+
+  @override
+  String get mapAnyDistance => 'أي مسافة';
+
+  @override
+  String get mapNoEvents =>
+      'لا توجد فعاليات محددة على الخريطة هنا. جرّب مسافة أكبر.';
+
+  @override
+  String mapKmAway(String distance) {
+    return 'على بُعد $distance كم';
+  }
+
+  @override
+  String mapWithin(String distance) {
+    return 'في نطاق $distance كم';
+  }
+
+  @override
+  String mapWithoutPin(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count فعالية بلا علامة على الخريطة',
+      few: '$count فعاليات بلا علامة على الخريطة',
+      two: 'فعاليتان بلا علامة على الخريطة',
+      one: 'فعالية واحدة بلا علامة على الخريطة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get aiLimit =>
+      'وصلت للحد اليومي لطلبات الذكاء الاصطناعي. جرّب تاني بكرة.';
+
+  @override
+  String get aiRefused => 'الذكاء الاصطناعي مقدرش يساعد في النص ده.';
+
+  @override
+  String get aiNotFound => 'ده اتمسح أو مبقاش متاح.';
+
+  @override
+  String get aiUnavailable =>
+      'الذكاء الاصطناعي مش متاح دلوقتي. جرّب تاني بعدين.';
+
+  @override
+  String get aiNotice =>
+      'إجاباتك بتتبعت لخدمة ذكاء اصطناعي، فبلاش تكتب بيانات خاصة.';
+
+  @override
+  String get aiMadeBy => 'اقتراحات من الذكاء الاصطناعي، وممكن تغلط.';
+
+  @override
+  String get seeTranslation => 'شوف الترجمة';
+
+  @override
+  String get seeOriginal => 'شوف الأصل';
+
+  @override
+  String get translating => 'بنترجم…';
+
+  @override
+  String get skillLevel => 'خبرتك';
+
+  @override
+  String get skillBeginner => 'مبتدئ';
+
+  @override
+  String get skillSome => 'متوسطة';
+
+  @override
+  String get skillExperienced => 'خبير';
+
+  @override
+  String get aiPreferences => 'حاجة تانية تحب تقولها؟ (اختياري)';
+
+  @override
+  String get aiPreferencesLong => 'خليها أقل من 300 حرف';
+
+  @override
+  String get finderTitle => 'لاقيلي هواية';
+
+  @override
+  String get finderBody => 'جاوب على خمس أسئلة وخد تلات أفكار.';
+
+  @override
+  String get finderInterests => 'بتحب إيه؟';
+
+  @override
+  String get finderInterestsRequired => 'اختار حاجة واحدة على الأقل';
+
+  @override
+  String get finderHands => 'شغل الإيد';
+
+  @override
+  String get finderOutdoors => 'الخروج والطبيعة';
+
+  @override
+  String get finderCalm => 'الهدوء';
+
+  @override
+  String get finderPeople => 'مقابلة ناس';
+
+  @override
+  String get finderActive => 'الحركة';
+
+  @override
+  String get finderTech => 'التكنولوجيا';
+
+  @override
+  String get finderMusic => 'المزيكا';
+
+  @override
+  String get finderArt => 'الفن والتصميم';
+
+  @override
+  String get finderFood => 'الأكل';
+
+  @override
+  String get finderPuzzles => 'حل الألغاز';
+
+  @override
+  String get finderHours => 'وقتك الفاضي في الأسبوع';
+
+  @override
+  String get finderFind => 'لاقي هواياتي';
+
+  @override
+  String get finderResults => 'هوايات تناسبك';
+
+  @override
+  String get finderFirstStep => 'ابدأ بده';
+
+  @override
+  String get finderOpenGuide => 'دليل المبتدئين';
+
+  @override
+  String get finderNextEvents => 'قريب';
+
+  @override
+  String get finderNoEvents => 'مفيش أحداث للهواية دي لسه.';
+
+  @override
+  String get finderForSale => 'في السوق';
+
+  @override
+  String get finderNoListings => 'مفيش حاجة معروضة للهواية دي لسه.';
+
+  @override
+  String get plannerTitle => 'مخطط العدة';
+
+  @override
+  String get plannerBody => 'خد عدة متفصلة على مستواك وميزانيتك وذوقك.';
+
+  @override
+  String get plannerPlan => 'خطط عدتي';
+
+  @override
+  String plannerEssentialCost(String amount) {
+    return 'الأساسيات تكلف حوالي $amount لو اشتريتها كلها جديدة';
+  }
+
+  @override
+  String get plannerEstimates =>
+      'الأسعار اللي قبلها «حوالي» تقديرات من الذكاء الاصطناعي. أسعار السوق من البايعين نفسهم.';
+
+  @override
+  String get plannerNotListed => 'لسه مفيش إعلان مناسب';
+
+  @override
+  String finderHoursCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ساعة',
+      few: '$count ساعات',
+      two: 'ساعتين',
+      one: 'ساعة',
+    );
+    return '$_temp0';
+  }
 }

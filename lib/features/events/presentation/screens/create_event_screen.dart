@@ -15,11 +15,14 @@ import '../../../drafts/data/models/draft.dart';
 import '../../../drafts/presentation/widgets/draft_button.dart';
 import '../../../drafts/presentation/widgets/draft_guard.dart';
 import '../../../drafts/presentation/widgets/save_draft.dart';
+import '../../../location/data/models/geo_point.dart';
+import '../../../location/data/services/governorate_centers.dart';
 import '../../data/models/event.dart';
 import '../providers/event_details_provider.dart';
 import '../providers/events_provider.dart';
 import '../providers/events_repository_provider.dart';
 import '../widgets/event_text.dart';
+import 'pick_place_screen.dart';
 
 /// The form to publish a workshop or meetup (local groups are meetups), or to
 /// change one you organize.
@@ -54,6 +57,7 @@ class _CreateEventScreenState extends ConsumerState<CreateEventScreen> {
   DateTime? _date;
   TimeOfDay? _start;
   TimeOfDay? _end;
+  GeoPoint? _pin;
   List<String> _photo = [];
   bool _saving = false;
 
@@ -78,6 +82,7 @@ class _CreateEventScreenState extends ConsumerState<CreateEventScreen> {
     _title.text = event.title;
     _description.text = event.description;
     _venue.text = event.venue;
+    _pin = event.point;
     _capacity.text = event.capacity?.toString() ?? '';
     _price.text = event.price == event.price.roundToDouble()
         ? event.price.toStringAsFixed(0)
@@ -113,6 +118,7 @@ class _CreateEventScreenState extends ConsumerState<CreateEventScreen> {
     _title.text = data['title'] as String;
     _description.text = data['description'] as String;
     _venue.text = data['venue'] as String;
+    if (data['lat'] != null) _pin = GeoPoint.fromMap(data);
     _capacity.text = data['capacity'] as String;
     _price.text = data['price'] as String;
     _type = EventType.values.byName(data['type'] as String);
@@ -139,6 +145,8 @@ class _CreateEventScreenState extends ConsumerState<CreateEventScreen> {
       'description': _description.text,
       'governorate_id': _governorateId,
       'venue': _venue.text,
+      'lat': _pin?.lat,
+      'lng': _pin?.lng,
       'date': _date?.toIso8601String(),
       'start': minutes(_start),
       'end': minutes(_end),
@@ -192,6 +200,35 @@ class _CreateEventScreenState extends ConsumerState<CreateEventScreen> {
       controller.dispose();
     }
     super.dispose();
+  }
+
+  // Opens the map to set the pin. The address found there fills an empty
+  // venue field; what was already typed stays.
+  Future<void> _pickPin() async {
+    final center = governorateCenters[_governorateId];
+    final picked = await Navigator.of(context).push<PickedPlace>(
+      MaterialPageRoute(
+        builder: (_) => PickPlaceScreen(
+          pin: _pin,
+          center:
+              center == null ? null : GeoPoint(lat: center[0], lng: center[1]),
+        ),
+      ),
+    );
+    if (picked == null || !mounted) return;
+    setState(() {
+      _pin = picked.point;
+      _governorateId ??= nearestGovernorateId(
+        picked.point.lat,
+        picked.point.lng,
+      );
+      final address = picked.address;
+      if (_venue.text.trim().isEmpty && address != null) {
+        _venue.text = address.length > Event.maxVenue
+            ? address.substring(0, Event.maxVenue)
+            : address;
+      }
+    });
   }
 
   // The picked date with a picked time, or null.
@@ -316,6 +353,8 @@ class _CreateEventScreenState extends ConsumerState<CreateEventScreen> {
               description: _description.text,
               governorateId: _governorateId!,
               venue: _venue.text,
+              lat: _pin?.lat,
+              lng: _pin?.lng,
               startsAt: _at(_start)!,
               endsAt: _at(_end),
               capacity: capacity,
@@ -331,6 +370,8 @@ class _CreateEventScreenState extends ConsumerState<CreateEventScreen> {
               description: _description.text,
               governorateId: _governorateId!,
               venue: _venue.text,
+              lat: _pin?.lat,
+              lng: _pin?.lng,
               startsAt: _at(_start)!,
               endsAt: _at(_end),
               capacity: capacity,
@@ -471,6 +512,8 @@ class _CreateEventScreenState extends ConsumerState<CreateEventScreen> {
               ),
               gap,
               DropdownButtonFormField<int>(
+                // A new key redraws the menu when the pin fills it.
+                key: ValueKey('place-$_governorateId'),
                 initialValue: _governorateId,
                 isExpanded: true,
                 menuMaxHeight: AppSizes.menuHeight,
@@ -490,6 +533,22 @@ class _CreateEventScreenState extends ConsumerState<CreateEventScreen> {
                 controller: _venue,
                 decoration: InputDecoration(labelText: l10n.eventFormVenue),
                 validator: _required(Event.maxVenue),
+              ),
+              const SizedBox(height: AppSpacing.xs),
+              ListTile(
+                leading: const Icon(Icons.pin_drop_outlined),
+                title: Text(
+                  _pin == null ? l10n.eventPinAdd : l10n.eventPinSet,
+                ),
+                subtitle: Text(l10n.eventPinHelp),
+                onTap: _pickPin,
+                trailing: _pin == null
+                    ? const Icon(Icons.chevron_right_rounded)
+                    : IconButton(
+                        tooltip: l10n.eventPinRemove,
+                        icon: const Icon(Icons.close),
+                        onPressed: () => setState(() => _pin = null),
+                      ),
               ),
               gap,
               TextFormField(

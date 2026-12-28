@@ -57,6 +57,9 @@ abstract class AppSizes {
   static const borderWidth = 2.0;
   static const tabLine = 4.0; // under the open tab
 
+  static const mapPin = 48.0;
+  static const smallMap = 180.0; // on an event's page
+
   // The hobby club shapes.
   static const patch = 72.0; // a club patch in a row
   static const patchLarge = 104.0; // on a club's page

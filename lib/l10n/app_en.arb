@@ -869,5 +869,90 @@
   "@checklistCostLeft": {"placeholders":{"amount":{"type":"String"}}},
   "kitSaveChecklist": "Save as a checklist",
   "kitChecklistTitle": "{hobby} starter kit",
-  "@kitChecklistTitle": {"placeholders":{"hobby":{"type":"String"}}}
+  "@kitChecklistTitle": {"placeholders":{"hobby":{"type":"String"}}},
+  "mapCredit": "© OpenStreetMap contributors",
+  "locationNotFound": "We couldn't find your location. Choose a governorate instead.",
+  "eventPinAdd": "Pin the place on the map (optional)",
+  "eventPinSet": "Pinned on the map",
+  "eventPinHelp": "Everyone can see it. Choose a public place, not your home.",
+  "eventPinRemove": "Remove the pin",
+  "pickPlaceTitle": "Where is it?",
+  "pickPlaceHint": "Tap the map to place the pin.",
+  "pickPlaceDone": "Use this place",
+  "eventsMap": "Events near you",
+  "eventOpenMap": "See it on the map",
+  "mapAround": "Around",
+  "mapAnyDistance": "Any distance",
+  "mapNoEvents": "No events with a pin here. Try a longer distance.",
+  "mapKmAway": "{distance} km away",
+  "@mapKmAway": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "mapWithin": "Within {distance} km",
+  "@mapWithin": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "mapWithoutPin": "{count, plural, =1{1 event has no pin yet} other{{count} events have no pin yet}}",
+  "@mapWithoutPin": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aiLimit": "You've reached today's limit for AI requests. Try again tomorrow.",
+  "aiRefused": "The AI couldn't help with this text.",
+  "aiNotFound": "This was deleted, or isn't available any more.",
+  "aiUnavailable": "The AI isn't available right now. Try again later.",
+  "aiNotice": "Your answers are sent to an AI service. Leave out private details.",
+  "aiMadeBy": "Suggested by AI, so it can be wrong.",
+  "seeTranslation": "See translation",
+  "seeOriginal": "See original",
+  "translating": "Translating…",
+  "skillLevel": "Your experience",
+  "skillBeginner": "Beginner",
+  "skillSome": "Some",
+  "skillExperienced": "Experienced",
+  "aiPreferences": "Anything else? (optional)",
+  "aiPreferencesLong": "Keep it under 300 characters",
+  "finderTitle": "Find a hobby for me",
+  "finderBody": "Answer five questions and get three ideas.",
+  "finderInterests": "What do you enjoy?",
+  "finderInterestsRequired": "Pick at least one",
+  "finderHands": "Making things by hand",
+  "finderOutdoors": "Being outdoors",
+  "finderCalm": "Slowing down",
+  "finderPeople": "Meeting people",
+  "finderActive": "Being active",
+  "finderTech": "Technology",
+  "finderMusic": "Music",
+  "finderArt": "Art and design",
+  "finderFood": "Food",
+  "finderPuzzles": "Solving problems",
+  "finderHours": "Free time a week",
+  "finderFind": "Find my hobbies",
+  "finderResults": "Hobbies for you",
+  "finderFirstStep": "Try this first",
+  "finderOpenGuide": "Beginner guide",
+  "finderNextEvents": "Coming up",
+  "finderNoEvents": "No events for this hobby yet.",
+  "finderForSale": "On the marketplace",
+  "finderNoListings": "Nothing listed for this hobby yet.",
+  "plannerTitle": "Kit planner",
+  "plannerBody": "Get a kit planned for your level, budget and taste.",
+  "plannerPlan": "Plan my kit",
+  "plannerEssentialCost": "Essentials cost about {amount} if you buy them all new",
+  "@plannerEssentialCost": {"placeholders":{"amount":{"type":"String"}}},
+  "plannerEstimates": "Prices with “about” are AI estimates. Prices on marketplace items are the sellers' own.",
+  "plannerNotListed": "Not matched to a listing yet",
+  "finderHoursCount": "{count, plural, =1{1 hour} other{{count} hours}}",
+  "@finderHoursCount": {"placeholders":{"count":{"type":"int"}}}
 }

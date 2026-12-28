@@ -1768,4 +1768,219 @@ class AppLocalizationsEn extends AppLocalizations {
   String kitChecklistTitle(String hobby) {
     return '$hobby starter kit';
   }
+
+  @override
+  String get mapCredit => '© OpenStreetMap contributors';
+
+  @override
+  String get locationNotFound =>
+      'We couldn\'t find your location. Choose a governorate instead.';
+
+  @override
+  String get eventPinAdd => 'Pin the place on the map (optional)';
+
+  @override
+  String get eventPinSet => 'Pinned on the map';
+
+  @override
+  String get eventPinHelp =>
+      'Everyone can see it. Choose a public place, not your home.';
+
+  @override
+  String get eventPinRemove => 'Remove the pin';
+
+  @override
+  String get pickPlaceTitle => 'Where is it?';
+
+  @override
+  String get pickPlaceHint => 'Tap the map to place the pin.';
+
+  @override
+  String get pickPlaceDone => 'Use this place';
+
+  @override
+  String get eventsMap => 'Events near you';
+
+  @override
+  String get eventOpenMap => 'See it on the map';
+
+  @override
+  String get mapAround => 'Around';
+
+  @override
+  String get mapAnyDistance => 'Any distance';
+
+  @override
+  String get mapNoEvents => 'No events with a pin here. Try a longer distance.';
+
+  @override
+  String mapKmAway(String distance) {
+    return '$distance km away';
+  }
+
+  @override
+  String mapWithin(String distance) {
+    return 'Within $distance km';
+  }
+
+  @override
+  String mapWithoutPin(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count events have no pin yet',
+      one: '1 event has no pin yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get aiLimit =>
+      'You\'ve reached today\'s limit for AI requests. Try again tomorrow.';
+
+  @override
+  String get aiRefused => 'The AI couldn\'t help with this text.';
+
+  @override
+  String get aiNotFound => 'This was deleted, or isn\'t available any more.';
+
+  @override
+  String get aiUnavailable =>
+      'The AI isn\'t available right now. Try again later.';
+
+  @override
+  String get aiNotice =>
+      'Your answers are sent to an AI service. Leave out private details.';
+
+  @override
+  String get aiMadeBy => 'Suggested by AI, so it can be wrong.';
+
+  @override
+  String get seeTranslation => 'See translation';
+
+  @override
+  String get seeOriginal => 'See original';
+
+  @override
+  String get translating => 'Translating…';
+
+  @override
+  String get skillLevel => 'Your experience';
+
+  @override
+  String get skillBeginner => 'Beginner';
+
+  @override
+  String get skillSome => 'Some';
+
+  @override
+  String get skillExperienced => 'Experienced';
+
+  @override
+  String get aiPreferences => 'Anything else? (optional)';
+
+  @override
+  String get aiPreferencesLong => 'Keep it under 300 characters';
+
+  @override
+  String get finderTitle => 'Find a hobby for me';
+
+  @override
+  String get finderBody => 'Answer five questions and get three ideas.';
+
+  @override
+  String get finderInterests => 'What do you enjoy?';
+
+  @override
+  String get finderInterestsRequired => 'Pick at least one';
+
+  @override
+  String get finderHands => 'Making things by hand';
+
+  @override
+  String get finderOutdoors => 'Being outdoors';
+
+  @override
+  String get finderCalm => 'Slowing down';
+
+  @override
+  String get finderPeople => 'Meeting people';
+
+  @override
+  String get finderActive => 'Being active';
+
+  @override
+  String get finderTech => 'Technology';
+
+  @override
+  String get finderMusic => 'Music';
+
+  @override
+  String get finderArt => 'Art and design';
+
+  @override
+  String get finderFood => 'Food';
+
+  @override
+  String get finderPuzzles => 'Solving problems';
+
+  @override
+  String get finderHours => 'Free time a week';
+
+  @override
+  String get finderFind => 'Find my hobbies';
+
+  @override
+  String get finderResults => 'Hobbies for you';
+
+  @override
+  String get finderFirstStep => 'Try this first';
+
+  @override
+  String get finderOpenGuide => 'Beginner guide';
+
+  @override
+  String get finderNextEvents => 'Coming up';
+
+  @override
+  String get finderNoEvents => 'No events for this hobby yet.';
+
+  @override
+  String get finderForSale => 'On the marketplace';
+
+  @override
+  String get finderNoListings => 'Nothing listed for this hobby yet.';
+
+  @override
+  String get plannerTitle => 'Kit planner';
+
+  @override
+  String get plannerBody =>
+      'Get a kit planned for your level, budget and taste.';
+
+  @override
+  String get plannerPlan => 'Plan my kit';
+
+  @override
+  String plannerEssentialCost(String amount) {
+    return 'Essentials cost about $amount if you buy them all new';
+  }
+
+  @override
+  String get plannerEstimates =>
+      'Prices with “about” are AI estimates. Prices on marketplace items are the sellers\' own.';
+
+  @override
+  String get plannerNotListed => 'Not matched to a listing yet';
+
+  @override
+  String finderHoursCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours',
+      one: '1 hour',
+    );
+    return '$_temp0';
+  }
 }

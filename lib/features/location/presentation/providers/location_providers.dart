@@ -7,9 +7,11 @@ import '../../data/models/governorate.dart';
 import '../../data/repositories/location_repository.dart';
 import '../../data/repositories/mock_location_repository.dart';
 import '../../data/repositories/supabase_location_repository.dart';
+import '../../data/services/address_service.dart';
 import '../../data/services/gps_location_service.dart';
 import '../../data/services/location_service.dart';
 import '../../data/services/mock_location_service.dart';
+import '../../data/services/nominatim_address_service.dart';
 import '../../../profile/presentation/providers/profile_providers.dart';
 
 /// The location repository: mock in mock mode, else Supabase.
@@ -37,6 +39,12 @@ class GovernoratesNotifier extends AsyncNotifier<List<Governorate>> {
 final locationServiceProvider = Provider<LocationService>((ref) {
   if (useMockData) return MockLocationService();
   return GpsLocationService();
+});
+
+/// Finds the address of a pin: a fixed one in mock mode, else OpenStreetMap.
+final addressServiceProvider = Provider<AddressService>((ref) {
+  if (useMockData) return MockAddressService();
+  return NominatimAddressService();
 });
 
 /// The signed-in user's governorate id from their profile, or null if they

@@ -18,7 +18,9 @@ import 'package:hobiverse/features/discovery/presentation/screens/starter_kit_sc
 import 'package:hobiverse/features/drafts/presentation/screens/drafts_screen.dart';
 import 'package:hobiverse/features/events/presentation/screens/create_event_screen.dart';
 import 'package:hobiverse/features/events/presentation/screens/event_details_screen.dart';
+import 'package:hobiverse/features/events/presentation/screens/events_map_screen.dart';
 import 'package:hobiverse/features/events/presentation/screens/events_screen.dart';
+import 'package:hobiverse/features/events/presentation/screens/pick_place_screen.dart';
 import 'package:hobiverse/features/marketplace/presentation/screens/create_listing_screen.dart';
 import 'package:hobiverse/features/marketplace/presentation/screens/marketplace_screen.dart';
 import 'package:hobiverse/features/marketplace/presentation/screens/my_listings_screen.dart';
@@ -47,6 +49,8 @@ void main() {
     'events': const EventsScreen(),
     'event': const EventDetailsScreen(eventId: 'event-1'),
     'create event': const CreateEventScreen(),
+    'events map': const EventsMapScreen(),
+    'pick a place': const PickPlaceScreen(),
     'messages': const ConversationsScreen(),
     'chat': const ChatScreen(
       conversationId: 'chat-1',

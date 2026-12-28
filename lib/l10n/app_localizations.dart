@@ -3145,6 +3145,378 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{hobby} starter kit'**
   String kitChecklistTitle(String hobby);
+
+  /// No description provided for @mapCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'© OpenStreetMap contributors'**
+  String get mapCredit;
+
+  /// No description provided for @locationNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find your location. Choose a governorate instead.'**
+  String get locationNotFound;
+
+  /// No description provided for @eventPinAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin the place on the map (optional)'**
+  String get eventPinAdd;
+
+  /// No description provided for @eventPinSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinned on the map'**
+  String get eventPinSet;
+
+  /// No description provided for @eventPinHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone can see it. Choose a public place, not your home.'**
+  String get eventPinHelp;
+
+  /// No description provided for @eventPinRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the pin'**
+  String get eventPinRemove;
+
+  /// No description provided for @pickPlaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where is it?'**
+  String get pickPlaceTitle;
+
+  /// No description provided for @pickPlaceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the map to place the pin.'**
+  String get pickPlaceHint;
+
+  /// No description provided for @pickPlaceDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this place'**
+  String get pickPlaceDone;
+
+  /// No description provided for @eventsMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Events near you'**
+  String get eventsMap;
+
+  /// No description provided for @eventOpenMap.
+  ///
+  /// In en, this message translates to:
+  /// **'See it on the map'**
+  String get eventOpenMap;
+
+  /// No description provided for @mapAround.
+  ///
+  /// In en, this message translates to:
+  /// **'Around'**
+  String get mapAround;
+
+  /// No description provided for @mapAnyDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Any distance'**
+  String get mapAnyDistance;
+
+  /// No description provided for @mapNoEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'No events with a pin here. Try a longer distance.'**
+  String get mapNoEvents;
+
+  /// No description provided for @mapKmAway.
+  ///
+  /// In en, this message translates to:
+  /// **'{distance} km away'**
+  String mapKmAway(String distance);
+
+  /// No description provided for @mapWithin.
+  ///
+  /// In en, this message translates to:
+  /// **'Within {distance} km'**
+  String mapWithin(String distance);
+
+  /// No description provided for @mapWithoutPin.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 event has no pin yet} other{{count} events have no pin yet}}'**
+  String mapWithoutPin(int count);
+
+  /// No description provided for @aiLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve reached today\'s limit for AI requests. Try again tomorrow.'**
+  String get aiLimit;
+
+  /// No description provided for @aiRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI couldn\'t help with this text.'**
+  String get aiRefused;
+
+  /// No description provided for @aiNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This was deleted, or isn\'t available any more.'**
+  String get aiNotFound;
+
+  /// No description provided for @aiUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI isn\'t available right now. Try again later.'**
+  String get aiUnavailable;
+
+  /// No description provided for @aiNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers are sent to an AI service. Leave out private details.'**
+  String get aiNotice;
+
+  /// No description provided for @aiMadeBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested by AI, so it can be wrong.'**
+  String get aiMadeBy;
+
+  /// No description provided for @seeTranslation.
+  ///
+  /// In en, this message translates to:
+  /// **'See translation'**
+  String get seeTranslation;
+
+  /// No description provided for @seeOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'See original'**
+  String get seeOriginal;
+
+  /// No description provided for @translating.
+  ///
+  /// In en, this message translates to:
+  /// **'Translating…'**
+  String get translating;
+
+  /// No description provided for @skillLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your experience'**
+  String get skillLevel;
+
+  /// No description provided for @skillBeginner.
+  ///
+  /// In en, this message translates to:
+  /// **'Beginner'**
+  String get skillBeginner;
+
+  /// No description provided for @skillSome.
+  ///
+  /// In en, this message translates to:
+  /// **'Some'**
+  String get skillSome;
+
+  /// No description provided for @skillExperienced.
+  ///
+  /// In en, this message translates to:
+  /// **'Experienced'**
+  String get skillExperienced;
+
+  /// No description provided for @aiPreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything else? (optional)'**
+  String get aiPreferences;
+
+  /// No description provided for @aiPreferencesLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it under 300 characters'**
+  String get aiPreferencesLong;
+
+  /// No description provided for @finderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a hobby for me'**
+  String get finderTitle;
+
+  /// No description provided for @finderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer five questions and get three ideas.'**
+  String get finderBody;
+
+  /// No description provided for @finderInterests.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you enjoy?'**
+  String get finderInterests;
+
+  /// No description provided for @finderInterestsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick at least one'**
+  String get finderInterestsRequired;
+
+  /// No description provided for @finderHands.
+  ///
+  /// In en, this message translates to:
+  /// **'Making things by hand'**
+  String get finderHands;
+
+  /// No description provided for @finderOutdoors.
+  ///
+  /// In en, this message translates to:
+  /// **'Being outdoors'**
+  String get finderOutdoors;
+
+  /// No description provided for @finderCalm.
+  ///
+  /// In en, this message translates to:
+  /// **'Slowing down'**
+  String get finderCalm;
+
+  /// No description provided for @finderPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting people'**
+  String get finderPeople;
+
+  /// No description provided for @finderActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Being active'**
+  String get finderActive;
+
+  /// No description provided for @finderTech.
+  ///
+  /// In en, this message translates to:
+  /// **'Technology'**
+  String get finderTech;
+
+  /// No description provided for @finderMusic.
+  ///
+  /// In en, this message translates to:
+  /// **'Music'**
+  String get finderMusic;
+
+  /// No description provided for @finderArt.
+  ///
+  /// In en, this message translates to:
+  /// **'Art and design'**
+  String get finderArt;
+
+  /// No description provided for @finderFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Food'**
+  String get finderFood;
+
+  /// No description provided for @finderPuzzles.
+  ///
+  /// In en, this message translates to:
+  /// **'Solving problems'**
+  String get finderPuzzles;
+
+  /// No description provided for @finderHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Free time a week'**
+  String get finderHours;
+
+  /// No description provided for @finderFind.
+  ///
+  /// In en, this message translates to:
+  /// **'Find my hobbies'**
+  String get finderFind;
+
+  /// No description provided for @finderResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Hobbies for you'**
+  String get finderResults;
+
+  /// No description provided for @finderFirstStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Try this first'**
+  String get finderFirstStep;
+
+  /// No description provided for @finderOpenGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'Beginner guide'**
+  String get finderOpenGuide;
+
+  /// No description provided for @finderNextEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming up'**
+  String get finderNextEvents;
+
+  /// No description provided for @finderNoEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'No events for this hobby yet.'**
+  String get finderNoEvents;
+
+  /// No description provided for @finderForSale.
+  ///
+  /// In en, this message translates to:
+  /// **'On the marketplace'**
+  String get finderForSale;
+
+  /// No description provided for @finderNoListings.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing listed for this hobby yet.'**
+  String get finderNoListings;
+
+  /// No description provided for @plannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Kit planner'**
+  String get plannerTitle;
+
+  /// No description provided for @plannerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Get a kit planned for your level, budget and taste.'**
+  String get plannerBody;
+
+  /// No description provided for @plannerPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan my kit'**
+  String get plannerPlan;
+
+  /// No description provided for @plannerEssentialCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Essentials cost about {amount} if you buy them all new'**
+  String plannerEssentialCost(String amount);
+
+  /// No description provided for @plannerEstimates.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices with “about” are AI estimates. Prices on marketplace items are the sellers\' own.'**
+  String get plannerEstimates;
+
+  /// No description provided for @plannerNotListed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not matched to a listing yet'**
+  String get plannerNotListed;
+
+  /// No description provided for @finderHoursCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hour} other{{count} hours}}'**
+  String finderHoursCount(int count);
 }
 
 class _AppLocalizationsDelegate

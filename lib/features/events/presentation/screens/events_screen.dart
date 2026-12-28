@@ -16,6 +16,7 @@ import '../widgets/event_card.dart';
 import '../widgets/events_filter_bar.dart';
 import 'create_event_screen.dart';
 import 'event_details_screen.dart';
+import 'events_map_screen.dart';
 
 /// Upcoming workshops and meetups across Egypt, with filters.
 class EventsScreen extends ConsumerWidget {
@@ -111,9 +112,16 @@ class EventsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.eventsTitle),
-        actions: const [
-          ThemeToggleButton(),
-          SizedBox(width: AppSpacing.sm),
+        actions: [
+          IconButton(
+            tooltip: l10n.eventsMap,
+            icon: const Icon(Icons.map_outlined),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const EventsMapScreen()),
+            ),
+          ),
+          const ThemeToggleButton(),
+          const SizedBox(width: AppSpacing.sm),
         ],
       ),
       body: PageWidth(

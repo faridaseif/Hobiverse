@@ -18,7 +18,8 @@ abstract class EventsRepository {
   Future<Event?> getEventById(String eventId);
 
   /// Creates an event organized by the signed-in user.
-  /// [imagePath] is a local file to upload, or null.
+  /// [imagePath] is a local file to upload, or null. [lat] and [lng] are the
+  /// pin on the map, or null.
   Future<Event> createEvent({
     required String hobbyId,
     required EventType type,
@@ -26,6 +27,8 @@ abstract class EventsRepository {
     String description = '',
     required int governorateId,
     required String venue,
+    double? lat,
+    double? lng,
     required DateTime startsAt,
     DateTime? endsAt,
     int? capacity,
@@ -35,6 +38,7 @@ abstract class EventsRepository {
 
   /// Changes the signed-in user's own event. The photo stays unless
   /// [newImagePath] (a local file) replaces it or [removeImage] is true.
+  /// Without [lat] and [lng] the pin is removed.
   Future<Event> updateEvent(
     String eventId, {
     required String hobbyId,
@@ -43,6 +47,8 @@ abstract class EventsRepository {
     String description = '',
     required int governorateId,
     required String venue,
+    double? lat,
+    double? lng,
     required DateTime startsAt,
     DateTime? endsAt,
     int? capacity,

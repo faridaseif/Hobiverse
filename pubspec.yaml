@@ -24,6 +24,7 @@ dependencies:
   geolocator:
   flutter_map:
   latlong2:
+  http: ^1.6.0 # address lookup for event pins
   firebase_core:
   firebase_messaging:
   material_ui: ^1.12.0

@@ -155,6 +155,8 @@ void main() {
       'description': 'Bring water',
       'governorate_id': 2,
       'venue': 'Pyramids gate',
+      'lat': 29.9773,
+      'lng': 31.1325,
       'date': '2030-05-01T00:00:00.000',
       'start': 16 * 60 + 30,
       'end': null,
