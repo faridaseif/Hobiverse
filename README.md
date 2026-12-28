@@ -23,7 +23,7 @@ the core setup and empty feature modules, ready for the 4 members to work in par
 | `flutter test --no-pub test_live_ai` | Asks the real AI in both languages; uses some of the day's free requests |
 | `dart tool/seed.dart` | Shows which sample data is missing in Supabase; `--apply` adds it (needs `.env.seed`) |
 | `dart tool/dev.dart phone` | Runs on a connected Android phone (see below) |
-| `dart tool/dev.dart apk` | Builds `build/app/outputs/flutter-apk/app-debug.apk` to install by hand |
+| `dart tool/dev.dart apk` | Builds `build/app/outputs/flutter-apk/app-release.apk` to install by hand |
 
 Use these instead of plain `flutter pub get` or `flutter gen-l10n`: some Flutter
 versions rewrite `app_localizations.dart` and `analysis_options.yaml`, and this
