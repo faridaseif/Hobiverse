@@ -6,7 +6,7 @@
     "background_color": "#F8F3E9",
     "theme_color": "#C47C5A",
     "description": "Find your hobby. Find your people. Find your stuff.",
-    "orientation": "portrait-primary",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {
