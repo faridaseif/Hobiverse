@@ -1501,4 +1501,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get memberListings => 'Items for sale or swap';
+
+  @override
+  String get navHome => 'Feed';
+
+  @override
+  String get navMarketplace => 'Marketplace';
+
+  @override
+  String get navCommunities => 'Communities';
+
+  @override
+  String get navMessages => 'Messages';
+
+  @override
+  String get navProfile => 'Profile';
 }

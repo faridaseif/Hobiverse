@@ -1,4 +1,5 @@
 // Owner: M4.
+import '../../../auth/data/repositories/mock_auth_repository.dart';
 import '../models/profile.dart';
 import 'profile_repository.dart';
 
@@ -40,7 +41,7 @@ class MockProfileRepository implements ProfileRepository {
       _profiles[userId] = Profile(
         id: userId,
         username: userId.substring('user-'.length),
-        fullName: null,
+        fullName: mockSignUpNames[userId],
         avatarUrl: null,
         bio: null,
         governorateId: null,

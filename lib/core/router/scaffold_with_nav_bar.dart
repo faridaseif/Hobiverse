@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+
+import '../../l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
 class ScaffoldWithNavBar extends StatelessWidget {
@@ -7,22 +9,27 @@ class ScaffoldWithNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       body: shell,
       bottomNavigationBar: NavigationBar(
         selectedIndex: shell.currentIndex,
         onDestinationSelected: (i) =>
             shell.goBranch(i, initialLocation: i == shell.currentIndex),
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.home_outlined), label: 'Feed'),
+        destinations: [
           NavigationDestination(
-              icon: Icon(Icons.storefront_outlined), label: 'Marketplace'),
+              icon: const Icon(Icons.home_outlined), label: l10n.navHome),
           NavigationDestination(
-              icon: Icon(Icons.groups_outlined), label: 'Communities'),
+              icon: const Icon(Icons.storefront_outlined),
+              label: l10n.navMarketplace),
           NavigationDestination(
-              icon: Icon(Icons.chat_bubble_outline), label: 'Messages'),
+              icon: const Icon(Icons.groups_outlined),
+              label: l10n.navCommunities),
           NavigationDestination(
-              icon: Icon(Icons.person_outline), label: 'Profile'),
+              icon: const Icon(Icons.chat_bubble_outline),
+              label: l10n.navMessages),
+          NavigationDestination(
+              icon: const Icon(Icons.person_outline), label: l10n.navProfile),
         ],
       ),
     );

@@ -1527,4 +1527,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get memberListings => 'حاجات للبيع أو البدل';
+
+  @override
+  String get navHome => 'الرئيسية';
+
+  @override
+  String get navMarketplace => 'السوق';
+
+  @override
+  String get navCommunities => 'المجتمعات';
+
+  @override
+  String get navMessages => 'الرسايل';
+
+  @override
+  String get navProfile => 'البروفايل';
 }

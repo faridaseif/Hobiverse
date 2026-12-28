@@ -3,6 +3,10 @@ import 'dart:async';
 
 import 'auth_repository.dart';
 
+/// Full names typed at sign-up, by user id. The mock profiles read them; the
+/// real app gets them from the database trigger.
+final mockSignUpNames = <String, String>{};
+
 /// Fake sign-in for mock mode. The one sample account is
 /// "farida@hobiverse.test" with the password "password123"; new sign-ups work too.
 class MockAuthRepository implements AuthRepository {
@@ -54,6 +58,7 @@ class MockAuthRepository implements AuthRepository {
       throw Exception('This email already has an account');
     }
     _accounts[key] = 'user-${username.trim()}';
+    mockSignUpNames[_accounts[key]!] = fullName.trim();
     _setUser(_accounts[key]);
     return true;
   }

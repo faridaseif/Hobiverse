@@ -747,5 +747,10 @@
   "myEvents": "My events",
   "myEventsNone": "You're not going to any events yet.",
   "message": "Message",
-  "memberListings": "Items for sale or swap"
+  "memberListings": "Items for sale or swap",
+  "navHome": "Feed",
+  "navMarketplace": "Marketplace",
+  "navCommunities": "Communities",
+  "navMessages": "Messages",
+  "navProfile": "Profile"
 }

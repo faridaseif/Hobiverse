@@ -438,5 +438,10 @@
   "myEvents": "فعالياتي",
   "myEventsNone": "لسه مش رايح أي فعالية.",
   "message": "رسالة",
-  "memberListings": "حاجات للبيع أو البدل"
+  "memberListings": "حاجات للبيع أو البدل",
+  "navHome": "الرئيسية",
+  "navMarketplace": "السوق",
+  "navCommunities": "المجتمعات",
+  "navMessages": "الرسايل",
+  "navProfile": "البروفايل"
 }
