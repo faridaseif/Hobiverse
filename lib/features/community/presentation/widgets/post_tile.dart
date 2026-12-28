@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/constants/enums.dart';
 import '../../../../core/widgets/post_card.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../profile/presentation/providers/profile_providers.dart';
 import '../../data/models/post.dart';
 import '../providers/community_session_provider.dart';
 import '../screens/community_member_screen.dart';
@@ -48,6 +49,7 @@ class PostTile extends ConsumerWidget {
     return PostCard(
       type: post.type,
       authorName: ref.watch(memberNameProvider(post.authorId)),
+      authorAvatarUrl: ref.watch(userPhotoProvider(post.authorId)),
       subtitle: '${_typeName(l10n)} · ${l10n.postedAgo(days < 0 ? 0 : days)}',
       title: post.title,
       body: post.body,

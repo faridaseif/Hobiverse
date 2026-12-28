@@ -88,7 +88,7 @@ class SupabaseEventsRepository implements EventsRepository {
         query = query.eq('governorate_id', governorateId);
       }
       if (type != null) query = query.eq('type', type.name);
-      final rows = await query.order('starts_at').limit(limit);
+      final rows = await query.order('starts_at', ascending: true).limit(limit);
       return await _toEvents(rows);
     } catch (e) {
       throw eventError(e);
@@ -264,7 +264,7 @@ class SupabaseEventsRepository implements EventsRepository {
           .from('event_rsvps')
           .select('user_id')
           .eq('event_id', eventId)
-          .order('created_at');
+          .order('created_at', ascending: true);
       return [for (final row in rows) row['user_id'] as String];
     } catch (e) {
       throw eventError(e);

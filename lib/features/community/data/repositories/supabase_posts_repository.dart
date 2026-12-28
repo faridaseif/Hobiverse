@@ -215,7 +215,7 @@ class SupabasePostsRepository implements PostsRepository {
           .from('comments')
           .select()
           .eq('post_id', postId)
-          .order('created_at');
+          .order('created_at', ascending: true);
       return [for (final row in rows) Comment.fromMap(row)];
     } catch (e) {
       throw communityError(e);

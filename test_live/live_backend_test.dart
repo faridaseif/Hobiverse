@@ -131,7 +131,8 @@ void main() {
 
   test('visitors read only hobbies and governorates', () async {
     final places = SupabaseLocationRepository(visitor);
-    expect((await places.getGovernorates()).length, 27);
+    final all = await places.getGovernorates();
+    expect([all.length, all.first.id, all.last.id], [27, 1, 27]);
     for (final table in [
       'profiles', 'listings', 'posts', 'events', 'messages', //
       'notifications', 'offers', 'reports',
@@ -222,6 +223,8 @@ void main() {
     expect((await b.posts.getPostById(post.id))!.likedByMe, true);
     await expectLater(b.posts.markBestAnswer(commentId: comment.id),
         communityError(CommunityError.notOwner));
+    expect([for (final c in await b.posts.getComments(post.id)) c.id],
+        [comment.id, reply.id]);
     await a.posts.markBestAnswer(commentId: comment.id);
     expect(
         (await b.posts.getComments(post.id))
@@ -303,6 +306,10 @@ void main() {
     final upcoming = await b.events.getUpcoming();
     expect([for (final e in upcoming) e.title],
         containsAll(['Live test meetup', 'Sourdough basics']));
+    // Soonest first, so a short list never misses the next event.
+    final dates = [for (final e in upcoming) e.startsAt];
+    expect(dates, [...dates]..sort());
+    expect((await b.events.getUpcoming(limit: 1)).single.id, upcoming.first.id);
     expect(event.startsAt.difference(start).inSeconds, 0);
     expect(await httpStatus(b.events.getImageUrl(event.imagePath!)), 200);
     await b.events.rsvp(event.id);
@@ -476,6 +483,8 @@ void main() {
     expect((await b.chat.getConversations()).first.isUnread, false);
 
     final picture = await a.chat.sendPhoto(id, photo);
+    expect([for (final m in await b.chat.getMessages(id)) m.id],
+        [sent.id, picture.id]);
     final row = (await b.chat.getConversations()).first;
     expect([row.lastIsPhoto, row.isUnread], [true, true]);
     expect(

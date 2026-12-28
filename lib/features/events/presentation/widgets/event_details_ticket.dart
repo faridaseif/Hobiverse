@@ -111,7 +111,7 @@ class EventDetailsTicket extends ConsumerWidget {
         const SizedBox(height: AppSpacing.sm),
         ListTile(
           contentPadding: EdgeInsets.zero,
-          leading: PersonAvatar(name: organizer),
+          leading: PersonAvatar(userId: event.organizerId, name: organizer),
           title: Text(l10n.eventOrganizedBy(organizer)),
           trailing: const Icon(Icons.chevron_right_rounded),
           onTap: () => openMemberPage(context, event.organizerId),

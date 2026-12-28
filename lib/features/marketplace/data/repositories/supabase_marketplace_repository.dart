@@ -74,7 +74,7 @@ class SupabaseMarketplaceRepository implements MarketplaceRepository {
       // The id decides between equal dates, so pages never overlap.
       final rows = await query
           .order('created_at', ascending: false)
-          .order('id')
+          .order('id', ascending: true)
           .range(offset, offset + limit - 1);
       return rows.map(Listing.fromMap).toList();
     } catch (e) {
@@ -84,7 +84,10 @@ class SupabaseMarketplaceRepository implements MarketplaceRepository {
 
   @override
   Future<List<GovernorateOption>> getGovernorates() async {
-    final rows = await _client.from('governorates').select().order('id');
+    final rows = await _client
+        .from('governorates')
+        .select()
+        .order('id', ascending: true);
     return [for (final row in rows) GovernorateOption.fromMap(row)];
   }
 

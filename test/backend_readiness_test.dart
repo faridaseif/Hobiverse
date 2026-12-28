@@ -60,6 +60,18 @@ void main() {
     expect(source, contains('bool useMockData = false;'));
   });
 
+  test('every database sort says which way it goes', () {
+    // Supabase sorts newest first unless told otherwise, so events, comments
+    // and messages came out backwards.
+    final files = Directory('lib').listSync(recursive: true).whereType<File>();
+    for (final file in files.where((f) => f.path.endsWith('.dart'))) {
+      for (final sort
+          in RegExp(r"\.order\([^)]*\)").allMatches(file.readAsStringSync())) {
+        expect(sort.group(0), contains('ascending:'), reason: file.path);
+      }
+    }
+  });
+
   test('the secret key file is ignored and never bundled', () {
     expect(File('.gitignore').readAsLinesSync().map((l) => l.trim()),
         containsAll(['.env', '.env.seed']));

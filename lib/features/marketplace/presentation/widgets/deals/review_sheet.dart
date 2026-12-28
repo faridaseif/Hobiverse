@@ -6,6 +6,7 @@ import '../../../../../core/theme/app_colors.dart';
 import '../../../../../core/theme/app_spacing.dart';
 import '../../../../../core/widgets/app_button.dart';
 import '../../../../../l10n/app_localizations.dart';
+import '../../../../profile/presentation/providers/profile_providers.dart';
 import '../../providers/deal_providers.dart';
 import '../details/details_helpers.dart';
 import 'person_avatar.dart';
@@ -96,7 +97,14 @@ class _ReviewSheetState extends ConsumerState<ReviewSheet> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Center(child: PersonAvatar(name: widget.name)),
+              Center(
+                child: PersonAvatar(
+                  name: widget.name,
+                  avatarUrl: ref.watch(
+                    userPhotoProvider(widget.deal.partnerId),
+                  ),
+                ),
+              ),
               const SizedBox(height: AppSpacing.sm),
               Text(
                 widget.name,

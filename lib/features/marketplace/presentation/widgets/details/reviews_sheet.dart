@@ -9,6 +9,7 @@ import '../../../../../core/widgets/error_state.dart';
 import '../../../../../core/widgets/loading_state.dart';
 import '../../../../../core/widgets/section_header.dart';
 import '../../../../../l10n/app_localizations.dart';
+import '../../../../profile/presentation/providers/profile_providers.dart';
 import '../../../data/models/review.dart';
 import '../../providers/current_user_provider.dart';
 import '../../providers/listing_details_provider.dart';
@@ -84,7 +85,10 @@ class ReviewsSheet extends ConsumerWidget {
     var reviewer =
         ref.watch(sellerNameProvider(review.reviewerId)) ?? l10n.memberFallback;
     // The avatar keeps the initial of the name, even when it says "You".
-    final avatar = PersonAvatar(name: reviewer);
+    final avatar = PersonAvatar(
+      name: reviewer,
+      avatarUrl: ref.watch(userPhotoProvider(review.reviewerId)),
+    );
     if (review.reviewerId == ref.watch(currentUserIdProvider)) {
       reviewer = l10n.you;
     }

@@ -45,7 +45,7 @@ class SupabaseCommunityRepository implements CommunityRepository {
         hobbiesQuery =
             hobbiesQuery.or('name_en.ilike.%$text%,name_ar.ilike.%$text%');
       }
-      final hobbies = await hobbiesQuery.order('name_en');
+      final hobbies = await hobbiesQuery.order('name_en', ascending: true);
       var postsQuery = _client.from('posts').select('hobby_id');
       if (hobbyId != null) postsQuery = postsQuery.eq('hobby_id', hobbyId);
       final posts = await postsQuery;

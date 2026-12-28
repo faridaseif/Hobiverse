@@ -16,7 +16,10 @@ class SupabaseHobbiesRepository implements HobbiesRepository {
   @override
   Future<List<Hobby>> getHobbies() async {
     try {
-      final rows = await _client.from('hobbies').select().order('name_en');
+      final rows = await _client
+          .from('hobbies')
+          .select()
+          .order('name_en', ascending: true);
       return [for (final row in rows) Hobby.fromMap(row)];
     } catch (e) {
       throw Exception('Could not load hobbies');
@@ -26,8 +29,10 @@ class SupabaseHobbiesRepository implements HobbiesRepository {
   @override
   Future<List<HobbyGuide>> getGuides() async {
     try {
-      final rows =
-          await _client.from('hobby_guides').select().order('position');
+      final rows = await _client
+          .from('hobby_guides')
+          .select()
+          .order('position', ascending: true);
       // Keep only the first guide of each hobby.
       final guides = <HobbyGuide>[];
       final seen = <String>{};
@@ -48,7 +53,7 @@ class SupabaseHobbiesRepository implements HobbiesRepository {
           .from('hobby_guides')
           .select()
           .eq('hobby_id', hobbyId)
-          .order('position')
+          .order('position', ascending: true)
           .limit(1)
           .maybeSingle();
       return row == null ? null : HobbyGuide.fromMap(row);

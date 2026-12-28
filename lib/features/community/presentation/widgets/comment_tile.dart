@@ -57,6 +57,7 @@ class CommentTile extends ConsumerWidget {
             customBorder: const CircleBorder(),
             onTap: () => openMemberPage(context, comment.authorId),
             child: PersonAvatar(
+              userId: comment.authorId,
               name: name,
               radius: comment.isReply ? AppSizes.replyAvatar : null,
             ),

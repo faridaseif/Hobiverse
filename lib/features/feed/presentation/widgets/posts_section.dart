@@ -47,6 +47,7 @@ class PostsSection extends ConsumerWidget {
       key: ValueKey(post.id),
       type: post.postType ?? PostType.discussion,
       authorName: ref.watch(userNameProvider(post.authorId)),
+      authorAvatarUrl: ref.watch(userPhotoProvider(post.authorId)),
       isLiked: post.isMine,
       onTap: () => openAboveTabs(context, PostDetailsScreen(postId: post.id)),
       onLikeTap: () => _like(context, ref, post),

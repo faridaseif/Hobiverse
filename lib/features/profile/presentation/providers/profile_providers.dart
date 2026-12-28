@@ -126,3 +126,11 @@ final userNameProvider =
   if (userId.isEmpty) return '';
   return ref.watch(profileByIdProvider(userId)).value?.displayName ?? '';
 });
+
+/// A user's photo for any feature; null until it is loaded or when they
+/// have none, so the avatar shows their initial.
+final userPhotoProvider =
+    Provider.autoDispose.family<String?, String>((ref, userId) {
+  if (userId.isEmpty) return null;
+  return ref.watch(profileByIdProvider(userId)).value?.avatarUrl;
+});

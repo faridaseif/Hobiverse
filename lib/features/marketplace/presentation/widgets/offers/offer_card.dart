@@ -9,6 +9,7 @@ import '../../../../../core/widgets/app_button.dart';
 import '../../../../../core/widgets/user_avatar.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../../../../chat/presentation/screens/chat_entry.dart';
+import '../../../../profile/presentation/providers/profile_providers.dart';
 import '../../../data/models/offer.dart';
 import '../../providers/listing_details_provider.dart';
 import '../../providers/offers_provider.dart';
@@ -149,7 +150,10 @@ class _OfferCardState extends ConsumerState<OfferCard> {
 
     return Row(
       children: [
-        UserAvatar(name: name),
+        UserAvatar(
+          name: name,
+          imageUrl: ref.watch(userPhotoProvider(_otherPersonId() ?? '')),
+        ),
         const SizedBox(width: AppSpacing.sm),
         Expanded(
           child: Column(

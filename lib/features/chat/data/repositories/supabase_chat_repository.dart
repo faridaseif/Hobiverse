@@ -89,7 +89,7 @@ class SupabaseChatRepository implements ChatRepository {
         .from('messages')
         .select()
         .eq('conversation_id', conversationId)
-        .order('created_at');
+        .order('created_at', ascending: true);
     return [for (final row in rows) Message.fromMap(row)];
   }
 

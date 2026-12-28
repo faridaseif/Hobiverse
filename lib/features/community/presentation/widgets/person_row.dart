@@ -24,7 +24,7 @@ class PersonRow extends ConsumerWidget {
     final isMe = userId == ref.watch(communityCurrentUserProvider);
 
     return ListTile(
-      leading: PersonAvatar(name: name),
+      leading: PersonAvatar(userId: userId, name: name),
       title: Text(name),
       trailing: isMe ? Text(l10n.you) : FollowButton(userId: userId),
       onTap: () => openMemberPage(context, userId),

@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -29,6 +31,9 @@ class HobiverseApp extends ConsumerWidget {
       themeMode: ref.watch(themeModeProvider),
       locale: ref.watch(localeProvider),
       routerConfig: router,
+      // Lets a mouse drag lists too, so pull-to-refresh works in Chrome.
+      scrollBehavior: const MaterialScrollBehavior()
+          .copyWith(dragDevices: PointerDeviceKind.values.toSet()),
       supportedLocales: const [Locale('en'), Locale('ar')],
       localizationsDelegates: appDelegates,
       builder: (context, child) => PhoneFrame(child: child!),

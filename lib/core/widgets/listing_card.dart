@@ -28,6 +28,7 @@ class ListingCard extends StatelessWidget {
     this.wide = false,
     this.heroTag,
     this.avatarName,
+    this.avatarUrl,
   });
 
   final String? imagePath;
@@ -37,6 +38,7 @@ class ListingCard extends StatelessWidget {
   final double? price;
   final String sellerName;
   final String? avatarName; // for the initial, if sellerName is "You"
+  final String? avatarUrl; // the seller's photo, if they have one
   final String placeName;
   final bool isSaved;
   final VoidCallback onSaveTap;
@@ -136,7 +138,11 @@ class ListingCard extends StatelessWidget {
           const SizedBox(height: AppSpacing.xs),
           Row(
             children: [
-              UserAvatar(name: initialOf, radius: AppSizes.avatarRadius),
+              UserAvatar(
+                name: initialOf,
+                imageUrl: avatarUrl,
+                radius: AppSizes.avatarRadius,
+              ),
               const SizedBox(width: AppSpacing.xs),
               Expanded(
                 child: Text(

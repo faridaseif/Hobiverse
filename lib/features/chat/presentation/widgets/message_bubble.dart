@@ -1,4 +1,5 @@
 // Owner: M4.
+import 'package:intl/intl.dart' as intl;
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_colors.dart';
@@ -58,8 +59,15 @@ class MessageBubble extends StatelessWidget {
               if (message.imagePath != null)
                 ChatPhoto(path: message.imagePath!),
               if (message.body.isNotEmpty)
-                Text(message.body,
-                    style: text.bodyLarge?.copyWith(color: foreground)),
+                Text(
+                  message.body,
+                  // Arabic reads right to left and English left to right,
+                  // whatever language the app is in.
+                  textDirection: intl.Bidi.detectRtlDirectionality(message.body)
+                      ? TextDirection.rtl
+                      : TextDirection.ltr,
+                  style: text.bodyLarge?.copyWith(color: foreground),
+                ),
               const SizedBox(height: AppSpacing.xs),
               Text(
                 chatTime(message.createdAt, l10n.localeName),

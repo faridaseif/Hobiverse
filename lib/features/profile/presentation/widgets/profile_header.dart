@@ -78,7 +78,11 @@ class ProfileHeader extends ConsumerWidget {
                   style: text.headlineSmall,
                   textAlign: TextAlign.center,
                 ),
-                Text('@${profile.username}', style: text.bodyMedium),
+                Text(
+                  '@${profile.username}',
+                  textDirection: TextDirection.ltr, // keeps the @ first
+                  style: text.bodyMedium,
+                ),
                 const SizedBox(height: AppSpacing.xs),
                 Row(
                   mainAxisSize: MainAxisSize.min,

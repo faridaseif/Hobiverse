@@ -108,7 +108,7 @@ class PostCommentsNotifier extends AsyncNotifier<List<Comment>> {
     await ref
         .read(postsRepositoryProvider)
         .addComment(postId: postId, body: body, parentId: parentId);
-    await _reload(countChanged: true);
+    await _reload();
   }
 
   /// Changes the text of your own comment.
@@ -122,7 +122,7 @@ class PostCommentsNotifier extends AsyncNotifier<List<Comment>> {
   /// Deletes your own comment and its replies.
   Future<void> deleteComment(String commentId) async {
     await ref.read(postsRepositoryProvider).deleteComment(commentId);
-    await _reload(countChanged: true);
+    await _reload();
   }
 
   /// Marks the comment as the best answer, or removes the mark.
@@ -134,14 +134,13 @@ class PostCommentsNotifier extends AsyncNotifier<List<Comment>> {
     await _reload();
   }
 
-  // Loads the comments again, and the post's count if it changed.
-  Future<void> _reload({bool countChanged = false}) async {
-    if (countChanged) {
-      ref.read(communityChangesProvider.notifier).changed();
-      final post = ref.read(postDetailsProvider(postId)).value;
-      if (post != null) ref.invalidate(communityPostsProvider(post.hobbyId));
-      ref.invalidate(postDetailsProvider(postId));
-    }
+  // Loads the comments and the post's count together, so they always agree
+  // even when other people commented in the meantime.
+  Future<void> _reload() async {
+    ref.read(communityChangesProvider.notifier).changed();
+    final post = ref.read(postDetailsProvider(postId)).value;
+    if (post != null) ref.invalidate(communityPostsProvider(post.hobbyId));
+    ref.invalidate(postDetailsProvider(postId));
     ref.invalidateSelf();
     await future;
   }

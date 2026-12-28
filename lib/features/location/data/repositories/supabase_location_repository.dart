@@ -13,7 +13,10 @@ class SupabaseLocationRepository implements LocationRepository {
 
   @override
   Future<List<Governorate>> getGovernorates() async {
-    final rows = await _client.from('governorates').select().order('id');
+    final rows = await _client
+        .from('governorates')
+        .select()
+        .order('id', ascending: true);
     return [for (final row in rows) Governorate.fromMap(row)];
   }
 }

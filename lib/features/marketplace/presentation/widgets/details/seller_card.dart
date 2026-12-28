@@ -8,6 +8,7 @@ import '../../../../../core/theme/app_spacing.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../../../../community/presentation/screens/community_member_screen.dart';
 import '../../../../community/presentation/widgets/follow_button.dart';
+import '../../../../profile/presentation/providers/profile_providers.dart';
 import '../../providers/current_user_provider.dart';
 import '../../providers/listing_details_provider.dart';
 import '../../providers/seller_names_provider.dart';
@@ -52,6 +53,7 @@ class SellerCard extends ConsumerWidget {
                   onTap: () => openMemberPage(context, sellerId),
                   child: UserAvatar(
                     name: realName,
+                    imageUrl: ref.watch(userPhotoProvider(sellerId)),
                     radius: DetailsSizes.sellerRadius,
                   ),
                 ),

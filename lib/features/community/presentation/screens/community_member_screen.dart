@@ -111,7 +111,11 @@ class CommunityMemberScreen extends ConsumerWidget {
     final isMe = userId == ref.watch(communityCurrentUserProvider);
     return Column(
       children: [
-        PersonAvatar(name: name, radius: AppSizes.profileAvatarRadius),
+        PersonAvatar(
+          userId: userId,
+          name: name,
+          radius: AppSizes.profileAvatarRadius,
+        ),
         const SizedBox(height: AppSpacing.sm),
         Text(name, style: theme.textTheme.headlineSmall),
         MemberClubs(userId: userId),

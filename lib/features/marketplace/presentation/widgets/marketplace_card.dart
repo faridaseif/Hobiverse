@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/widgets/listing_card.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../profile/presentation/providers/profile_providers.dart';
 import '../../data/models/listing.dart';
 import '../providers/current_user_provider.dart';
 import '../providers/governorate_options_provider.dart';
@@ -88,6 +89,7 @@ class MarketplaceCard extends ConsumerWidget {
       price: listing.price,
       sellerName: isMine ? l10n.you : realName,
       avatarName: realName,
+      avatarUrl: ref.watch(userPhotoProvider(listing.sellerId)),
       placeName: placeName,
       wide: wide,
       isSaved: saved.any((item) => item.id == listing.id),
