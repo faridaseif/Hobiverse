@@ -13,5 +13,5 @@ build/
 # Secrets
 .env
 .env.seed
-supabase-inspection.json
+supabase-inspection.*
 supabase/.temp/
