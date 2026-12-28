@@ -2,6 +2,7 @@
 import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_colors.dart';
@@ -28,6 +29,8 @@ class ProfileAvatar extends StatelessWidget {
     final link = url;
     if (link != null && link.startsWith('http')) {
       image = CachedNetworkImageProvider(link);
+    } else if (link != null && kIsWeb) {
+      image = NetworkImage(link); // in the browser a picked photo is a link
     } else if (link != null) {
       image = FileImage(File(link));
     }

@@ -8,6 +8,7 @@ import 'package:hobiverse/features/marketplace/presentation/screens/listing_deta
 import 'package:hobiverse/features/marketplace/presentation/screens/marketplace_screen.dart';
 import 'package:hobiverse/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:hobiverse/core/config/app_delegates.dart';
 
 /// The app on a small phone, showing [home].
 Future<void> pumpApp(
@@ -24,7 +25,7 @@ Future<void> pumpApp(
       overrides: [marketplaceRepositoryProvider.overrideWithValue(repository)],
       child: MaterialApp(
         locale: Locale(locale),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: home,
       ),
@@ -100,7 +101,7 @@ void main() {
     await tester.pumpWidget(
       const ProviderScope(
         child: MaterialApp(
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: appDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: MarketplaceScreen(),
         ),

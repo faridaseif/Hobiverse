@@ -1,10 +1,9 @@
 // Owner: M1.
-import 'dart:io';
-
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../../core/constants/enums.dart';
 import '../../../../core/constants/storage_buckets.dart';
+import '../../../../core/utils/photo_upload.dart';
 import '../models/deal_person.dart';
 import '../models/governorate_option.dart';
 import '../models/hobby_option.dart';
@@ -253,13 +252,15 @@ class SupabaseMarketplaceRepository implements MarketplaceRepository {
     if (listing == null || listing.sellerId != currentUserId) {
       throw Exception('This is not your listing');
     }
-    final extension = filePath.split('.').last.toLowerCase();
-    final name = '${DateTime.now().microsecondsSinceEpoch}.$extension';
-    final path = '$currentUserId/$listingId/$name';
+    final name = DateTime.now().microsecondsSinceEpoch;
+    String? path;
     try {
-      await _client.storage
-          .from(StorageBuckets.listingImages)
-          .upload(path, File(filePath));
+      path = await uploadPhoto(
+        _client,
+        StorageBuckets.listingImages,
+        '$currentUserId/$listingId/$name',
+        filePath,
+      );
       final row = await _client
           .from('listing_images')
           .insert({
@@ -272,7 +273,7 @@ class SupabaseMarketplaceRepository implements MarketplaceRepository {
           .single();
       return ListingImage.fromMap(row);
     } catch (e) {
-      await _removeFiles([path]);
+      if (path != null) await _removeFiles([path]);
       throw _error(e, 'Could not upload the photo. Use a JPEG, PNG or WebP');
     }
   }

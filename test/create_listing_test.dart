@@ -11,6 +11,7 @@ import 'package:hobiverse/features/marketplace/presentation/screens/listing_deta
 import 'package:hobiverse/l10n/app_localizations.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:hobiverse/core/config/app_delegates.dart';
 
 /// Pretends the user picked one photo.
 class FakePicker extends PhotoPicker {
@@ -55,7 +56,7 @@ Future<void> openForm(
       child: MaterialApp(
         theme: theme,
         locale: Locale(locale),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: const Scaffold(),
       ),

@@ -10,6 +10,7 @@ import 'package:hobiverse/features/community/presentation/widgets/post_tile.dart
 import 'package:hobiverse/features/marketplace/data/repositories/mock_marketplace_data.dart';
 import 'package:hobiverse/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:hobiverse/core/config/app_delegates.dart';
 
 // Sample follows: Farida → Salma, Farida → Omar, Salma → Farida,
 // Nour → Farida, Mariam → Farida, Omar → Salma, Mariam → Salma.
@@ -28,7 +29,7 @@ Widget app(
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: themeMode,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      localizationsDelegates: appDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: home,
     ),

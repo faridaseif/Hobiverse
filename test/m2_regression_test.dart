@@ -28,6 +28,7 @@ import 'package:hobiverse/features/events/presentation/screens/events_screen.dar
 import 'package:hobiverse/features/marketplace/data/repositories/mock_marketplace_data.dart';
 import 'package:hobiverse/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:hobiverse/core/config/app_delegates.dart';
 
 /// Posts that cannot be loaded, as if the network were down.
 class FailingPostsRepository extends MockPostsRepository {
@@ -65,7 +66,7 @@ Widget app(
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: themeMode,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      localizationsDelegates: appDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: home,
     ),

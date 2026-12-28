@@ -10,6 +10,7 @@ import 'package:hobiverse/features/marketplace/presentation/screens/marketplace_
 import 'package:hobiverse/features/marketplace/presentation/widgets/listing_grid.dart';
 import 'package:hobiverse/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:hobiverse/core/config/app_delegates.dart';
 
 /// A mock whose listings can be made to fail.
 class FailingRepository extends MockMarketplaceRepository {
@@ -35,7 +36,7 @@ Widget app(MockMarketplaceRepository repository, {Locale? locale}) {
     overrides: [marketplaceRepositoryProvider.overrideWithValue(repository)],
     child: MaterialApp(
       locale: locale,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      localizationsDelegates: appDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: const MarketplaceScreen(),
     ),

@@ -6,18 +6,25 @@ Flutter + Supabase app. This repo is the **foundation skeleton**: the folder str
 the core setup and empty feature modules, ready for the 4 members to work in parallel.
 
 ## First-time setup
-1. Install Flutter (stable).
-2. Generate the platform folders (android/ios/web), which are not included here:
-   ```bash
-   flutter create . --org com.hobiverse --project-name hobiverse --platforms android,ios
-   ```
-3. Copy `.env.example` to `.env` and fill in the Supabase URL and publishable key.
-4. Install the packages and pin the versions once:
-   ```bash
-   flutter pub get
-   flutter pub upgrade --major-versions
-   ```
-5. Run it: `flutter run`
+1. Install Flutter 3.47 or newer (stable).
+2. Copy `.env.example` to `.env` and fill in the Supabase URL and publishable key.
+   While `useMockData` is true (lib/core/config/app_mode.dart) the app shows sample
+   data and never contacts Supabase.
+3. Install the packages: `dart tool/dev.dart setup`
+
+## Everyday commands
+| Command | What it does |
+|---|---|
+| `dart tool/dev.dart chrome` | Runs the app in Chrome, phone-sized. `r` reloads, `R` restarts, `q` quits |
+| `dart tool/dev.dart serve` | For any browser, at http://localhost:5050. Wait for "is being served"; restart it to see changes |
+| `dart tool/dev.dart l10n` | Regenerates the texts after you edit an `.arb` file |
+| `dart tool/dev.dart check` | Format, analyze and test: run it before you share |
+| `flutter run` | Runs on a connected Android phone |
+
+Use these instead of plain `flutter pub get` or `flutter gen-l10n`: some Flutter
+versions rewrite `app_localizations.dart` and `analysis_options.yaml`, and this
+puts them back. In widget tests use `appDelegates` (lib/core/config), not
+`AppLocalizations.localizationsDelegates`.
 
 ## Folder structure
 ```

@@ -1,9 +1,8 @@
 // Owner: M4.
-import 'dart:io';
-
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../../core/constants/storage_buckets.dart';
+import '../../../../core/utils/photo_upload.dart';
 import '../models/profile.dart';
 import 'profile_repository.dart';
 
@@ -42,14 +41,17 @@ class SupabaseProfileRepository implements ProfileRepository {
   @override
   Future<String> uploadAvatar(String userId, String filePath) async {
     // A new name each time, so the old photo isn't shown from the cache.
-    final path = '$userId/avatar_${DateTime.now().millisecondsSinceEpoch}.jpg';
+    final name = 'avatar_${DateTime.now().millisecondsSinceEpoch}';
     try {
-      await _client.storage
-          .from(StorageBuckets.avatars)
-          .upload(path, File(filePath));
+      final path = await uploadPhoto(
+        _client,
+        StorageBuckets.avatars,
+        '$userId/$name',
+        filePath,
+      );
+      return _client.storage.from(StorageBuckets.avatars).getPublicUrl(path);
     } on StorageException catch (e) {
       throw Exception(e.message);
     }
-    return _client.storage.from(StorageBuckets.avatars).getPublicUrl(path);
   }
 }

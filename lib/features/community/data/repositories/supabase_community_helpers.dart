@@ -1,9 +1,8 @@
 // Owner: M2. Small helpers shared by the M2 Supabase repositories.
-import 'dart:io';
-
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../../core/constants/storage_buckets.dart';
+import '../../../../core/utils/photo_upload.dart';
 import '../models/community_exception.dart';
 
 /// The signed-in user's id, or CommunityError.notSignedIn.
@@ -54,14 +53,14 @@ Future<String> uploadPostImage(
   String userId,
   String folder,
   String filePath,
-) async {
-  final extension = filePath.split('.').last.toLowerCase();
-  final name = '${DateTime.now().microsecondsSinceEpoch}.$extension';
-  final path = '$userId/$folder/$name';
-  await client.storage
-      .from(StorageBuckets.postImages)
-      .upload(path, File(filePath));
-  return path;
+) {
+  final name = DateTime.now().microsecondsSinceEpoch;
+  return uploadPhoto(
+    client,
+    StorageBuckets.postImages,
+    '$userId/$folder/$name',
+    filePath,
+  );
 }
 
 /// Deletes photos from storage. A leftover file is harmless, so errors

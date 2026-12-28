@@ -1,14 +1,12 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_localizations/flutter_localizations.dart'
-    show GlobalWidgetsLocalizations;
-import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'core/config/app_delegates.dart';
 import 'core/config/locale_provider.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_mode_provider.dart';
-import 'l10n/app_localizations.dart';
+import 'core/widgets/phone_frame.dart';
 
 /// The root widget: themes, languages and the router.
 class HobiverseApp extends ConsumerWidget {
@@ -26,12 +24,8 @@ class HobiverseApp extends ConsumerWidget {
       locale: ref.watch(localeProvider),
       routerConfig: router,
       supportedLocales: const [Locale('en'), Locale('ar')],
-      localizationsDelegates: const [
-        AppLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
+      localizationsDelegates: appDelegates,
+      builder: (context, child) => PhoneFrame(child: child!),
     );
   }
 }

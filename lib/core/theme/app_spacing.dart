@@ -18,6 +18,10 @@ abstract class AppRadius {
 
 /// Fixed sizes for icons and controls.
 abstract class AppSizes {
+  // A browser window wider than this shows the app in a phone-sized frame.
+  static const phoneFrameBreakpoint = 600.0;
+  static const phoneFrameWidth = 430.0;
+
   static const buttonHeight = 48.0;
   static const spinner = 20.0;
   static const spinnerStroke = 2.0;

@@ -11,6 +11,7 @@ import 'package:hobiverse/features/marketplace/data/repositories/mock_marketplac
 import 'package:hobiverse/features/onboarding/data/repositories/mock_user_hobbies_repository.dart';
 import 'package:hobiverse/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:hobiverse/core/config/app_delegates.dart';
 
 /// A mock whose community list can be made to fail.
 class FailingCommunityRepository extends MockCommunityRepository {
@@ -45,7 +46,7 @@ Widget app({
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: themeMode,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      localizationsDelegates: appDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: const CommunitiesScreen(),
     ),

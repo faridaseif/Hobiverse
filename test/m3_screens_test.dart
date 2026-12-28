@@ -1,6 +1,3 @@
-import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:flutter_localizations/flutter_localizations.dart'
-    show GlobalWidgetsLocalizations;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hobiverse/core/widgets/pill_switcher.dart';
@@ -16,6 +13,7 @@ import 'package:hobiverse/features/onboarding/presentation/providers/my_hobbies_
 import 'package:hobiverse/features/onboarding/presentation/screens/onboarding_screen.dart';
 import 'package:hobiverse/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:hobiverse/core/config/app_delegates.dart';
 
 Widget app(
   Widget home, {
@@ -31,13 +29,7 @@ Widget app(
     ],
     child: MaterialApp(
       locale: locale,
-      // The same delegates as lib/app.dart, so Arabic works.
-      localizationsDelegates: const [
-        AppLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
+      localizationsDelegates: appDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: home,
     ),

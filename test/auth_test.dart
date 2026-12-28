@@ -7,6 +7,7 @@ import 'package:hobiverse/features/auth/presentation/screens/login_screen.dart';
 import 'package:hobiverse/features/auth/presentation/screens/sign_up_screen.dart';
 import 'package:hobiverse/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:hobiverse/core/config/app_delegates.dart';
 
 /// Opens the whole app with a signed-out mock auth.
 Future<ProviderContainer> _openSignedOut(WidgetTester tester) async {
@@ -145,7 +146,7 @@ void main() {
         ProviderScope(
           child: MaterialApp(
             locale: Locale(locale),
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            localizationsDelegates: appDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: const LoginScreen(),
           ),
