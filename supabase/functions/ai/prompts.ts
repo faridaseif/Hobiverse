@@ -12,10 +12,15 @@ const ARABIC =
   "just to sound Egyptian. Keep sentences short and natural, as a friend would say them.";
 
 const ONE_READER =
-  "In Arabic, speak to one person in the masculine singular all the way through (إنت, جرب, اختار).";
+  "Speak to one person in the masculine singular all the way through (إنت, جرب, اختار).";
 
 const languageRule = (language: string) =>
   language === "ar" ? ARABIC : "Write in clear, friendly English.";
+
+// For texts the AI writes itself. The English one never mentions Arabic: with
+// the Arabic rules in view, the model once answered in Arabic.
+const voiceRule = (language: string) =>
+  language === "ar" ? `${ARABIC} ${ONE_READER}` : "Write in clear, friendly English only.";
 
 /** Translates a post, comment, listing or event. */
 export const translatePrompt = (language: string) =>
@@ -31,7 +36,8 @@ export const discoverPrompt = (language: string) =>
 "hobbies" are the only hobbies in the app. Pick the three that fit "person" best, best first.
 Weigh their interests, experience, budget in EGP to start, free hours a week and preferences.
 For each: "why" is one or two sentences that refer to what they said, and "first_step" is one
-small thing to do this week. ${languageRule(language)} ${ONE_READER}
+small thing to do this week.
+Language of "why" and "first_step": ${voiceRule(language)}
 Don't name shops, places, people, events, products for sale or exact prices.`;
 
 /** Plans a starter kit. */
@@ -45,8 +51,10 @@ budget; if that isn't realistic, choose cheaper versions and say so in "advice".
 "guide_items" shows typical prices.
 "listing_ids": ids from "listings" that really are that item and suit it, best first; otherwise an
 empty list. Most items will have none. Never make up an id. The app shows the listings itself, so
-never mention a listing, its id or its product in any text: write as if you had not seen them.
+never mention a listing, its id or its product in any text: write as if you had not seen them, and
+never say that the person already has something or can get it for free.
 "name_en" is the kind of item in English and "name_ar" the word people in Egypt use for it. Both are
-generic, like "Beginner camera" or "Cotton yarn", without a brand, model or shop.
+generic, like "Beginner camera" or "Cotton yarn", without a brand, model or shop,
+also for apps and software.
 "note" is one short sentence on what to look for. "advice" is one or two sentences for this person.
-For "note" and "advice": ${languageRule(language)} ${ONE_READER}`;
+Language of "note" and "advice": ${voiceRule(language)}`;

@@ -114,7 +114,7 @@ void main() {
     // ignore: avoid_print
     print('EN title: ${en.title}\nEN body: ${en.body}');
     expect('${en.title}${en.body}', isNot(matches(arabic)));
-    expect(en.body.toLowerCase(), contains('yarn'));
+    expect(en.body.toLowerCase(), matches('yarn|thread')); // خيط is both
   }, timeout: const Timeout(Duration(minutes: 3)));
 
   for (final language in ['ar', 'en']) {

@@ -174,6 +174,14 @@ export function checkTranslation(answer: Row, original: { title: string; body: s
   return { title: original.title ? title : "", body: original.body ? body : "" };
 }
 
+/** Whether [texts] are in the language that was asked for. Names may differ. */
+export function isInLanguage(texts: string[], language: string): boolean {
+  const all = texts.join(" ");
+  const arabic = (all.match(/[\u0600-\u06ff]/g) ?? []).length;
+  const latin = (all.match(/[a-z]/gi) ?? []).length;
+  return arabic + latin === 0 || (arabic > latin) === (language === "ar");
+}
+
 /** Up to three different real hobbies, each with a reason. */
 export function checkMatches(answer: Row, slugs: string[]) {
   const seen = new Set<string>();

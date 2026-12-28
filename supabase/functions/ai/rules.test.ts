@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
+import * as prompts from "./prompts.ts";
 import * as rules from "./rules.ts";
 
 const id = "11111111-1111-4111-8111-111111111111";
@@ -87,4 +88,17 @@ test("our own listing ids never reach the reader", () => {
   }, []);
   assert.equal(kit.advice, "خليك مع الخيط المجاني ده واختار إبرة 4 mm.");
   assert.equal(kit.items[0].note, "Take the yarn, size XL2 is fine");
+});
+
+test("knows an answer in the wrong language", () => {
+  assert.ok(rules.isInLanguage(["Crochet is calm", "Try a كروشيه stitch"], "en"));
+  assert.ok(rules.isInLanguage(["جرب LEGO في البيت مع صاحبك"], "ar"));
+  assert.ok(!rules.isInLanguage(["إنت بتحب الهدوء"], "en"));
+  assert.ok(!rules.isInLanguage(["You like calm"], "ar"));
+});
+
+test("English prompts say nothing about writing in Arabic, apart from item names", () => {
+  assert.doesNotMatch(prompts.discoverPrompt("en"), /Arabic|[\u0600-\u06ff]/);
+  assert.doesNotMatch(prompts.planPrompt("en"), /dialect|[\u0600-\u06ff]/);
+  assert.match(prompts.discoverPrompt("ar"), /Egyptian Arabic.*masculine/s);
 });

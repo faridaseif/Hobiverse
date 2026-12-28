@@ -5,7 +5,7 @@
 // from the database, count the request, ask the AI, check the answer.
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@^2";
 
-import { ask } from "./groq.ts";
+import { ask, type Question } from "./groq.ts";
 import { discoverPrompt, planPrompt, translatePrompt } from "./prompts.ts";
 import {
   AiError,
@@ -13,6 +13,7 @@ import {
   checkPlan,
   checkTranslation,
   discoverSchema,
+  isInLanguage,
   planSchema,
   readDiscover,
   readPlan,
@@ -80,6 +81,24 @@ async function takeTurn(caller: Caller, kind: Kind) {
   if (data !== true) throw new AiError("limit", 429);
 }
 
+/**
+ * Asks, and checks the answer with [check]. An answer in the wrong language is
+ * asked for once more and then given up: nobody should get to see it.
+ */
+async function askIn<T>(
+  language: string,
+  question: Question,
+  check: (answer: Row) => T,
+  textsOf: (checked: T) => string[],
+): Promise<T> {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const checked = check(await ask(question));
+    if (isInLanguage(textsOf(checked), language)) return checked;
+    console.error("answer in the wrong language");
+  }
+  throw new AiError("unavailable", 502);
+}
+
 async function sha256(text: string): Promise<string> {
   const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
   return [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -145,16 +164,16 @@ async function discover(caller: Caller, body: Row) {
   const slugs = hobbies.map((hobby) => hobby.slug as string);
 
   await takeTurn(caller, "discover");
-  const answer = await ask({
+  const matches = await askIn(language, {
     system: discoverPrompt(language),
     data: { person, hobbies: hobbies.map(({ slug, name_en }) => ({ slug, name: name_en })) },
     schemaName: "hobbies",
     schema: discoverSchema(slugs),
     effort: "medium",
     maxAnswer: 3000,
-  });
+  }, (answer) => checkMatches(answer, slugs), (found) => found.flatMap((m) => [m.why, m.first_step]));
   return {
-    matches: checkMatches(answer, slugs).map(({ hobby, ...rest }) => ({
+    matches: matches.map(({ hobby, ...rest }) => ({
       hobby_id: hobbies.find((row) => row.slug === hobby)!.id,
       ...rest,
     })),
@@ -182,7 +201,7 @@ async function plan(caller: Caller, body: Row) {
   const realIds = new Map(listings.data.map((row, i) => [`L${i + 1}`, row.id as string]));
 
   await takeTurn(caller, "plan");
-  const answer = await ask({
+  const kit = await askIn(language, {
     system: planPrompt(language),
     data: {
       hobby: hobby.data.name_en,
@@ -198,8 +217,10 @@ async function plan(caller: Caller, body: Row) {
     schema: planSchema,
     effort: "medium",
     maxAnswer: 4500,
-  });
-  const kit = checkPlan(answer, [...realIds.keys()]);
+  }, (answer) => checkPlan(answer, [...realIds.keys()]), (made) => [
+    made.advice,
+    ...made.items.map((item) => item.note),
+  ]);
   return {
     ...kit,
     items: kit.items.map((item) => ({
