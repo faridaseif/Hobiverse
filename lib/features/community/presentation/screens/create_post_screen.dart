@@ -6,6 +6,10 @@ import '../../../../core/constants/enums.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../drafts/data/models/draft.dart';
+import '../../../drafts/presentation/widgets/draft_button.dart';
+import '../../../drafts/presentation/widgets/draft_guard.dart';
+import '../../../drafts/presentation/widgets/save_draft.dart';
 import '../../data/models/post.dart';
 import '../providers/community_details_provider.dart';
 import '../providers/post_providers.dart';
@@ -14,16 +18,19 @@ import '../widgets/post_photos_field.dart';
 
 /// The form to write a new post in a community, or to edit [post].
 class CreatePostScreen extends ConsumerStatefulWidget {
-  /// Creates the form. Give [post] to edit it instead of writing a new one.
+  /// Creates the form. Give [post] to edit it instead of writing a new one, or
+  /// [draft] to go on with one.
   const CreatePostScreen({
     super.key,
     required this.hobbyId,
     this.post,
+    this.draft,
     this.initialType = PostType.discussion,
   });
 
   final String hobbyId;
   final Post? post;
+  final Draft? draft;
   final PostType initialType;
 
   /// Creates the state that holds the form.
@@ -33,13 +40,62 @@ class CreatePostScreen extends ConsumerStatefulWidget {
 
 class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
   final _formKey = GlobalKey<FormState>();
-  late final _title = TextEditingController(text: widget.post?.title ?? '');
-  late final _body = TextEditingController(text: widget.post?.body ?? '');
+  final _title = TextEditingController();
+  final _body = TextEditingController();
   late PostType _type = widget.post?.type ?? widget.initialType;
   List<String> _photos = [];
+  int? _draftId;
+  late String _unchanged; // the form as it was opened or last saved
   bool _saving = false;
 
   bool get _isEditing => widget.post != null;
+
+  // Fills the fields from the post or the draft.
+  @override
+  void initState() {
+    super.initState();
+    _title.text = widget.post?.title ?? '';
+    _body.text = widget.post?.body ?? '';
+    final draft = widget.draft;
+    if (draft != null) {
+      _draftId = draft.id;
+      _title.text = draft.data['title'] as String;
+      _body.text = draft.data['body'] as String;
+      _type = PostType.values.byName(draft.data['type'] as String);
+      _photos = draft.photos;
+    }
+    _unchanged = _content();
+  }
+
+  // Everything in the form as one text, to see whether something changed.
+  String _content() =>
+      [_type.name, _title.text, _body.text, ..._photos].join('\n');
+
+  // Keeps the form as a draft on this device. False when that failed.
+  Future<bool> _saveDraft() async {
+    final content = _content();
+    final id = await saveDraft(
+      context,
+      ref,
+      Draft(
+        id: _draftId,
+        kind: DraftKind.post,
+        title: _title.text.trim().isEmpty ? _body.text.trim() : _title.text,
+        data: {
+          'hobby_id': widget.hobbyId,
+          'type': _type.name,
+          'title': _title.text,
+          'body': _body.text,
+        },
+        photos: _photos,
+        updatedAt: DateTime.now(),
+      ),
+    );
+    if (id == null) return false;
+    _draftId = id;
+    _unchanged = content;
+    return true;
+  }
 
   @override
   void dispose() {
@@ -93,6 +149,7 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
               body: _body.text,
               imagePaths: _photos,
             );
+        await dropPublishedDraft(ref, _draftId);
       }
       messenger.showSnackBar(SnackBar(
         content: Text(
@@ -139,13 +196,28 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
   /// Draws the form.
   @override
   Widget build(BuildContext context) {
+    // Keeps the community's posts loaded while publishing, also when the form
+    // was opened from the drafts instead of from the community.
+    if (!_isEditing) ref.watch(communityPostsProvider(widget.hobbyId));
     final l10n = AppLocalizations.of(context)!;
-    const gap = SizedBox(height: AppSpacing.md);
+    return DraftGuard(
+      enabled: !_isEditing,
+      hasChanges: () => _content() != _unchanged,
+      onSave: _saveDraft,
+      child: _buildScaffold(l10n),
+    );
+  }
 
+  // The title bar and the fields.
+  Widget _buildScaffold(AppLocalizations l10n) {
+    const gap = SizedBox(height: AppSpacing.md);
     return Scaffold(
       appBar: AppBar(
         title:
             Text(_isEditing ? l10n.communityEditPost : l10n.communityNewPost),
+        actions: [
+          if (!_isEditing) DraftButton(onPressed: _saving ? null : _saveDraft),
+        ],
       ),
       body: SafeArea(
         child: Form(

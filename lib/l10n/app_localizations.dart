@@ -2947,6 +2947,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 person is already going} other{{count} people are already going}}'**
   String eventCapacityTooLow(int count);
+
+  /// No description provided for @draftSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save draft'**
+  String get draftSave;
+
+  /// No description provided for @draftSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft saved on this device.'**
+  String get draftSaved;
+
+  /// No description provided for @draftFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The draft could not be saved.'**
+  String get draftFailed;
+
+  /// No description provided for @draftKeepTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as a draft?'**
+  String get draftKeepTitle;
+
+  /// No description provided for @draftKeepText.
+  ///
+  /// In en, this message translates to:
+  /// **'You can go on with it later from your profile.'**
+  String get draftKeepText;
+
+  /// No description provided for @draftsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My drafts'**
+  String get draftsTitle;
+
+  /// No description provided for @draftsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No drafts yet. Unfinished posts, events and listings appear here.'**
+  String get draftsEmpty;
+
+  /// No description provided for @draftUntitled.
+  ///
+  /// In en, this message translates to:
+  /// **'No title yet'**
+  String get draftUntitled;
+
+  /// No description provided for @draftPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Post'**
+  String get draftPost;
+
+  /// No description provided for @draftEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Event'**
+  String get draftEvent;
+
+  /// No description provided for @draftListing.
+  ///
+  /// In en, this message translates to:
+  /// **'Listing'**
+  String get draftListing;
+
+  /// No description provided for @draftDeleteQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this draft?'**
+  String get draftDeleteQuestion;
+
+  /// No description provided for @checklistsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My checklists'**
+  String get checklistsTitle;
+
+  /// No description provided for @checklistsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No checklists yet. Make one, or save a starter kit as a checklist.'**
+  String get checklistsEmpty;
+
+  /// No description provided for @checklistNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New checklist'**
+  String get checklistNew;
+
+  /// No description provided for @checklistRename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get checklistRename;
+
+  /// No description provided for @checklistDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete checklist'**
+  String get checklistDelete;
+
+  /// No description provided for @checklistTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get checklistTitle;
+
+  /// No description provided for @checklistRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'This can\'t be empty'**
+  String get checklistRequired;
+
+  /// No description provided for @checklistSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get checklistSave;
+
+  /// No description provided for @checklistDeleteQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this checklist and everything on it?'**
+  String get checklistDeleteQuestion;
+
+  /// No description provided for @checklistEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing on this list yet. Add the materials and tools you need.'**
+  String get checklistEmpty;
+
+  /// No description provided for @checklistGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This checklist was deleted.'**
+  String get checklistGone;
+
+  /// No description provided for @checklistAddItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get checklistAddItem;
+
+  /// No description provided for @checklistEditItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit item'**
+  String get checklistEditItem;
+
+  /// No description provided for @checklistItemName.
+  ///
+  /// In en, this message translates to:
+  /// **'Material or tool'**
+  String get checklistItemName;
+
+  /// No description provided for @checklistItemPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated price (EGP, optional)'**
+  String get checklistItemPrice;
+
+  /// No description provided for @checklistDeleteItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this item?'**
+  String get checklistDeleteItem;
+
+  /// No description provided for @checklistOpenListing.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in the marketplace'**
+  String get checklistOpenListing;
+
+  /// No description provided for @checklistProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done'**
+  String checklistProgress(int done, int total);
+
+  /// No description provided for @checklistCostLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Still to buy: about {amount} (estimate)'**
+  String checklistCostLeft(String amount);
+
+  /// No description provided for @kitSaveChecklist.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as a checklist'**
+  String get kitSaveChecklist;
+
+  /// No description provided for @kitChecklistTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{hobby} starter kit'**
+  String kitChecklistTitle(String hobby);
 }
 
 class _AppLocalizationsDelegate

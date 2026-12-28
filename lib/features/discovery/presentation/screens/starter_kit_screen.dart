@@ -18,6 +18,7 @@ import '../providers/starter_kit_provider.dart';
 import '../widgets/discovery_format.dart';
 import '../widgets/kit_lines.dart';
 import '../widgets/kit_summary_card.dart';
+import '../widgets/save_kit_button.dart';
 
 /// Starter kit: pick a hobby and a budget, get a kit of real listings.
 class StarterKitScreen extends ConsumerStatefulWidget {
@@ -128,7 +129,7 @@ class _StarterKitScreenState extends ConsumerState<StarterKitScreen> {
   }
 
   // The built kit, or a hint, loading or error state.
-  List<Widget> _buildResult(AppLocalizations l10n) {
+  List<Widget> _buildResult(AppLocalizations l10n, List<Hobby> hobbies) {
     final result = ref.watch(starterKitProvider);
     if (result.isLoading) return const [LoadingState()];
     if (result.hasError) return [ErrorState(onRetry: _build)];
@@ -145,6 +146,11 @@ class _StarterKitScreenState extends ConsumerState<StarterKitScreen> {
 
     final found = kit.found;
     final missing = kit.missing;
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+    var hobbyName = '';
+    for (final hobby in hobbies) {
+      if (hobby.id == kit.hobbyId) hobbyName = hobby.name(isArabic);
+    }
     return [
       KitSummaryCard(kit: kit),
       const SizedBox(height: AppSpacing.lg),
@@ -162,6 +168,12 @@ class _StarterKitScreenState extends ConsumerState<StarterKitScreen> {
         const SizedBox(height: AppSpacing.sm),
         MissingKitLines(lines: missing),
       ],
+      const SizedBox(height: AppSpacing.md),
+      SaveKitButton(
+        key: ObjectKey(kit),
+        kit: kit,
+        title: l10n.kitChecklistTitle(hobbyName),
+      ),
     ];
   }
 
@@ -188,7 +200,7 @@ class _StarterKitScreenState extends ConsumerState<StarterKitScreen> {
           const SizedBox(height: AppSpacing.md),
           _buildForm(l10n, hobbies.value!),
           const SizedBox(height: AppSpacing.lg),
-          ..._buildResult(l10n),
+          ..._buildResult(l10n, hobbies.value!),
         ],
       );
     }

@@ -6,6 +6,7 @@ import 'package:hobiverse/features/auth/presentation/screens/login_screen.dart';
 import 'package:hobiverse/features/auth/presentation/screens/sign_up_screen.dart';
 import 'package:hobiverse/features/chat/presentation/screens/chat_screen.dart';
 import 'package:hobiverse/features/chat/presentation/screens/conversations_screen.dart';
+import 'package:hobiverse/features/checklists/presentation/screens/checklists_screen.dart';
 import 'package:hobiverse/features/community/presentation/screens/communities_screen.dart';
 import 'package:hobiverse/features/community/presentation/screens/community_member_screen.dart';
 import 'package:hobiverse/features/community/presentation/screens/community_screen.dart';
@@ -14,6 +15,7 @@ import 'package:hobiverse/features/discovery/data/models/hobby.dart';
 import 'package:hobiverse/features/discovery/presentation/screens/discover_screen.dart';
 import 'package:hobiverse/features/discovery/presentation/screens/hobby_guide_screen.dart';
 import 'package:hobiverse/features/discovery/presentation/screens/starter_kit_screen.dart';
+import 'package:hobiverse/features/drafts/presentation/screens/drafts_screen.dart';
 import 'package:hobiverse/features/events/presentation/screens/create_event_screen.dart';
 import 'package:hobiverse/features/events/presentation/screens/event_details_screen.dart';
 import 'package:hobiverse/features/events/presentation/screens/events_screen.dart';
@@ -53,6 +55,8 @@ void main() {
     ),
     'notifications': const NotificationsScreen(),
     'profile': const ProfileScreen(),
+    'drafts': const DraftsScreen(),
+    'checklists': const ChecklistsScreen(),
     'discover': const DiscoverScreen(),
     'guide': HobbyGuideScreen(
       hobby: Hobby(

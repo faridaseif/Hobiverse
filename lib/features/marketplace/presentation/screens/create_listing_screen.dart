@@ -8,6 +8,10 @@ import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/location_pill.dart';
 import '../../../../core/widgets/pill_switcher.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../drafts/data/models/draft.dart';
+import '../../../drafts/presentation/widgets/draft_button.dart';
+import '../../../drafts/presentation/widgets/draft_guard.dart';
+import '../../../drafts/presentation/widgets/save_draft.dart';
 import '../../data/models/form_photo.dart';
 import '../../data/models/listing.dart';
 import '../../data/models/listing_image.dart';
@@ -26,10 +30,12 @@ import 'listing_details_screen.dart';
 
 /// The form for a new listing, or for editing [listing].
 class CreateListingScreen extends ConsumerStatefulWidget {
-  /// Creates the screen. Pass [listing] to edit it.
-  const CreateListingScreen({super.key, this.listing});
+  /// Creates the screen. Pass [listing] to edit it, or [draft] to go on with
+  /// one.
+  const CreateListingScreen({super.key, this.listing, this.draft});
 
   final Listing? listing;
+  final Draft? draft;
 
   /// Creates the state that holds what the user typed.
   @override
@@ -53,14 +59,19 @@ class _CreateListingScreenState extends ConsumerState<CreateListingScreen> {
   Listing? _stored;
   bool _dirty = false;
   bool _saving = false;
+  int? _draftId;
 
   bool get _isEdit => widget.listing != null;
+
+  // A listing that is already online, even without all its photos, is no draft.
+  bool get _canBeDraft => _stored == null;
 
   // Fills the fields from the listing being edited.
   @override
   void initState() {
     super.initState();
     _governorateId = ref.read(homeGovernorateProvider);
+    if (widget.draft != null) _fillFromDraft(widget.draft!);
     final old = widget.listing;
     if (old == null) return;
     _stored = old;
@@ -89,6 +100,52 @@ class _CreateListingScreenState extends ConsumerState<CreateListingScreen> {
     _swapFor.dispose();
     _description.dispose();
     super.dispose();
+  }
+
+  // Fills the fields from a draft.
+  void _fillFromDraft(Draft draft) {
+    final data = draft.data;
+    final condition = data['condition'] as String?;
+    _draftId = draft.id;
+    _type = ListingType.values.byName(data['type'] as String);
+    _hobbyId = data['hobby_id'] as String?;
+    _condition =
+        condition == null ? null : ListingCondition.values.byName(condition);
+    _governorateId = data['governorate_id'] as int;
+    _title.text = data['title'] as String;
+    _price.text = data['price'] as String;
+    _swapFor.text = data['swap_for'] as String;
+    _description.text = data['description'] as String;
+    _photos.addAll([for (final path in draft.photos) FormPhoto(path: path)]);
+  }
+
+  // Keeps the form as a draft on this device. False when that failed.
+  Future<bool> _saveDraft() async {
+    final id = await saveDraft(
+      context,
+      ref,
+      Draft(
+        id: _draftId,
+        kind: DraftKind.listing,
+        title: _title.text.trim(),
+        data: {
+          'type': _type.name,
+          'hobby_id': _hobbyId,
+          'condition': _condition?.name,
+          'governorate_id': _governorateId,
+          'title': _title.text,
+          'price': _price.text,
+          'swap_for': _swapFor.text,
+          'description': _description.text,
+        },
+        photos: [for (final photo in _photos) photo.path],
+        updatedAt: DateTime.now(),
+      ),
+    );
+    if (id == null) return false;
+    _draftId = id;
+    if (mounted) setState(() => _dirty = false);
+    return true;
   }
 
   // Applies a change made outside the text fields.
@@ -155,6 +212,7 @@ class _CreateListingScreenState extends ConsumerState<CreateListingScreen> {
             removed: _removed,
             onStored: (listing) => _stored = listing,
           );
+      if (mounted) await dropPublishedDraft(ref, _draftId);
       if (!mounted) return;
       showMessage(messenger, l10n.listingLive);
       if (_isEdit) {
@@ -173,8 +231,15 @@ class _CreateListingScreenState extends ConsumerState<CreateListingScreen> {
     }
   }
 
-  // "Discard changes?" before leaving.
+  // Before leaving: "Save as a draft?" or, for one that is already online,
+  // "Discard changes?".
   Future<void> _askToLeave() async {
+    if (_canBeDraft) {
+      final keep = await askToKeepDraft(context);
+      if (keep == null || (keep && !await _saveDraft())) return;
+      if (mounted) Navigator.pop(context);
+      return;
+    }
     final l10n = AppLocalizations.of(context)!;
     final discard = await showDialog<bool>(
       context: context,
@@ -209,6 +274,10 @@ class _CreateListingScreenState extends ConsumerState<CreateListingScreen> {
       child: Scaffold(
         appBar: AppBar(
           title: Text(_isEdit ? l10n.editListing : l10n.createListingTitle),
+          actions: [
+            if (_canBeDraft)
+              DraftButton(onPressed: _saving ? null : _saveDraft),
+          ],
         ),
         body: AbsorbPointer(
           absorbing: _saving,

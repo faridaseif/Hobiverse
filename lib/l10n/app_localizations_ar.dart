@@ -1687,4 +1687,112 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get draftSave => 'احفظ مسودة';
+
+  @override
+  String get draftSaved => 'المسودة اتحفظت على الجهاز ده.';
+
+  @override
+  String get draftFailed => 'المسودة ماتحفظتش.';
+
+  @override
+  String get draftKeepTitle => 'تحفظها كمسودة؟';
+
+  @override
+  String get draftKeepText => 'تقدر تكمّلها بعدين من صفحتك الشخصية.';
+
+  @override
+  String get draftsTitle => 'مسوداتي';
+
+  @override
+  String get draftsEmpty =>
+      'مفيش مسودات لسه. المنشورات والفعاليات والإعلانات اللي ماخلصتش هتظهر هنا.';
+
+  @override
+  String get draftUntitled => 'من غير عنوان';
+
+  @override
+  String get draftPost => 'منشور';
+
+  @override
+  String get draftEvent => 'فعالية';
+
+  @override
+  String get draftListing => 'إعلان';
+
+  @override
+  String get draftDeleteQuestion => 'تمسح المسودة دي؟';
+
+  @override
+  String get checklistsTitle => 'قوائمي';
+
+  @override
+  String get checklistsEmpty =>
+      'مفيش قوائم لسه. اعمل واحدة، أو احفظ طقم بداية كقائمة.';
+
+  @override
+  String get checklistNew => 'قائمة جديدة';
+
+  @override
+  String get checklistRename => 'غيّر الاسم';
+
+  @override
+  String get checklistDelete => 'امسح القائمة';
+
+  @override
+  String get checklistTitle => 'العنوان';
+
+  @override
+  String get checklistRequired => 'ماينفعش يكون فاضي';
+
+  @override
+  String get checklistSave => 'احفظ';
+
+  @override
+  String get checklistDeleteQuestion => 'تمسح القائمة دي وكل اللي فيها؟';
+
+  @override
+  String get checklistEmpty =>
+      'القائمة دي فاضية. ضيف الخامات والأدوات اللي محتاجها.';
+
+  @override
+  String get checklistGone => 'القائمة دي اتمسحت.';
+
+  @override
+  String get checklistAddItem => 'ضيف حاجة';
+
+  @override
+  String get checklistEditItem => 'عدّل';
+
+  @override
+  String get checklistItemName => 'خامة أو أداة';
+
+  @override
+  String get checklistItemPrice => 'السعر التقريبي (جنيه، اختياري)';
+
+  @override
+  String get checklistDeleteItem => 'تمسح الحاجة دي؟';
+
+  @override
+  String get checklistOpenListing => 'افتحها في السوق';
+
+  @override
+  String checklistProgress(int done, int total) {
+    return 'خلص $done من $total';
+  }
+
+  @override
+  String checklistCostLeft(String amount) {
+    return 'لسه هتشتري بحوالي $amount (تقدير)';
+  }
+
+  @override
+  String get kitSaveChecklist => 'احفظه كقائمة';
+
+  @override
+  String kitChecklistTitle(String hobby) {
+    return 'طقم بداية: $hobby';
+  }
 }

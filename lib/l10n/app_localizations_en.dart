@@ -1659,4 +1659,113 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get draftSave => 'Save draft';
+
+  @override
+  String get draftSaved => 'Draft saved on this device.';
+
+  @override
+  String get draftFailed => 'The draft could not be saved.';
+
+  @override
+  String get draftKeepTitle => 'Save as a draft?';
+
+  @override
+  String get draftKeepText => 'You can go on with it later from your profile.';
+
+  @override
+  String get draftsTitle => 'My drafts';
+
+  @override
+  String get draftsEmpty =>
+      'No drafts yet. Unfinished posts, events and listings appear here.';
+
+  @override
+  String get draftUntitled => 'No title yet';
+
+  @override
+  String get draftPost => 'Post';
+
+  @override
+  String get draftEvent => 'Event';
+
+  @override
+  String get draftListing => 'Listing';
+
+  @override
+  String get draftDeleteQuestion => 'Delete this draft?';
+
+  @override
+  String get checklistsTitle => 'My checklists';
+
+  @override
+  String get checklistsEmpty =>
+      'No checklists yet. Make one, or save a starter kit as a checklist.';
+
+  @override
+  String get checklistNew => 'New checklist';
+
+  @override
+  String get checklistRename => 'Rename';
+
+  @override
+  String get checklistDelete => 'Delete checklist';
+
+  @override
+  String get checklistTitle => 'Title';
+
+  @override
+  String get checklistRequired => 'This can\'t be empty';
+
+  @override
+  String get checklistSave => 'Save';
+
+  @override
+  String get checklistDeleteQuestion =>
+      'Delete this checklist and everything on it?';
+
+  @override
+  String get checklistEmpty =>
+      'Nothing on this list yet. Add the materials and tools you need.';
+
+  @override
+  String get checklistGone => 'This checklist was deleted.';
+
+  @override
+  String get checklistAddItem => 'Add item';
+
+  @override
+  String get checklistEditItem => 'Edit item';
+
+  @override
+  String get checklistItemName => 'Material or tool';
+
+  @override
+  String get checklistItemPrice => 'Estimated price (EGP, optional)';
+
+  @override
+  String get checklistDeleteItem => 'Delete this item?';
+
+  @override
+  String get checklistOpenListing => 'Open in the marketplace';
+
+  @override
+  String checklistProgress(int done, int total) {
+    return '$done of $total done';
+  }
+
+  @override
+  String checklistCostLeft(String amount) {
+    return 'Still to buy: about $amount (estimate)';
+  }
+
+  @override
+  String get kitSaveChecklist => 'Save as a checklist';
+
+  @override
+  String kitChecklistTitle(String hobby) {
+    return '$hobby starter kit';
+  }
 }

@@ -8,11 +8,13 @@ import '../../../../core/widgets/tap_scale.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../auth/presentation/providers/auth_provider.dart';
 import '../../../../core/widgets/language_button.dart';
+import '../../../checklists/presentation/screens/checklists_screen.dart';
 import '../../../community/presentation/screens/community_member_screen.dart';
+import '../../../drafts/presentation/screens/drafts_screen.dart';
 import '../../../events/presentation/screens/my_events_screen.dart';
 import '../../../marketplace/presentation/screens/marketplace_profile_entry.dart';
 
-/// Your listings, events and posts as tiles, then the language and log out.
+/// Your listings, events, posts, drafts and checklists as tiles, then the language and log out.
 class ProfileMenu extends ConsumerWidget {
   /// Creates the menu.
   const ProfileMenu({super.key, required this.onLogOut});
@@ -66,7 +68,7 @@ class ProfileMenu extends ConsumerWidget {
     );
   }
 
-  /// Draws the six tiles and the card under them.
+  /// Draws the eight tiles and the card under them.
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
@@ -90,6 +92,12 @@ class ProfileMenu extends ConsumerWidget {
               () => openMyEvents(context)),
           _tile(context, 'plants', Icons.forum_rounded, l10n.communityMyPage,
               () => openMemberPage(context, ref.read(authProvider) ?? '')),
+        ),
+        _pair(
+          _tile(context, 'photography', Icons.drafts_rounded, l10n.draftsTitle,
+              () => openDrafts(context)),
+          _tile(context, 'baking', Icons.checklist_rounded,
+              l10n.checklistsTitle, () => openChecklists(context)),
         ),
         Card(
           margin: EdgeInsets.zero,

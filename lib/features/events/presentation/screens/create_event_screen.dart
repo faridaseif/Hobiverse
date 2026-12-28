@@ -10,6 +10,10 @@ import '../../../../core/widgets/event_ticket.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../community/presentation/providers/community_session_provider.dart';
 import '../../../community/presentation/widgets/post_photos_field.dart';
+import '../../../drafts/data/models/draft.dart';
+import '../../../drafts/presentation/widgets/draft_button.dart';
+import '../../../drafts/presentation/widgets/draft_guard.dart';
+import '../../../drafts/presentation/widgets/save_draft.dart';
 import '../../data/models/event.dart';
 import '../providers/event_details_provider.dart';
 import '../providers/events_provider.dart';
@@ -19,10 +23,12 @@ import '../widgets/event_text.dart';
 /// The form to publish a workshop or meetup (local groups are meetups), or to
 /// change one you organize.
 class CreateEventScreen extends ConsumerStatefulWidget {
-  /// Creates the form, filled in when there is an [event] to change.
-  const CreateEventScreen({super.key, this.event});
+  /// Creates the form, filled in when there is an [event] to change or a
+  /// [draft] to go on with.
+  const CreateEventScreen({super.key, this.event, this.draft});
 
   final Event? event;
+  final Draft? draft;
 
   /// Creates the state that holds the form.
   @override
@@ -52,14 +58,22 @@ class _CreateEventScreenState extends ConsumerState<CreateEventScreen> {
 
   String? _oldPhoto; // the address of the photo the event already has
   bool _filled = false;
+  int? _draftId;
+  late String _unchanged; // the form as it was opened or last saved
 
-  /// Fills in the event to change, once the language is known.
+  /// Fills in the event or draft, once the language is known.
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final event = widget.event;
-    if (event == null || _filled) return;
+    if (_filled) return;
     _filled = true;
+    if (widget.event != null) _fillFromEvent(widget.event!);
+    if (widget.draft != null) _fillFromDraft(widget.draft!);
+    _unchanged = _content();
+  }
+
+  // Fills the fields from a published event.
+  void _fillFromEvent(Event event) {
     _title.text = event.title;
     _description.text = event.description;
     _venue.text = event.venue;
@@ -83,6 +97,77 @@ class _CreateEventScreenState extends ConsumerState<CreateEventScreen> {
           ref.read(eventsRepositoryProvider).getImageUrl(event.imagePath!);
       _photo = [_oldPhoto!];
     }
+  }
+
+  // Fills the fields from a draft. A time is saved as minutes since midnight.
+  void _fillFromDraft(Draft draft) {
+    final data = draft.data;
+    TimeOfDay? time(String field) {
+      final minutes = data[field] as int?;
+      if (minutes == null) return null;
+      return TimeOfDay(hour: minutes ~/ 60, minute: minutes % 60);
+    }
+
+    _draftId = draft.id;
+    _title.text = data['title'] as String;
+    _description.text = data['description'] as String;
+    _venue.text = data['venue'] as String;
+    _capacity.text = data['capacity'] as String;
+    _price.text = data['price'] as String;
+    _type = EventType.values.byName(data['type'] as String);
+    _hobbyId = data['hobby_id'] as String?;
+    _governorateId = data['governorate_id'] as int?;
+    final date = data['date'] as String?;
+    _date = date == null ? null : DateTime.parse(date);
+    _start = time('start');
+    _end = time('end');
+    if (_date != null) _dateText.text = _dateLabel(_date!);
+    _startText.text = _start?.format(context) ?? '';
+    _endText.text = _end?.format(context) ?? '';
+    _photo = draft.photos;
+  }
+
+  // Everything typed so far, by field name.
+  Map<String, dynamic> _toData() {
+    int? minutes(TimeOfDay? time) =>
+        time == null ? null : time.hour * 60 + time.minute;
+    return {
+      'type': _type.name,
+      'hobby_id': _hobbyId,
+      'title': _title.text,
+      'description': _description.text,
+      'governorate_id': _governorateId,
+      'venue': _venue.text,
+      'date': _date?.toIso8601String(),
+      'start': minutes(_start),
+      'end': minutes(_end),
+      'capacity': _capacity.text,
+      'price': _price.text,
+    };
+  }
+
+  // The form as one text, to see whether something changed.
+  String _content() => '${_toData()}$_photo';
+
+  // Keeps the form as a draft on this device. False when that failed.
+  Future<bool> _saveDraft() async {
+    final content = _content();
+    final id = await saveDraft(
+      context,
+      ref,
+      Draft(
+        id: _draftId,
+        kind: DraftKind.event,
+        title: _title.text.trim(),
+        data: _toData(),
+        photos: _photo,
+        updatedAt: DateTime.now(),
+      ),
+    );
+    if (id == null) return false;
+    _draftId = id;
+    _unchanged = content;
+    return true;
   }
 
   // A date such as "Thu, Dec 31, 2026".
@@ -118,7 +203,7 @@ class _CreateEventScreenState extends ConsumerState<CreateEventScreen> {
   // Opens the calendar.
   Future<void> _pickDate() async {
     final today = DateTime.now();
-    // An event being changed may already have started.
+    // An event being changed, or an old draft, may have a date in the past.
     final past = _date != null && _date!.isBefore(today);
     final first = past ? _date! : today;
     final picked = await showDatePicker(
@@ -236,6 +321,7 @@ class _CreateEventScreenState extends ConsumerState<CreateEventScreen> {
               price: price,
               imagePath: photo,
             );
+        await dropPublishedDraft(ref, _draftId);
       } else {
         await ref.read(eventDetailsProvider(event.id).notifier).updateEvent(
               hobbyId: _hobbyId!,
@@ -297,6 +383,16 @@ class _CreateEventScreenState extends ConsumerState<CreateEventScreen> {
   /// Draws the form.
   @override
   Widget build(BuildContext context) {
+    return DraftGuard(
+      enabled: widget.event == null,
+      hasChanges: () => _content() != _unchanged,
+      onSave: _saveDraft,
+      child: _buildScaffold(context),
+    );
+  }
+
+  // The title bar and the fields.
+  Widget _buildScaffold(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final isArabic = Localizations.localeOf(context).languageCode == 'ar';
     final hobbies = ref.watch(communityHobbiesProvider).value ?? [];
@@ -306,7 +402,11 @@ class _CreateEventScreenState extends ConsumerState<CreateEventScreen> {
     return Scaffold(
       appBar: AppBar(
           title:
-              Text(widget.event == null ? l10n.eventsCreate : l10n.eventEdit)),
+              Text(widget.event == null ? l10n.eventsCreate : l10n.eventEdit),
+          actions: [
+            if (widget.event == null)
+              DraftButton(onPressed: _saving ? null : _saveDraft),
+          ]),
       body: SafeArea(
         child: Form(
           key: _formKey,

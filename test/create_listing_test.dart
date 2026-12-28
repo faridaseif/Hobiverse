@@ -230,12 +230,24 @@ void main() {
     await type(tester, 'titleField', 'Half typed');
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
-    expect(find.text('Discard changes?'), findsOneWidget);
+    expect(find.text('Save as a draft?'), findsOneWidget);
 
     await tapOn(tester, find.text('Cancel'));
     expect(find.text('Half typed'), findsOneWidget);
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
+    await tapOn(tester, find.text('Discard'));
+    expect(find.byType(CreateListingScreen), findsNothing);
+  });
+
+  testWidgets('leaving with changes to a published listing asks first',
+      (tester) async {
+    await openForm(tester, MockMarketplaceRepository(), editId: 'listing-4');
+    await type(tester, 'titleField', 'Half typed');
+    expect(find.text('Save draft'), findsNothing);
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    expect(find.text('Discard changes?'), findsOneWidget);
     await tapOn(tester, find.text('Discard'));
     expect(find.byType(CreateListingScreen), findsNothing);
   });
