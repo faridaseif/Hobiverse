@@ -2,6 +2,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../ai/data/models/translated_text.dart';
+import '../../../ai/presentation/widgets/shown_text.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/models/comment.dart';
@@ -39,6 +41,13 @@ class CommentTile extends ConsumerWidget {
     final theme = Theme.of(context);
     final name = ref.watch(memberNameProvider(comment.authorId));
     final days = DateTime.now().difference(comment.createdAt).inDays;
+    final shown = ShownText.of(
+      context,
+      ref,
+      type: TranslatedContent.comment,
+      id: comment.id,
+      body: comment.body,
+    );
     final hasMenu = onEdit != null ||
         onDelete != null ||
         onToggleBest != null ||
@@ -116,7 +125,8 @@ class CommentTile extends ConsumerWidget {
                           ],
                         ),
                       const SizedBox(height: AppSpacing.xs),
-                      Text(comment.body, style: theme.textTheme.bodyMedium),
+                      Text(shown.body, style: theme.textTheme.bodyMedium),
+                      TranslateButton(shown: shown),
                       if (onReply != null)
                         Align(
                           alignment: AlignmentDirectional.centerStart,

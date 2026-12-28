@@ -1,6 +1,9 @@
 // Owner: M1.
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../ai/data/models/translated_text.dart';
+import '../../../../ai/presentation/widgets/shown_text.dart';
 import '../../../../../core/theme/app_colors.dart';
 import '../../../../../core/theme/app_spacing.dart';
 import '../../../../../core/widgets/price_tag.dart';
@@ -9,7 +12,7 @@ import '../../../data/models/listing.dart';
 import 'details_helpers.dart';
 
 /// The title, price, condition, place and age of a listing.
-class DetailsHeader extends StatelessWidget {
+class DetailsHeader extends ConsumerWidget {
   /// Creates the header.
   const DetailsHeader({
     super.key,
@@ -24,7 +27,15 @@ class DetailsHeader extends StatelessWidget {
 
   /// Stacks the rows from top to bottom.
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final shown = ShownText.of(
+      context,
+      ref,
+      type: TranslatedContent.listing,
+      id: listing.id,
+      title: listing.title,
+      body: listing.description,
+    );
     final theme = Theme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -38,7 +49,8 @@ class DetailsHeader extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.sm),
         ],
-        Text(listing.title, style: theme.textTheme.headlineMedium),
+        Text(shown.title, style: theme.textTheme.headlineMedium),
+        TranslateButton(shown: shown),
         const SizedBox(height: AppSpacing.sm),
         _buildPriceRow(context),
         const SizedBox(height: AppSpacing.sm),

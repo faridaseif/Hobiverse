@@ -6,12 +6,14 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/error_state.dart';
 import '../../../../core/widgets/loading_state.dart';
+import '../../../../core/widgets/page_width.dart';
 import '../../../../core/widgets/pill_switcher.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/models/hobby.dart';
-import '../../data/models/hobby_guide.dart';
 import '../providers/discovery_providers.dart';
+import '../widgets/ai_entry_card.dart';
 import '../widgets/guide_card.dart';
+import 'discovery_entry.dart';
 import 'hobby_guide_screen.dart';
 
 /// "Discover a hobby": every beginner guide, filtered by level.
@@ -45,88 +47,86 @@ class _DiscoverScreenState extends ConsumerState<DiscoverScreen> {
     );
   }
 
-  // The list of guide cards, or the loading, error or empty state.
-  Widget _buildList(AppLocalizations l10n) {
+  // The intro, the way to the hobby finder and the level filter.
+  Widget _buildHeader(AppLocalizations l10n) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          l10n.discoverSubtitle,
+          style: Theme.of(context).textTheme.bodyMedium,
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        AiEntryCard(
+          title: l10n.finderTitle,
+          body: l10n.finderBody,
+          onTap: () => openHobbyFinder(context),
+        ),
+        const SizedBox(height: AppSpacing.md),
+        PillSwitcher(
+          labels: [
+            l10n.allHobbies,
+            l10n.difficultyEasy,
+            l10n.difficultyMedium,
+            l10n.difficultyHard,
+          ],
+          selectedIndex: _level,
+          onSelected: (index) => setState(() => _level = index),
+        ),
+        const SizedBox(height: AppSpacing.md),
+      ],
+    );
+  }
+
+  // The guide cards, or the loading, error or empty state.
+  List<Widget> _buildGuides(AppLocalizations l10n) {
     final hobbies = ref.watch(hobbiesProvider);
     final guides = ref.watch(guidesProvider);
     if ((hobbies.hasError && !hobbies.isLoading) ||
         (guides.hasError && !guides.isLoading)) {
-      return ErrorState(onRetry: _refresh);
+      return [ErrorState(onRetry: _refresh)];
     }
     final hobbyList = hobbies.value;
     final guideList = guides.value;
-    if (hobbyList == null || guideList == null) return const LoadingState();
+    if (hobbyList == null || guideList == null) return const [LoadingState()];
 
     // Each guide with its hobby, at the picked level.
-    final shown = <(Hobby, HobbyGuide)>[];
+    final shown = <Widget>[];
     for (final guide in guideList) {
       if (_level != 0 && guide.difficulty != _level) continue;
       for (final hobby in hobbyList) {
-        if (hobby.id == guide.hobbyId) shown.add((hobby, guide));
+        if (hobby.id != guide.hobbyId) continue;
+        shown.add(Padding(
+          key: ValueKey(guide.id),
+          padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+          child: GuideCard(
+            hobby: hobby,
+            guide: guide,
+            onTap: () => _open(hobby),
+          ),
+        ));
       }
     }
     if (shown.isEmpty) {
-      return EmptyState(icon: Icons.explore_outlined, message: l10n.noGuides);
+      return [EmptyState(icon: Icons.explore_outlined, message: l10n.noGuides)];
     }
-
-    return ListView.builder(
-      physics: const AlwaysScrollableScrollPhysics(),
-      padding: const EdgeInsets.all(AppSpacing.md),
-      itemCount: shown.length,
-      itemBuilder: (context, index) => Padding(
-        padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-        child: GuideCard(
-          key: ValueKey(shown[index].$2.id),
-          hobby: shown[index].$1,
-          guide: shown[index].$2,
-          onTap: () => _open(shown[index].$1),
-        ),
-      ),
-    );
+    return shown;
   }
 
+  /// Draws one list that scrolls as a whole, so it also fits a phone held
+  /// sideways.
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-
     return Scaffold(
       appBar: AppBar(title: Text(l10n.discoverTitle)),
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: AppSizes.pageWidth),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Text(
-                      l10n.discoverSubtitle,
-                      style: Theme.of(context).textTheme.bodyMedium,
-                    ),
-                    const SizedBox(height: AppSpacing.md),
-                    PillSwitcher(
-                      labels: [
-                        l10n.allHobbies,
-                        l10n.difficultyEasy,
-                        l10n.difficultyMedium,
-                        l10n.difficultyHard,
-                      ],
-                      selectedIndex: _level,
-                      onSelected: (index) => setState(() => _level = index),
-                    ),
-                  ],
-                ),
-              ),
-              Expanded(
-                child: RefreshIndicator(
-                  onRefresh: _refresh,
-                  child: _buildList(l10n),
-                ),
-              ),
-            ],
+      body: PageWidth(
+        child: RefreshIndicator(
+          onRefresh: _refresh,
+          child: ListView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            padding: const EdgeInsets.all(AppSpacing.md),
+            children: [_buildHeader(l10n), ..._buildGuides(l10n)],
           ),
         ),
       ),

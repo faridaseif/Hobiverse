@@ -32,6 +32,8 @@ class FoundKitLine extends StatelessWidget {
             '${item.essential ? l10n.essential : l10n.niceToHave}',
             style: Theme.of(context).textTheme.labelLarge,
           ),
+          if (item.note.isNotEmpty)
+            Text(item.note, style: Theme.of(context).textTheme.bodySmall),
           const SizedBox(height: AppSpacing.xs),
           SizedBox(
             height: AppSizes.wideCardHeight,
@@ -50,9 +52,22 @@ class FoundKitLine extends StatelessWidget {
 /// The items nothing on the marketplace covers yet, with a typical price.
 class MissingKitLines extends StatelessWidget {
   /// Creates the list.
-  const MissingKitLines({super.key, required this.lines});
+  const MissingKitLines({
+    super.key,
+    required this.lines,
+    this.isPlanned = false,
+  });
 
   final List<KitLine> lines;
+  final bool isPlanned; // by the AI, so each has its own tip
+
+  // "Essential · Not matched to a listing yet" and the tip below it.
+  String _plannedText(AppLocalizations l10n, KitLine line) {
+    final item = line.item;
+    final level = item.essential ? l10n.essential : l10n.niceToHave;
+    final first = '$level · ${l10n.plannerNotListed}';
+    return item.note.isEmpty ? first : '$first\n${item.note}';
+  }
 
   /// Draws one row per item inside a white card.
   @override
@@ -72,7 +87,8 @@ class MissingKitLines extends StatelessWidget {
                     line.item.essential ? AppColors.terracotta : AppColors.sand,
               ),
               title: Text(line.item.name(isArabic)),
-              subtitle: Text(l10n.kitNotListed),
+              subtitle: Text(
+                  isPlanned ? _plannedText(l10n, line) : l10n.kitNotListed),
               trailing: Text(
                 l10n.aboutPrice(formatEgp(l10n, line.item.estPrice)),
                 style: Theme.of(context).textTheme.labelMedium,

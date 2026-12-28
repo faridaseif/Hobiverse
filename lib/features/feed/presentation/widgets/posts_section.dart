@@ -2,6 +2,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../ai/data/models/translated_text.dart';
+import '../../../ai/presentation/widgets/shown_text.dart';
 import '../../../../core/constants/enums.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/appear.dart';
@@ -43,6 +45,14 @@ class PostsSection extends ConsumerWidget {
     final isArabic = Localizations.localeOf(context).languageCode == 'ar';
     final hobby = hobbyOf(ref, post.hobbyId);
     final days = DateTime.now().difference(post.createdAt).inDays;
+    final shown = ShownText.of(
+      context,
+      ref,
+      type: TranslatedContent.post,
+      id: post.id,
+      title: post.title,
+      body: post.body,
+    );
     return PostCard(
       key: ValueKey(post.id),
       type: post.postType ?? PostType.discussion,
@@ -53,8 +63,9 @@ class PostsSection extends ConsumerWidget {
       onLikeTap: () => _like(context, ref, post),
       subtitle: '${hobby?.name(isArabic) ?? ''}'
           ' · ${l10n.postedAgo(days < 0 ? 0 : days)}',
-      title: post.title.isEmpty ? null : post.title,
-      body: post.body,
+      title: post.title.isEmpty ? null : shown.title,
+      body: shown.body,
+      buildBelowText: (ink) => TranslateButton(shown: shown, color: ink),
       imagePath: post.imagePath,
       hobbySlug: hobby?.slug ?? '',
       likeCount: post.likeCount,

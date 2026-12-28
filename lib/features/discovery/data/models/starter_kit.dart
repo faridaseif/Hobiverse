@@ -19,12 +19,19 @@ class KitLine {
 /// Built in the app, never stored, so it has no fromMap or toMap.
 class StarterKit {
   /// Creates a kit.
-  StarterKit(
-      {required this.hobbyId, required this.budget, required this.lines});
+  StarterKit({
+    required this.hobbyId,
+    required this.budget,
+    required this.lines,
+    this.advice = '',
+    this.isPlanned = false,
+  });
 
   final String hobbyId;
   final double budget; // EGP
   final List<KitLine> lines;
+  final String advice; // from the planner, may be empty
+  final bool isPlanned; // true when the AI planned it
 
   /// The lines with a listing.
   List<KitLine> get found => [
@@ -43,6 +50,15 @@ class StarterKit {
     var sum = 0.0;
     for (final line in found) {
       sum += line.price;
+    }
+    return sum;
+  }
+
+  /// What the essential items cost by their estimates.
+  double get essentialEstimate {
+    var sum = 0.0;
+    for (final line in lines) {
+      if (line.item.essential) sum += line.item.estPrice;
     }
     return sum;
   }

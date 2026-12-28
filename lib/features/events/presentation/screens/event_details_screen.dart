@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../ai/data/models/translated_text.dart';
+import '../../../ai/presentation/widgets/shown_text.dart';
 import '../../../../core/widgets/page_width.dart';
 import '../../../../core/constants/enums.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -141,6 +143,14 @@ class _EventDetailsScreenState extends ConsumerState<EventDetailsScreen> {
     final theme = Theme.of(context);
     final me = ref.watch(communityCurrentUserProvider);
     final isMine = event.organizerId == me;
+    final shown = ShownText.of(
+      context,
+      ref,
+      type: TranslatedContent.event,
+      id: event.id,
+      title: event.title,
+      body: event.description,
+    );
 
     return Scaffold(
       appBar: AppBar(
@@ -173,11 +183,12 @@ class _EventDetailsScreenState extends ConsumerState<EventDetailsScreen> {
           padding: const EdgeInsets.all(AppSpacing.md),
           children: [
             EventDetailsTicket(event: event),
+            TranslateButton(shown: shown),
             if (event.description.isNotEmpty) ...[
               const SizedBox(height: AppSpacing.md),
               SectionHeader(title: l10n.eventAbout),
               const SizedBox(height: AppSpacing.xs),
-              Text(event.description, style: theme.textTheme.bodyLarge),
+              Text(shown.body, style: theme.textTheme.bodyLarge),
             ],
             if (event.point != null) ...[
               const SizedBox(height: AppSpacing.md),

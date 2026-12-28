@@ -13,7 +13,9 @@ import 'package:hobiverse/features/community/presentation/screens/community_scre
 import 'package:hobiverse/features/community/presentation/screens/post_details_screen.dart';
 import 'package:hobiverse/features/discovery/data/models/hobby.dart';
 import 'package:hobiverse/features/discovery/presentation/screens/discover_screen.dart';
+import 'package:hobiverse/features/discovery/presentation/screens/hobby_finder_screen.dart';
 import 'package:hobiverse/features/discovery/presentation/screens/hobby_guide_screen.dart';
+import 'package:hobiverse/features/discovery/presentation/screens/kit_planner_screen.dart';
 import 'package:hobiverse/features/discovery/presentation/screens/starter_kit_screen.dart';
 import 'package:hobiverse/features/drafts/presentation/screens/drafts_screen.dart';
 import 'package:hobiverse/features/events/presentation/screens/create_event_screen.dart';
@@ -71,6 +73,8 @@ void main() {
       ),
     ),
     'starter kit': const StarterKitScreen(),
+    'hobby finder': const HobbyFinderScreen(),
+    'kit planner': const KitPlannerScreen(),
   };
 
   // A phone held upright and sideways, and a tablet both ways.

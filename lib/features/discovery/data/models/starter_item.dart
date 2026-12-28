@@ -8,6 +8,7 @@ class StarterItem {
     required this.estPrice,
     required this.essential,
     this.keywords = const [],
+    this.note = '',
   });
 
   final String nameEn;
@@ -15,6 +16,7 @@ class StarterItem {
   final double estPrice; // a typical new price in EGP
   final bool essential; // false means "nice to have"
   final List<String> keywords;
+  final String note; // the planner's tip, in the user's language
 
   /// The name in the user's language.
   String name(bool isArabic) => isArabic ? nameAr : nameEn;
@@ -49,6 +51,7 @@ class StarterItem {
       estPrice: (map['est_price'] as num).toDouble(),
       essential: map['essential'] as bool? ?? true,
       keywords: [for (final word in words) word as String],
+      note: map['note'] as String? ?? '',
     );
   }
 
@@ -60,6 +63,7 @@ class StarterItem {
       'est_price': estPrice,
       'essential': essential,
       'keywords': keywords,
+      'note': note,
     };
   }
 }

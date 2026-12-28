@@ -1,6 +1,9 @@
 // Owner: M1.
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../ai/data/models/translated_text.dart';
+import '../../../../ai/presentation/widgets/shown_text.dart';
 import '../../../../../core/theme/app_spacing.dart';
 import '../../../../../core/theme/hobby_look.dart';
 import '../../../../../l10n/app_localizations.dart';
@@ -8,7 +11,7 @@ import '../../../data/models/listing.dart';
 import 'details_helpers.dart';
 
 /// The expandable description with category, condition, type and place.
-class ItemDetailsCard extends StatelessWidget {
+class ItemDetailsCard extends ConsumerWidget {
   /// Creates the card.
   const ItemDetailsCard({
     super.key,
@@ -25,7 +28,15 @@ class ItemDetailsCard extends StatelessWidget {
 
   /// Draws a white card that opens and closes.
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final shown = ShownText.of(
+      context,
+      ref,
+      type: TranslatedContent.listing,
+      id: listing.id,
+      title: listing.title,
+      body: listing.description,
+    );
     final l10n = AppLocalizations.of(context)!;
     final look = hobbyLook(hobbySlug);
     return Card(
@@ -42,7 +53,7 @@ class ItemDetailsCard extends StatelessWidget {
         expandedCrossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (listing.description.isNotEmpty) ...[
-            Text(listing.description),
+            Text(shown.body),
             const SizedBox(height: AppSpacing.md),
           ],
           _buildRow(context, look, look.icon, l10n.category, hobbyName),

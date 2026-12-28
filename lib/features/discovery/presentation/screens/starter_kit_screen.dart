@@ -4,21 +4,18 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/app_button.dart';
-import '../../../../core/widgets/app_text_field.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/error_state.dart';
-import '../../../../core/widgets/hobby_chip.dart';
 import '../../../../core/widgets/loading_state.dart';
-import '../../../../core/widgets/section_header.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/models/hobby.dart';
 import '../../data/models/starter_kit.dart';
 import '../providers/discovery_providers.dart';
 import '../providers/starter_kit_provider.dart';
-import '../widgets/discovery_format.dart';
-import '../widgets/kit_lines.dart';
-import '../widgets/kit_summary_card.dart';
-import '../widgets/save_kit_button.dart';
+import 'discovery_entry.dart';
+import '../widgets/ai_entry_card.dart';
+import '../widgets/budget_field.dart';
+import '../widgets/kit_result.dart';
 
 /// Starter kit: pick a hobby and a budget, get a kit of real listings.
 class StarterKitScreen extends ConsumerStatefulWidget {
@@ -33,9 +30,6 @@ class StarterKitScreen extends ConsumerStatefulWidget {
 }
 
 class _StarterKitScreenState extends ConsumerState<StarterKitScreen> {
-  // Quick budgets to tap instead of typing, in EGP.
-  static const _quickBudgets = [500, 1000, 2500, 5000, 15000];
-
   final _formKey = GlobalKey<FormState>();
   final _budget = TextEditingController(text: '1000');
   String? _hobbyId;
@@ -91,31 +85,7 @@ class _StarterKitScreenState extends ConsumerState<StarterKitScreen> {
             onChanged: (value) => setState(() => _hobbyId = value),
           ),
           const SizedBox(height: AppSpacing.md),
-          AppTextField(
-            label: l10n.kitBudget,
-            controller: _budget,
-            icon: Icons.payments_outlined,
-            onlyDigits: true,
-            onChanged: (_) => setState(() {}),
-            validator: (value) {
-              final number = double.tryParse(value ?? '');
-              if (number == null || number <= 0) return l10n.kitBudgetInvalid;
-              return null;
-            },
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          Wrap(
-            spacing: AppSpacing.sm,
-            runSpacing: AppSpacing.sm,
-            children: [
-              for (final amount in _quickBudgets)
-                HobbyChip(
-                  label: formatEgp(l10n, amount.toDouble()),
-                  selected: _budget.text == '$amount',
-                  onSelected: (_) => setState(() => _budget.text = '$amount'),
-                ),
-            ],
-          ),
+          BudgetField(controller: _budget),
           const SizedBox(height: AppSpacing.md),
           AppButton(
             label: l10n.kitBuild,
@@ -144,37 +114,7 @@ class _StarterKitScreenState extends ConsumerState<StarterKitScreen> {
       return [EmptyState(icon: Icons.menu_book, message: l10n.kitNoItems)];
     }
 
-    final found = kit.found;
-    final missing = kit.missing;
-    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
-    var hobbyName = '';
-    for (final hobby in hobbies) {
-      if (hobby.id == kit.hobbyId) hobbyName = hobby.name(isArabic);
-    }
-    return [
-      KitSummaryCard(kit: kit),
-      const SizedBox(height: AppSpacing.lg),
-      if (found.isEmpty)
-        EmptyState(icon: Icons.search_off, message: l10n.kitNothingFits)
-      else ...[
-        SectionHeader(title: l10n.kitFound),
-        const SizedBox(height: AppSpacing.sm),
-        for (final line in found)
-          FoundKitLine(key: ValueKey(line.listing!.id), line: line),
-      ],
-      if (missing.isNotEmpty) ...[
-        const SizedBox(height: AppSpacing.sm),
-        SectionHeader(title: l10n.kitStillNeeded),
-        const SizedBox(height: AppSpacing.sm),
-        MissingKitLines(lines: missing),
-      ],
-      const SizedBox(height: AppSpacing.md),
-      SaveKitButton(
-        key: ObjectKey(kit),
-        kit: kit,
-        title: l10n.kitChecklistTitle(hobbyName),
-      ),
-    ];
+    return [KitResult(kit: kit, hobbies: hobbies)];
   }
 
   @override
@@ -199,6 +139,16 @@ class _StarterKitScreenState extends ConsumerState<StarterKitScreen> {
           ),
           const SizedBox(height: AppSpacing.md),
           _buildForm(l10n, hobbies.value!),
+          const SizedBox(height: AppSpacing.md),
+          AiEntryCard(
+            title: l10n.plannerTitle,
+            body: l10n.plannerBody,
+            onTap: () => openKitPlanner(
+              context,
+              hobbyId: _hobbyId,
+              budget: double.tryParse(_budget.text),
+            ),
+          ),
           const SizedBox(height: AppSpacing.lg),
           ..._buildResult(l10n, hobbies.value!),
         ],

@@ -2,6 +2,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../ai/data/models/translated_text.dart';
+import '../../../ai/presentation/widgets/shown_text.dart';
 import '../../../../core/constants/enums.dart';
 import '../../../../core/widgets/post_card.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -46,13 +48,23 @@ class PostTile extends ConsumerWidget {
       if (hobby.id == post.hobbyId) slug = hobby.slug;
     }
 
+    final shown = ShownText.of(
+      context,
+      ref,
+      type: TranslatedContent.post,
+      id: post.id,
+      title: post.title ?? '',
+      body: post.body,
+    );
+
     return PostCard(
       type: post.type,
       authorName: ref.watch(memberNameProvider(post.authorId)),
       authorAvatarUrl: ref.watch(userPhotoProvider(post.authorId)),
       subtitle: '${_typeName(l10n)} · ${l10n.postedAgo(days < 0 ? 0 : days)}',
-      title: post.title,
-      body: post.body,
+      title: post.title == null ? null : shown.title,
+      body: shown.body,
+      buildBelowText: (ink) => TranslateButton(shown: shown, color: ink),
       imagePath: post.images.isEmpty ? null : imageUrl(post.images.first.path),
       morePhotos: [
         if (expanded)

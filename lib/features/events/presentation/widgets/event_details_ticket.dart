@@ -2,6 +2,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../ai/data/models/translated_text.dart';
+import '../../../ai/presentation/widgets/shown_text.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/hobby_look.dart';
 import '../../../../core/widgets/event_ticket.dart';
@@ -70,6 +72,14 @@ class EventDetailsTicket extends ConsumerWidget {
     final place = governorateName(places, event.governorateId, isArabic);
     final organizer = ref.watch(memberNameProvider(event.organizerId));
     final look = hobbyLook(slug);
+    final shown = ShownText.of(
+      context,
+      ref,
+      type: TranslatedContent.event,
+      id: event.id,
+      title: event.title,
+      body: event.description,
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -100,7 +110,7 @@ class EventDetailsTicket extends ConsumerWidget {
                   ),
                   const SizedBox(height: AppSpacing.xs),
                   Text(
-                    event.title,
+                    shown.title,
                     style: Theme.of(context).textTheme.headlineSmall,
                   ),
                 ],

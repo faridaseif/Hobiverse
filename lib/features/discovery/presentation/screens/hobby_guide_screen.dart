@@ -18,6 +18,8 @@ import '../../data/models/hobby_guide.dart';
 import '../providers/discovery_providers.dart';
 import '../widgets/guide_info_row.dart';
 import '../widgets/guide_sections.dart';
+import '../widgets/ai_entry_card.dart';
+import 'discovery_entry.dart';
 import 'starter_kit_screen.dart';
 
 /// One hobby's beginner guide: level, cost, first steps and what you need.
@@ -104,6 +106,12 @@ class HobbyGuideScreen extends ConsumerWidget {
           icon: const Icon(Icons.groups_outlined),
           label: Text(l10n.visitCommunity),
           onPressed: () => _openCommunity(context),
+        ),
+        const SizedBox(height: AppSpacing.md),
+        AiEntryCard(
+          title: l10n.plannerTitle,
+          body: l10n.plannerBody,
+          onTap: () => openKitPlanner(context, hobbyId: hobby.id),
         ),
       ],
     );

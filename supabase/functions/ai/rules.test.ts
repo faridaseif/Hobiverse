@@ -1,0 +1,62 @@
+// Run with: node --test --experimental-strip-types supabase/functions/ai/rules.test.ts
+import assert from "node:assert/strict";
+import { test } from "node:test";
+
+import * as rules from "./rules.ts";
+
+const id = "11111111-1111-4111-8111-111111111111";
+const other = "22222222-2222-4222-8222-222222222222";
+const item = {
+  name_en: "Yarn", name_ar: "خيط", note: "Cotton", essential: true, est_price: 149.6,
+  listing_ids: [] as string[],
+};
+
+test("refuses input that is missing, too long or of the wrong kind", () => {
+  const good = { interests: ["art"], level: "beginner", budget: 500, hours: 3, language: "ar" };
+  assert.equal(rules.readDiscover(good).preferences, "");
+  for (const change of [
+    { interests: [] }, { interests: "art" }, { level: "expert" }, { budget: -1 },
+    { budget: "500" }, { hours: 0 }, { language: "fr" }, { preferences: "x".repeat(301) },
+  ]) {
+    assert.throws(() => rules.readDiscover({ ...good, ...change }), /bad_request/);
+  }
+  assert.throws(() => rules.readTranslate({ content_type: "message", content_id: id, language: "ar" }));
+  assert.throws(() => rules.readTranslate({ content_type: "post", content_id: "1 or 1=1", language: "ar" }));
+  assert.throws(() => rules.readPlan({ hobby_id: id, level: "some", budget: 0, language: "en" }));
+});
+
+test("keeps only hobbies that exist, once each, three at most", () => {
+  const match = (hobby: string) => ({ hobby, why: "Because", first_step: "Start" });
+  const slugs = ["art", "music", "lego", "plants"];
+  const found = rules.checkMatches(
+    { matches: ["art", "falconry", "art", "music", "lego", "plants"].map(match) }, slugs);
+  assert.deepEqual(found.map((m) => m.hobby), ["art", "music", "lego"]);
+  assert.throws(() => rules.checkMatches({ matches: [match("falconry")] }, slugs), /unavailable/);
+});
+
+test("drops invented listings and uses a real one once", () => {
+  const plan = rules.checkPlan({
+    advice: "Start small",
+    items: [
+      { ...item, listing_ids: [other, id] },
+      { ...item, name_en: "Hook", listing_ids: [id] },
+    ],
+  }, [id]);
+  assert.deepEqual(plan.items.map((i) => i.listing_ids), [[id], []]);
+  assert.equal(plan.items[0].est_price, 150);
+});
+
+test("refuses a kit with bad prices or nothing essential", () => {
+  assert.throws(() => rules.checkPlan({ items: [{ ...item, est_price: -5 }] }, []));
+  assert.throws(() => rules.checkPlan({ items: [{ ...item, est_price: NaN }] }, []));
+  assert.throws(() => rules.checkPlan({ items: [{ ...item, essential: false }] }, []));
+  assert.throws(() => rules.checkPlan({}, []));
+});
+
+test("a translation must have every text the original has", () => {
+  const original = { title: "Hello", body: "Text" };
+  assert.deepEqual(rules.checkTranslation({ title: "أهلا", body: "نص" }, original),
+    { title: "أهلا", body: "نص" });
+  assert.throws(() => rules.checkTranslation({ title: "أهلا", body: "" }, original), /unavailable/);
+  assert.equal(rules.checkTranslation({ title: "made up", body: "نص" }, { title: "", body: "Text" }).title, "");
+});

@@ -35,6 +35,7 @@ class PostCard extends StatelessWidget {
     this.onAuthorTap,
     this.morePhotos = const [],
     this.expanded = false,
+    this.buildBelowText,
   });
 
   final PostType type;
@@ -53,6 +54,7 @@ class PostCard extends StatelessWidget {
   final VoidCallback? onAuthorTap;
   final List<String> morePhotos; // shown under the text when [expanded]
   final bool expanded; // the whole post, for its details page
+  final Widget Function(Color ink)? buildBelowText; // the translate button
 
   /// Picks the shape for this kind of post.
   @override
@@ -188,6 +190,7 @@ class PostCard extends StatelessWidget {
           style: (expanded ? text.bodyLarge! : text.bodyMedium!)
               .copyWith(color: soft),
         ),
+        if (buildBelowText != null) buildBelowText!(ink),
         for (final photo in morePhotos)
           Padding(
             padding: const EdgeInsets.only(top: AppSpacing.md),
