@@ -1,6 +1,6 @@
 # M2 study notes: community and events features
 
-Simple explanations for the oral exam. Updated after Phase 2.
+Simple explanations for the oral exam. Start with [study-guide.md](study-guide.md): it lists the files to read, in order, and covers the newer parts (drafts, map, translation).
 
 ## 1. The layers (feature-first)
 ```
@@ -22,12 +22,12 @@ Data flows one way: **screen → provider → repository → (mock store or Supa
 ## 3. Repository pattern (contract + mock + Supabase)
 - `PostsRepository` is **abstract**: it only lists the methods. Other members (M3's feed) use this interface, never our tables.
 - `MockPostsRepository` keeps data in memory and copies the database rules (owner-only edit, one level of replies, best answer only for the question author).
-- `SupabasePostsRepository` will talk to the real database in Phase 7.
-- Switch: `useMockCommunity` in `community_repository_providers.dart`.
+- `SupabasePostsRepository` talks to the real database. The app always uses it.
+- Switch: `useMockData` in `lib/core/config/app_mode.dart`. It is true only in the automated tests.
 - **Why?** The team can build UIs before the backend is ready, and tests run without internet.
 
 ## 4. MockCommunityStore
-One object holds all fake posts, comments, likes, members and follows. All three mock repositories share it, and its provider is created once, so data **survives navigation and "Test as" switching**.
+One object holds all fake posts, comments, likes, members and follows. All three mock repositories share it, and its provider is created once, so data **survives navigation and a change of test user**.
 
 ## 5. Riverpod concepts used
 | Concept | Where | What it means |
@@ -81,7 +81,7 @@ Why does the list change when you switch test user? `build()` calls `ref.watch(c
 - A `PopupMenuButton<VoidCallback>` lets each item carry the function to run, so the menu can mix Edit, Delete and Report.
 
 ## 6f. Supabase repositories (Phase 7)
-- Each Supabase repository implements the same contract as the mock, so screens and providers did not change. Switching is one flag (`useMockCommunity`, `useMockEvents`).
+- Each Supabase repository implements the same contract as the mock, so screens and providers did not change. Switching is one flag (`useMockData`).
 - **Embedded counts**: `select('*, post_likes(count)')` returns `post_likes: [{count: 3}]`; `embeddedCount` reads the number.
 - **Row level security does not throw on update/delete**: it just changes 0 rows. So we add `.select()` and treat an empty result as "not yours".
 - **Error codes**: 42501 permission, 23514 check constraint, 23503 foreign key, 23505 unique key, P0001 a message from our own trigger (e.g. "This event is full").
@@ -106,7 +106,7 @@ Why does the list change when you switch test user? `build()` calls `ref.watch(c
 2. *Difference between `ref.watch` and `ref.read`?* `watch` subscribes and rebuilds; `read` gets the value once (use in callbacks).
 3. *Why `autoDispose.family`?* One state per community id, cleaned up when the page closes.
 4. *How do you handle errors?* `try/catch` around repository calls; show a `SnackBar`; screens show `ErrorState` with "Try again".
-5. *How is "join" stored?* Behind `CommunityRepository`. Mock for now; planned table is M4's `user_hobbies`, waiting for approval.
+5. *How is "join" stored?* As a row in `user_hobbies`: being in a community is the same as picking the hobby. `CommunityRepository` goes through M3's `UserHobbiesRepository`.
 6. *How are notifications created for comments/likes?* Database triggers, never the app.
 7. *How do you stop someone editing another person's post?* RLS policy `author_id = auth.uid()` in the database; the mock throws `CommunityException(notOwner)`; the UI only shows Edit/Delete to the owner.
 8. *Why can't you reply to a reply?* The database trigger `check_comment_parent` rejects it; the UI hides Reply on replies.
@@ -124,7 +124,7 @@ Why does the list change when you switch test user? `build()` calls `ref.watch(c
 
 18. *How does the app know you can't edit someone else's post with Supabase?* The update returns no rows (row level security), and the repository turns that into `notOwner`.
 19. *Why one extra query for "liked by me"?* The counts come with the posts, but whether *you* liked each one needs your user id; one `inFilter` query covers the whole list.
-20. *Why is membership not in the database yet?* It belongs in M4's `user_hobbies` table, and a feature never writes another feature's table without agreement.
+20. *Why doesn't the community code query `user_hobbies` itself?* A feature never uses another feature's table, so it calls M3's `UserHobbiesRepository`.
 
 21. *How do you know a screen works in Arabic?* A test pumps it with `locale: Locale('ar')` on a small phone and fails on any overflow; the manual plan checks that things mirror.
 22. *Why did "Best answer" change color in dark mode?* Sage on the dark card was 1.9:1, unreadable; sand is 5.3:1.
